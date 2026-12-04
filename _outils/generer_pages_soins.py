@@ -276,7 +276,7 @@ def avis_section(slug):
       <h2>Ce qu’en disent <em>nos clientes</em></h2>
       <p>Note moyenne de l’institut : <strong>5,0 / 5</strong> sur 69 avis. <a href="{PLANITY}" {EXT} class="link">Lire tous les avis ↗</a></p>
     </div>
-    <div class="avis-grid">
+    <div class="avis-grid m-carousel">
 {cards}
     </div>
   </div>
@@ -456,7 +456,7 @@ def page_soin(s):
       <div class="eyebrow">Les bienfaits</div>
       <h2>Ce que {LIBELLES[s['slug']][0]} <em>vous apporte</em></h2>
     </div>
-    <div class="benefits" style="--n:{len(s['bienfaits'])}">
+    <div class="benefits m-carousel" style="--n:{len(s['bienfaits'])}">
 {bienfaits}
     </div>
   </div>
@@ -512,7 +512,7 @@ def page_soin(s):
       <h2>Soins <em>complémentaires</em></h2>
       <p><a href="{R}soins/index.html" class="link">Voir tous les soins et tarifs →</a> · <a href="{R}soins/index.html#quiz" class="link">Quel soin est fait pour moi ?</a></p>
     </div>
-    <div class="related">
+    <div class="related m-carousel m-carousel-sm">
 {related_cards(s['lies'])}
     </div>
   </div>
@@ -579,7 +579,8 @@ def page_hub():
 
 <section class="sec" style="padding-top:2rem">
   <div class="wrap">
-    <div class="related n4">
+    <span class="m-hint">Faites défiler →</span>
+    <div class="related n4 m-carousel m-carousel-sm">
 {related_cards([s['slug'] for s in SOINS])}
     </div>
   </div>

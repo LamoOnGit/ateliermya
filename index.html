@@ -586,6 +586,11 @@ footer .open-now.is-open{color:#7FB38A}
   .myriam-visual img,.myriam-visual .monogram{width:220px}
 }
 
+/* Les attributs width/height des images ne doivent pas imposer leur hauteur */
+.intro-img-main,.soin-img,.rituel-card-img{height:auto}
+.soin-img{height:100%}
+.rituel-card-img{height:200px}
+
 /* ─── ANIMATIONS ─── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
@@ -690,6 +695,84 @@ footer .open-now.is-open{color:#7FB38A}
   .intro-valeurs { grid-template-columns: 1fr; }
 }
 
+
+/* ─── MOBILE v3 : version resserrée (prioritaire sur les règles plus haut) ─── */
+@media (max-width:768px){
+  .hero-content{padding:6.5rem 1.5rem 3rem}
+  .hero-eyebrow{display:block;line-height:1.8;letter-spacing:0.2em;font-size:0.66rem}
+  .hero-eyebrow::before{display:none}
+  .hero-eyebrow-sep{display:none}
+  .hero-eyebrow-loc{display:block;color:rgba(253,250,247,0.75)}
+  .hero-h1{font-size:2.5rem;margin-bottom:1.2rem}
+  .hero-sub{margin-bottom:2rem;line-height:1.75}
+  .hero-btns{gap:0.8rem;align-items:stretch}
+  .hero-btns a{justify-content:center}
+  .hero-btns .btn-a{justify-content:space-between}
+  .hero-spacer{height:1rem}
+
+  .section-soins-light{padding:3rem 1.25rem 2rem}
+  .soins-header-light{margin-bottom:1.3rem}
+  .soins-grid{width:auto;flex-direction:row;height:auto;gap:0.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.25rem;margin:0 -1.25rem;padding:0 1.25rem 0.8rem;scrollbar-width:none}
+  .soins-grid::-webkit-scrollbar{display:none}
+  .soin,.soin.soin-grow,.soin.soin-shrink{flex:0 0 70%;height:320px;scroll-snap-align:start;border-radius:14px}
+  .soin .soin-img{filter:none!important}
+  .soin .soin-overlay{opacity:0.15}
+  .soin-nom{font-size:1.25rem}
+  .soin-tag{font-size:0.76rem}
+  .soin-desc{max-height:none;opacity:1;filter:none;font-size:0.8rem}
+
+  .section-quiz{padding:0 1.25rem 1rem}
+  .section-intro{padding:3rem 1.5rem;gap:2rem}
+  .intro-img-wrap{max-width:260px;margin:0 auto}
+  .intro-img-main{aspect-ratio:1/1;border-radius:50%}
+  .intro-img-badge{width:86px;height:86px;border-width:4px}
+  .intro-img-badge-val{font-size:1.05rem}
+  .intro-right h2{font-size:1.8rem}
+  .intro-right p{font-size:0.9rem;line-height:1.85}
+  .intro-valeurs{grid-template-columns:1fr 1fr;gap:0.6rem}
+  .intro-val{padding:0.9rem}
+  .intro-val-text{font-size:0.74rem}
+
+  .section-myriam{padding:3rem 1.5rem;gap:1.5rem}
+  .myriam-visual{justify-content:flex-start}
+  .myriam-visual img,.myriam-visual .monogram{width:110px;font-size:3rem}
+  .section-myriam h2{font-size:1.8rem;margin-bottom:0.9rem}
+  .section-myriam .accroche{font-size:1.08rem}
+
+  .section-gallery{padding:3rem 0}
+  .gallery-item:nth-child(n){width:200px;height:260px}
+  .gallery-item-label{font-size:0.66rem}
+
+  .section-rituels{padding:3rem 1.25rem}
+  .rituels-header{margin-bottom:1.8rem}
+  .rituel-card:hover{transform:none}
+  .rituel-card-img{height:170px}
+  .rituel-card-body{padding:1.3rem}
+
+  .section-temoignages{padding:3rem 1.25rem}
+  .temoignages-header{margin-bottom:1.8rem}
+  .temo-actions{margin-top:1.2rem}
+
+  .section-faq{padding:3rem 1.25rem}
+  .faq-header{margin-bottom:1.5rem}
+  .faq-item summary{font-size:1rem;padding:1.1rem 0}
+
+  .section-localisation{padding:3rem 1.5rem;gap:2rem}
+  .loca-info-label{font-size:0.68rem}
+  .loca-map{height:240px}
+
+  footer{padding:3rem 1.5rem 6rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem 1.2rem}
+  .footer-top > div:first-child{grid-column:1/-1}
+  .footer-col h4{font-size:0.75rem}
+  .section-eyebrow,.soins-voir-light,.rituel-lien,.loca-info-label,.gallery-item-label,.btn-a,.btn-b,.nav-cta,.temo-actions a{font-size:0.75rem!important;letter-spacing:0.14em}
+  .hero-eyebrow,.hero-eyebrow-loc{font-size:0.75rem}
+  .intro-img-badge-label{font-size:0.62rem}
+}
+@media (max-width:480px){
+  .intro-valeurs{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
 </style>
 
 <!-- ─── Schema.org : BeautySalon (fiche établissement) ─── -->
@@ -895,7 +978,7 @@ footer .open-now.is-open{color:#7FB38A}
   <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1800&q=80&fm=webp')"></div>
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Institut de bien-être · Sainte-Geneviève-des-Bois</div>
+    <div class="hero-eyebrow"><span>Institut de bien-être</span><span class="hero-eyebrow-sep"> · </span><span class="hero-eyebrow-loc">Sainte-Geneviève-des-Bois</span></div>
     <h1 class="hero-h1">
       Prenez soin<br>de <em>vous,</em><br>vraiment.
     </h1>
@@ -1089,7 +1172,7 @@ footer .open-now.is-open{color:#7FB38A}
     <h2 class="reveal reveal-delay-1">Cures & <em>programmes</em></h2>
     <p class="reveal reveal-delay-2">Les effets se renforcent séance après séance. Les cures installent des résultats durables, à un tarif avantageux.</p>
   </div>
-  <div class="rituels-grid">
+  <div class="rituels-grid m-carousel">
     <div class="rituel-card reveal">
       <img class="rituel-card-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp" alt="Cure Kobido 5 séances" loading="lazy">
       <div class="rituel-card-body">
@@ -1146,7 +1229,7 @@ footer .open-now.is-open{color:#7FB38A}
     <h2 class="reveal reveal-delay-1" style="color:var(--ivoire)">Avis de nos <em style="color:var(--terra-light)">clientes</em></h2>
     <a class="temo-rating reveal reveal-delay-2" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener"><b>5,0</b> ★★★★★ · 69 avis vérifiés sur Planity</a>
   </div>
-  <div class="avis-grid">
+  <div class="avis-grid m-carousel">
     <figure class="avis reveal">
       <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Un rdv magique. Myriam est une experte et je suis très contente de l&#x27;avoir rencontrée. Un massage crânien excellent et une ambiance cocooning garantie. »</blockquote>

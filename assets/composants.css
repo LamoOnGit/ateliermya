@@ -114,7 +114,6 @@ footer .hours li{font-size:0.84rem}
 .wa-btn{position:fixed;right:1.1rem;bottom:1.1rem;z-index:140;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,0.25);transition:transform .25s}
 .wa-btn:hover{transform:scale(1.07)}
 .wa-btn svg{width:28px;height:28px}
-@media (max-width:640px){.wa-btn{bottom:5.2rem;right:0.9rem;width:48px;height:48px}}
 
 /* Journal */
 .article-hero{padding:8rem 0 2rem;background:linear-gradient(180deg,var(--ivoire2) 0%,var(--ivoire) 100%)}
@@ -152,3 +151,26 @@ footer .hours li{font-size:0.84rem}
   .quiz-results{grid-template-columns:1fr}
   .praticienne{flex-direction:column;align-items:flex-start}
 }
+
+/* ─── Mobile : carrousels horizontaux au lieu de longues piles ─── */
+@media (max-width:640px){
+  .m-carousel{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.25rem;gap:0.8rem;margin-left:-1.25rem;margin-right:-1.25rem;padding:0.2rem 1.25rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .m-carousel::-webkit-scrollbar{display:none}
+  .m-carousel>*{flex:0 0 80%;scroll-snap-align:start;min-width:0}
+  .m-carousel.m-carousel-sm>*{flex-basis:66%}
+  .m-hint{display:block;font-size:0.74rem;color:var(--muted);margin:-0.4rem 0 0.6rem}
+  .wa-btn{bottom:1rem;right:0.9rem;width:48px;height:48px}
+  .mobile-book.show ~ .wa-btn{bottom:5rem}
+  .quiz-opts{grid-template-columns:1fr 1fr;gap:0.6rem}
+  .quiz-opt{padding:0.9rem;font-size:0.88rem}
+  .quiz-q{font-size:1.15rem}
+  .quiz-head{margin-bottom:1.3rem}
+  .quiz-results{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.4rem;margin:0 -1.4rem;padding:0 1.4rem 0.5rem;scrollbar-width:none}
+  .quiz-results>*{flex:0 0 82%;scroll-snap-align:start}
+  .avis{padding:1.3rem}
+  .avis blockquote{font-size:0.96rem}
+  /* Étiquettes en majuscules : 12 px minimum sur mobile */
+  .eyebrow,.btn,.nav-cta,.formule-cta,.formule-tag,.rel-card .more,.local-card dt,.fact span,.mobile-book a,.quiz-card .actions,.quiz-card .tag{font-size:0.75rem!important;letter-spacing:0.12em}
+  .crumbs{font-size:0.78rem}
+}
+@media (min-width:641px){.m-hint{display:none}}

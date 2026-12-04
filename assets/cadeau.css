@@ -95,7 +95,8 @@
 
 @media (max-width:960px){
   .gift-wrap{grid-template-columns:1fr}
-  .summary{position:static;order:-1}
+  .summary{position:static}
+  .summary canvas{max-width:420px;margin:0 auto}
 }
 @media (max-width:640px){
   .gift-step{padding:1.4rem}
