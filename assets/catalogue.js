@@ -70,7 +70,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le rituel d’initiation, pensé pour découvrir le Head Spa et ressentir ses effets dès la première séance.",
    "url": "soins/head-spa.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/head-spa-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "head-spa-2",
@@ -88,7 +88,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le Head Spa complété d’un modelage Kobido et d’un soin visage, pour un moment de détente intense et une chevelure sublimée.",
    "url": "soins/head-spa.html#formule-2",
-   "img": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/head-spa-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "head-spa-3",
@@ -105,7 +105,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Une version 100 % naturelle et écoresponsable, pour allier beauté, bien-être et respect de la fibre capillaire.",
    "url": "soins/head-spa.html#formule-3",
-   "img": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/head-spa-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "head-spa-4",
@@ -122,7 +122,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Un voyage sensoriel aux notes orientales, autour du ghassoul, l’argile purifiante utilisée depuis des siècles au Maghreb.",
    "url": "soins/head-spa.html#formule-4",
-   "img": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/head-spa-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "head-spa-5",
@@ -140,7 +140,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "L’expérience ultime : détente profonde, beauté capillaire et éclat du visage réunis en un seul rituel.",
    "url": "soins/head-spa.html#formule-5",
-   "img": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/head-spa-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "kobido-1",
@@ -157,7 +157,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "L’essentiel du Kobido pour un coup d’éclat immédiat. Parfait pour découvrir la technique.",
    "url": "soins/kobido.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/kobido-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "kobido-2",
@@ -174,7 +174,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le soin complet : le temps de travailler en profondeur chaque zone du visage, du cou et de la nuque.",
    "url": "soins/kobido.html#formule-2",
-   "img": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/kobido-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "kobido-3",
@@ -192,7 +192,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le Kobido associé à un massage profond de la tête, de la nuque et des épaules, puis sublimé par le masque LED Nooance.",
    "url": "soins/kobido.html#formule-3",
-   "img": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/kobido-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "kobido-4",
@@ -209,7 +209,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Les effets du Kobido se renforcent séance après séance. La cure permet d’installer des résultats durables : traits plus fermes, ovale redessiné, teint lumineux.",
    "url": "soins/kobido.html#formule-4",
-   "img": "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/kobido-sainte-genevieve-des-bois-800.webp"
   },
   {
    "id": "drainage-lymphatique-1",
@@ -228,7 +228,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le soin de référence : un drainage complet du corps, doux et rythmé, pour relancer la circulation et retrouver de la légèreté.",
    "url": "soins/drainage-lymphatique.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-lymphatique-corps-800.webp"
   },
   {
    "id": "drainage-lymphatique-2",
@@ -247,7 +247,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le drainage du corps prolongé par un drainage du visage : une action globale pour dégonfler, affiner et illuminer dès la première séance.",
    "url": "soins/drainage-lymphatique.html#formule-2",
-   "img": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-lymphatique-corps-800.webp"
   },
   {
    "id": "drainage-lymphatique-3",
@@ -265,7 +265,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Un programme pour désengorger le corps en profondeur : la silhouette s’affine progressivement et la légèreté s’installe.",
    "url": "soins/drainage-lymphatique.html#formule-3",
-   "img": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-lymphatique-corps-800.webp"
   },
   {
    "id": "drainage-lymphatique-4",
@@ -283,7 +283,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le programme intensif pour affiner significativement la silhouette et réduire durablement la rétention d’eau.",
    "url": "soins/drainage-lymphatique.html#formule-4",
-   "img": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-lymphatique-corps-800.webp"
   },
   {
    "id": "drainage-lymphatique-visage-1",
@@ -300,7 +300,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Un drainage doux du visage, du cou et du décolleté pour décongestionner les tissus et réveiller l’éclat du teint.",
    "url": "soins/drainage-lymphatique-visage.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-lymphatique-visage-800.webp"
   },
   {
    "id": "drainage-jambes-legeres-1",
@@ -317,7 +317,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Un drainage ciblé des pieds jusqu’aux hanches, pour soulager les jambes lourdes et relancer le drainage naturel du corps.",
    "url": "soins/drainage-jambes-legeres.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/drainage-jambes-legeres-800.webp"
   },
   {
    "id": "maderotherapie-1",
@@ -334,7 +334,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Une séance ciblée sur la zone de votre choix : ventre et taille, cuisses et hanches, bras ou dos.",
    "url": "soins/maderotherapie.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/myriam-massage-800.webp"
   },
   {
    "id": "maderotherapie-2",
@@ -351,7 +351,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le format recommandé pour des résultats visibles sur la silhouette et la peau.",
    "url": "soins/maderotherapie.html#formule-2",
-   "img": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/myriam-massage-800.webp"
   },
   {
    "id": "maderotherapie-3",
@@ -368,7 +368,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Le programme complet pour transformer durablement l’aspect de la peau et la silhouette.",
    "url": "soins/maderotherapie.html#formule-3",
-   "img": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/myriam-massage-800.webp"
   },
   {
    "id": "masque-led-1",
@@ -385,7 +385,7 @@ window.MYA_CATALOGUE = {
    ],
    "desc": "Une séance de luminothérapie seule, pour un coup d’éclat express.",
    "url": "soins/masque-led.html#formule-1",
-   "img": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/masque-led-luminotherapie-800.webp"
   },
   {
    "id": "masque-led-2",
@@ -400,7 +400,7 @@ window.MYA_CATALOGUE = {
    "objectifs": [],
    "desc": "Ajoutez le masque LED à la suite de n’importe quel soin pour en prolonger les effets.",
    "url": "soins/masque-led.html#formule-2",
-   "img": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&fm=webp&fit=crop"
+   "img": "assets/photos/masque-led-luminotherapie-800.webp"
   }
  ]
 };

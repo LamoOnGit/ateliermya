@@ -32,7 +32,7 @@ dict(
     h1_small="Le rituel japonais du cuir chevelu, en Essonne (91)",
     eyebrow="Soin signature · Cuir chevelu",
     lead="Un soin qui commence par la tête et finit dans tout le corps. Massage du cuir chevelu aux huiles, shampoing relaxant, modelage sous la colonne d’eau chaude et vapeur bienfaisante : le Head Spa est le rituel signature de L’Atelier Mya, pour relâcher les tensions et redonner de l’éclat à vos cheveux.",
-    img=("1522337360788-8b13dee7a37e", "Head Spa : massage du cuir chevelu à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
+    img=("@head-spa-sainte-genevieve-des-bois", "Head Spa sous la colonne d’eau chaude à L’Atelier Mya, Sainte-Geneviève-des-Bois (91)"),
     carte="Massage du cuir chevelu, colonne d’eau chaude et vapeur sous casque.",
     formules=[
         dict(nom="Rituel Découverte", duree="45 min", prix=70, tag="Idéal pour débuter",
@@ -134,7 +134,7 @@ dict(
     h1_small="Le massage facial japonais, lifting naturel en Essonne (91)",
     eyebrow="Visage · Massage japonais",
     lead="Pressions, lissages, percussions rapides : le Kobido est un massage du visage japonais transmis depuis plus de cinq siècles. Il redonne de la tonicité, illumine le teint et détend profondément les traits. Une alternative 100 % manuelle aux soins anti-âge.",
-    img=("1616394584738-fc6e612e71b9", "Kobido, massage facial japonais à L’Atelier Mya en Essonne"),
+    img=("@kobido-sainte-genevieve-des-bois", "Massage Kobido du visage par Myriam à L’Atelier Mya, en Essonne (91)"),
     carte="Le lifting manuel japonais : traits lissés, teint lumineux.",
     formules=[
         dict(nom="Modelage Kobido 30 min", duree="30 min", prix=50,
@@ -216,7 +216,7 @@ dict(
     h1_small="Inspiré de la méthode Renata França, en Essonne (91)",
     eyebrow="Corps · Légèreté & silhouette",
     lead="Un massage rythmé et enveloppant qui stimule la circulation de la lymphe. Le corps se dégonfle, la silhouette paraît plus harmonieuse et la sensation de légèreté est immédiate. Une séance ponctuelle pour se sentir bien, ou une cure pour des résultats durables.",
-    img=("1544161515-4ab6ce6db874", "Drainage lymphatique brésilien à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
+    img=("@drainage-lymphatique-corps", "Drainage lymphatique des jambes et du corps à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
     carte="Méthode brésilienne : corps dégonflé, jambes légères.",
     formules=[
         dict(nom="Drainage lymphatique corps", duree="1 h", prix=90,
@@ -296,7 +296,7 @@ dict(
     h1_small="Visage défatigué, poches atténuées, teint frais — Essonne (91)",
     eyebrow="Visage · Effet bonne mine",
     lead="Un soin drainant doux et précis qui décongestionne le visage. En trente minutes, les poches s’atténuent, les traits se défatiguent et le teint retrouve sa luminosité. Le soin express idéal avant un événement… ou après une nuit trop courte.",
-    img=("1512290923902-8a9f81dc236c", "Drainage lymphatique du visage à L’Atelier Mya, Essonne"),
+    img=("@drainage-lymphatique-visage", "Drainage lymphatique du visage et du cou à L’Atelier Mya, Essonne (91)"),
     carte="30 minutes pour un visage dégonflé et lumineux.",
     formules=[
         dict(nom="Drainage lymphatique visage", duree="30 min", prix=70, star=True,
@@ -358,7 +358,7 @@ dict(
     h1_small="Le soin contre les jambes lourdes, en Essonne (91)",
     eyebrow="Corps · Circulation",
     lead="Station debout, chaleur, fatigue, cycle : les jambes gonflent et deviennent lourdes. Ce drainage ciblé relance la circulation, aide à diminuer la rétention d’eau et procure une sensation immédiate de légèreté. Les jambes paraissent visiblement plus fines.",
-    img=("1519823551278-64ac92734fb1", "Drainage jambes légères à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
+    img=("@drainage-jambes-legeres", "Drainage des jambes lourdes par Myriam à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
     carte="45 minutes pour des jambes légères et affinées.",
     formules=[
         dict(nom="Drainage jambes légères", duree="45 min", prix=70, star=True,
@@ -419,7 +419,7 @@ dict(
     h1_small="Le remodelage naturel par le bois, en Essonne (91)",
     eyebrow="Corps · Silhouette & cellulite",
     lead="Rouleaux, ventouses, planches sculptées : la madérothérapie utilise des instruments en bois pour masser en profondeur, drainer les tissus et remodeler la silhouette. Un soin intense et naturel pour lisser l’aspect de la cellulite et affiner ventre, cuisses et hanches.",
-    img=("1515377905703-c4788e51af15", "Madérothérapie, massage aux instruments en bois à L’Atelier Mya"),
+    img=("@myriam-massage", "Myriam pendant un soin du corps à L’Atelier Mya, institut de beauté en Essonne (91)"),
     carte="Silhouette sculptée et peau lissée grâce au bois.",
     formules=[
         dict(nom="Madérothérapie — 1 zone", duree="1 h", prix=85,
@@ -493,7 +493,7 @@ dict(
     h1_small="Booster éclat &amp; luminothérapie, en Essonne (91)",
     eyebrow="Visage · Luminothérapie",
     lead="Vingt minutes allongée sous la lumière douce d’un masque LED. La photobiomodulation stimule les cellules de la peau pour raviver l’éclat, apaiser et prolonger les bienfaits de votre soin. Seul, ou en option à la suite d’un Kobido, d’un drainage ou d’un Head Spa.",
-    img=("1570172619644-dfd03ed5d881", "Séance de masque LED, booster éclat à L’Atelier Mya"),
+    img=("@masque-led-luminotherapie", "Séance de masque LED (luminothérapie) à L’Atelier Mya, Sainte-Geneviève-des-Bois"),
     carte="20 minutes de lumière pour raviver l’éclat de la peau.",
     formules=[
         dict(nom="Booster éclat & régénération", duree="20 min", prix=30,
@@ -602,7 +602,7 @@ AVANT_APRES = {
 # ⚠️ À FAIRE VALIDER / COMPLÉTER PAR MYRIAM (formations, parcours, photo).
 # ---------------------------------------------------------------------------
 MYRIAM = dict(
-    photo="",  # ex. "assets/photos/myriam.webp" — vide = monogramme
+    photo="assets/photos/myriam-portrait-800.webp",  # vide = monogramme
     accroche="Je m’appelle Myriam, et j’ai créé L’Atelier Mya pour offrir aux femmes un lieu où l’on prend enfin le temps.",
     texte=[
         "Ici, pas de cabine à la chaîne ni de soin minuté au chronomètre : je vous accueille une par une, dans un cocon pensé pour que vous vous sentiez bien dès la porte franchie.",

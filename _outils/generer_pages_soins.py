@@ -79,7 +79,11 @@ def euros(n):
     return f"{n} €"
 
 
-def img(photo, w):
+def img(photo, w, absolute=False):
+    """Photo de l'institut ("@nom", dans assets/photos/) ou photo Unsplash (identifiant)."""
+    if photo.startswith("@"):
+        path = f"assets/photos/{photo[1:]}{'-800' if w <= 800 else ''}.webp"
+        return f"{SITE}/{path}" if absolute else f"{R}{path}"
     return U.format(photo, w)
 
 
@@ -384,7 +388,7 @@ def page_soin(s):
     mini = min(f["prix"] for f in s["formules"])
     jsonld = [
         {"@context": "https://schema.org", "@type": "Service", "name": s["nom"], "serviceType": s["nom_court"],
-         "url": url, "description": s["meta"], "image": img(s["img"][0], 1200),
+         "url": url, "description": s["meta"], "image": img(s["img"][0], 1200, True),
          "provider": provider(), "areaServed": [{"@type": "City", "name": "Sainte-Geneviève-des-Bois"}, {"@type": "AdministrativeArea", "name": "Essonne"}],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": s["nom"],
                              "itemListElement": [{"@type": "Offer", "name": f["nom"], "price": str(f["prix"]), "priceCurrency": "EUR",
@@ -407,7 +411,7 @@ def page_soin(s):
     faq = "\n".join(f"""    <details class="reveal"><summary>{q}</summary><p>{a}</p></details>""" for q, a in s["faq"])
     offrir_href = f"{R}carte-cadeau.html?soin={s['slug']}"
 
-    html = head(s["title"], s["meta"], url, img(s["img"][0], 1200), jsonld, og_alt=s["img"][1])
+    html = head(s["title"], s["meta"], url, img(s["img"][0], 1200, True), jsonld, og_alt=s["img"][1])
     html += nav(s["slug"])
     html += f"""
 <main>
@@ -571,7 +575,7 @@ def page_hub():
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Soins & tarifs", "item": url}]},
     ]
-    html = head(title, meta, url, img(SOINS[0]["img"][0], 1200), jsonld)
+    html = head(title, meta, url, img(SOINS[0]["img"][0], 1200, True), jsonld)
     html += nav("soins")
     html += f"""
 <main>
@@ -637,7 +641,7 @@ def page_article(a):
     mini = min(f["prix"] for f in s["formules"])
     jsonld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": a["titre"], "description": a["meta"],
-         "image": img(a["img"], 1200), "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "fr-FR",
+         "image": img(a["img"], 1200, True), "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "fr-FR",
          "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Myriam — L'Atelier Mya"},
          "publisher": {"@type": "Organization", "name": "L'Atelier Mya", "url": SITE + "/"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -648,10 +652,10 @@ def page_article(a):
     corps = "\n      ".join(bloc_html(b) for b in a["blocs"])
     autres = [x for x in ARTICLES if x["slug"] != a["slug"]][:3]
     autres_html = "\n".join(f"""      <a class="article-card reveal" href="{x['slug']}.html">
-        <img src="{img(x['img'], 600)}" alt="{BY_SLUG[x['soin']]['img'][1]}" loading="lazy" width="600" height="380">
+        <img src="{img(x['img'], 600)}" alt="{x['titre']}" loading="lazy" width="600" height="380">
         <div><span class="article-meta">{date_fr(x['date'])} · {x['lecture']}</span><h3>{x['titre']}</h3></div>
       </a>""" for x in autres)
-    html = head(a["title"], a["meta"], url, img(a["img"], 1200), jsonld, og_type="article", og_alt=s["img"][1])
+    html = head(a["title"], a["meta"], url, img(a["img"], 1200, True), jsonld, og_type="article", og_alt=a["titre"])
     html += nav("journal")
     html += f"""
 <main>
@@ -664,7 +668,7 @@ def page_article(a):
       <p class="lead">{a['chapo']}</p>
       <p class="article-meta">Par Myriam, L’Atelier Mya · <time datetime="{a['date']}">{date_fr(a['date'])}</time></p>
     </div>
-    <div class="wrap"><img class="article-cover" src="{img(a['img'], 1400)}" alt="{s['img'][1]}" width="1400" height="700" fetchpriority="high"></div>
+    <div class="wrap"><img class="article-cover" src="{img(a['img'], 1400)}" alt="{a['titre']} — L’Atelier Mya, Sainte-Geneviève-des-Bois" width="1400" height="700" fetchpriority="high"></div>
   </header>
   <div class="wrap wrap-narrow">
     <div class="article-body prose">
@@ -703,12 +707,12 @@ def page_journal():
     title = "Conseils beauté & bien-être – Le journal de L’Atelier Mya"
     meta = "Les conseils de Myriam, praticienne à Sainte-Geneviève-des-Bois (91) : Head Spa et grossesse, drainage post-partum, madérothérapie, Kobido ou Gua Sha."
     cards = "\n".join(f"""      <a class="article-card reveal" href="{a['slug']}.html">
-        <img src="{img(a['img'], 700)}" alt="{BY_SLUG[a['soin']]['img'][1]}" loading="lazy" width="700" height="440">
+        <img src="{img(a['img'], 700)}" alt="{a['titre']}" loading="lazy" width="700" height="440">
         <div><span class="article-meta">{BY_SLUG[a['soin']]['nom_court']} · {date_fr(a['date'])} · {a['lecture']}</span><h2>{a['titre']}</h2><p>{a['chapo'][:150].rsplit(' ', 1)[0]}…</p></div>
       </a>""" for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True))
     jsonld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Le journal de L'Atelier Mya", "url": url,
                "blogPost": [{"@type": "BlogPosting", "headline": a["titre"], "url": f"{SITE}/journal/{a['slug']}.html", "datePublished": a["date"]} for a in ARTICLES]}]
-    html = head(title, meta, url, img(ARTICLES[0]["img"], 1200), jsonld)
+    html = head(title, meta, url, img(ARTICLES[0]["img"], 1200, True), jsonld)
     html += nav("journal")
     html += f"""
 <main>
@@ -749,7 +753,7 @@ def catalogue():
                 minutes=minutes(f["duree"]), prix=f["prix"], cure="×" in f["duree"],
                 offrable=fid not in NON_OFFRABLES, objectifs=OBJECTIFS.get(fid, []),
                 desc=re.sub(r"<[^>]+>", "", f["desc"]), url=f"soins/{s['slug']}.html#formule-{i+1}",
-                img=img(s["img"][0], 600)))
+                img=(f"assets/photos/{s['img'][0][1:]}-800.webp" if s["img"][0].startswith("@") else img(s["img"][0], 600))))
     familles = [dict(slug=s["slug"], nom=s["nom"], nom_court=s["nom_court"], url=f"soins/{s['slug']}.html") for s in SOINS]
     return dict(genere_le=TODAY, montants=MONTANTS, familles=familles, formules=formules)
 

@@ -283,7 +283,7 @@
       track('Quiz terminé', { objectif: answers.obj, recommandation: top[0] && top[0].id });
       quizEl.innerHTML = head + '<div class="quiz-results">' + top.map(function (f, i) {
         return '<article class="quiz-card' + (i === 0 ? ' best' : '') + '">' +
-          '<img src="' + esc(f.img) + '" alt="" loading="lazy">' +
+          '<img src="' + esc(/^https?:/.test(f.img) ? f.img : ROOT + f.img) + '" alt="" loading="lazy">' +
           '<div class="quiz-card-body"><span class="tag">' + (i === 0 ? 'Notre conseil · ' : '') + esc(f.famille) + '</span>' +
           '<h3>' + esc(f.nom) + '</h3><p>' + esc(f.desc) + '</p>' +
           '<span class="price">' + f.prix + ' € · ' + esc(f.duree) + '</span>' +

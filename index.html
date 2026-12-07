@@ -29,7 +29,7 @@
 <meta property="og:site_name" content="L'Atelier Mya">
 <meta property="og:title" content="Institut de beauté Essonne (91) – Sainte-Geneviève-des-Bois">
 <meta property="og:description" content="Institut de beauté en Essonne (91) à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique, madérothérapie. Réservation en ligne 24h/24.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1200&q=80&fm=webp">
+<meta property="og:image" content="https://lateliermya.fr/assets/photos/massage-visage-mains.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta property="og:url" content="https://lateliermya.fr/">
@@ -37,10 +37,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Institut de beauté Essonne (91) – Sainte-Geneviève-des-Bois">
 <meta name="twitter:description" content="Institut de beauté en Essonne (91) à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique, madérothérapie. Réservation en ligne 24h/24.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1200&q=80&fm=webp">
+<meta name="twitter:image" content="https://lateliermya.fr/assets/photos/massage-visage-mains.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1800&q=80&fm=webp">
+<link rel="preload" as="image" href="assets/photos/massage-visage-mains.webp" media="(min-width:801px)">
+<link rel="preload" as="image" href="assets/photos/massage-visage-mains-800.webp" media="(max-width:800px)">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/composants.css">
 <style>
@@ -140,7 +141,7 @@ nav.open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45de
 }
 .hero-img{
   position:absolute;inset:0;
-  background-image:url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1800&q=80&fm=webp');
+  background-image:url('assets/photos/massage-visage-mains.webp');
   background-size:cover;background-position:center;
 }
 .hero-content{
@@ -325,7 +326,8 @@ nav.open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45de
 }
 .gallery-item{flex-shrink:0;position:relative;overflow:hidden;border-radius:4px}
 .gallery-item{height:400px;flex-shrink:0;}
-.gallery-item:nth-child(1){width:320px}
+.gallery-item{width:270px}
+.gallery-item:nth-child(1){width:270px}
 .gallery-item:nth-child(2){width:250px}
 .gallery-item:nth-child(3){width:290px}
 .gallery-item:nth-child(4){width:360px}
@@ -554,6 +556,8 @@ footer{background:var(--brun);padding:5rem 5rem 2.5rem;border-top:1px solid rgba
 }
 
 /* ─── v3 : note, quiz, Myriam, avis, Maps ─── */
+.hero-img{background-position:65% 40%}
+@media (max-width:800px){.hero-img{background-image:url('assets/photos/massage-visage-mains-800.webp')!important;background-position:62% 50%}}
 h1.hero-eyebrow{display:block;font-weight:400;font-family:'DM Sans',sans-serif;line-height:1.8}
 h1.hero-eyebrow::before{display:inline-block;margin-right:0.6rem;vertical-align:middle}
 @media (min-width:769px){.hero-eyebrow-loc{white-space:nowrap}}
@@ -595,7 +599,7 @@ a.soin:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
 .google-head{display:flex;align-items:center;gap:0.8rem;color:var(--ivoire);margin-bottom:1rem;font-size:0.9rem}
 .google-head b{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;color:var(--terra-light)}
 .faq-item p a{color:var(--terra-dark)}
-.loca-map .map-consent{background-image:linear-gradient(rgba(243,235,224,0.88),rgba(243,235,224,0.88)),url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800&q=60&fm=webp');border-radius:8px}
+.loca-map .map-consent{background-image:linear-gradient(rgba(243,235,224,0.88),rgba(243,235,224,0.88)),url('assets/photos/cabine-soin-institut-800.webp');border-radius:8px}
 .open-now.is-closed{color:var(--terra-dark)}
 .loca-info-val .open-now.is-open{color:#2F7A47}
 footer .open-now.is-closed{color:var(--terra-light)}
@@ -812,8 +816,8 @@ footer .open-now.is-open{color:#7FB38A}
  "priceRange": "€€",
  "currenciesAccepted": "EUR",
  "image": [
-  "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1200&q=80&fm=webp",
-  "https://lateliermya.fr/assets/photos/salle-de-soin.webp"
+  "https://lateliermya.fr/assets/photos/massage-visage-mains.webp",
+  "https://lateliermya.fr/assets/photos/cabine-soin-institut.webp", "https://lateliermya.fr/assets/photos/myriam-portrait.webp"
  ],
  "logo": "https://lateliermya.fr/assets/icons/icon-512.png",
  "address": {
@@ -1148,7 +1152,7 @@ footer .open-now.is-open{color:#7FB38A}
 
 <!-- HERO -->
 <section class="hero" data-hero>
-  <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1800&q=80&fm=webp')"></div>
+  <div class="hero-img" style="background-image:url('assets/photos/massage-visage-mains.webp')"></div>
   <div class="hero-bg"></div>
   <div class="hero-content">
     <h1 class="hero-eyebrow"><span>Institut de beauté &amp; bien-être</span><span class="hero-eyebrow-sep"> · </span><span class="hero-eyebrow-loc">Sainte-Geneviève-des-Bois, Essonne (91)</span></h1>
@@ -1177,7 +1181,7 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="soins-grid" id="soinsGrid">
     <a class="soin reveal" href="soins/head-spa.html">
-      <img class="soin-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&fm=webp" alt="Head Spa à Sainte-Geneviève-des-Bois, rituel du cuir chevelu" width="600" height="800">
+      <img class="soin-img" src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa sous la colonne d’eau chaude à Sainte-Geneviève-des-Bois" width="600" height="800">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Head Spa</h3>
@@ -1186,7 +1190,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-1" href="soins/kobido.html">
-      <img class="soin-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp" alt="Kobido, massage facial japonais à L’Atelier Mya" width="600" height="800">
+      <img class="soin-img" src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Massage Kobido du visage à L’Atelier Mya" width="600" height="800">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Kobido</h3>
@@ -1195,7 +1199,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-2" href="soins/drainage-lymphatique.html">
-      <img class="soin-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp" alt="Drainage lymphatique brésilien à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique brésilien des jambes à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Drainage lymphatique</h3>
@@ -1204,7 +1208,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-3" href="soins/maderotherapie.html">
-      <img class="soin-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&fm=webp" alt="Madérothérapie, massage aux instruments en bois" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/myriam-massage-800.webp" alt="Soin du corps par Myriam, madérothérapie à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Madérothérapie</h3>
@@ -1213,7 +1217,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-4" href="soins/masque-led.html">
-      <img class="soin-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80&fm=webp" alt="Soin du visage et masque LED booster éclat" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/masque-led-luminotherapie-800.webp" alt="Séance de masque LED à L’Atelier Mya" loading="lazy" width="600" height="800">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Masque LED</h3>
@@ -1235,7 +1239,7 @@ footer .open-now.is-open{color:#7FB38A}
 <section class="section-intro" id="philosophie">
   <div class="intro-left reveal">
     <div class="intro-img-wrap">
-      <img class="intro-img-main" src="assets/photos/salle-de-soin.webp" width="600" height="776" loading="lazy" alt="Salle de soin de L'Atelier Mya">
+      <img class="intro-img-main" src="assets/photos/cabine-soin-institut-800.webp" width="800" height="1204" loading="lazy" alt="Cabine de soin de L’Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois">
       <div class="intro-img-badge">
         <div class="intro-img-badge-val">100%</div>
         <div class="intro-img-badge-label">Naturel</div>
@@ -1270,7 +1274,7 @@ footer .open-now.is-open{color:#7FB38A}
 
 <!-- MYRIAM — texte dans _outils/contenu_soins.py (MYRIAM), à faire valider -->
 <section class="section-myriam" id="myriam">
-  <div class="myriam-visual reveal"><span class="monogram" aria-hidden="true">M</span></div>
+  <div class="myriam-visual reveal"><img src="assets/photos/myriam-portrait-800.webp" alt="Myriam, fondatrice et praticienne de L’Atelier Mya" width="800" height="1219" loading="lazy"></div>
   <div>
     <div class="section-eyebrow reveal">Votre praticienne</div>
     <h2 class="reveal reveal-delay-1">Qui est <em>Myriam ?</em></h2>
@@ -1293,46 +1297,70 @@ footer .open-now.is-open{color:#7FB38A}
   <div class="gallery-strip" id="galleryStrip" data-instagram>
     <div class="gallery-track">
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80&fm=webp" alt="Ambiance cocooning de l'institut L'Atelier Mya à Sainte-Geneviève-des-Bois">
+      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">L’institut</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/ambiance-institut-800.webp" alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200">
       <div class="gallery-item-label">Ambiance</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80&fm=webp" alt="Soin du visage à l'institut L'Atelier Mya">
-      <div class="gallery-item-label">Soins</div>
+      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=560&q=80&fm=webp" alt="Massage relaxant institut de bien-être Essonne">
-      <div class="gallery-item-label">Massage</div>
+      <img src="assets/photos/bol-tibetain-800.webp" alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Détente</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80&fm=webp" alt="Espace détente institut L'Atelier Mya">
-      <div class="gallery-item-label">Relaxation</div>
+      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Soins visage</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=520&q=80&fm=webp" alt="Moment bien-être à L'Atelier Mya, institut Sainte-Geneviève-des-Bois">
-      <div class="gallery-item-label">Bien-être</div>
+      <img src="assets/photos/myriam-kobido-800.webp" alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Kobido</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/head-spa-shampoing-800.webp" alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Head Spa</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Savoir-faire</div>
     </div>
     </div>
     <div class="gallery-track" aria-hidden="true">
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=80&fm=webp" alt="Ambiance cocooning de l'institut L'Atelier Mya à Sainte-Geneviève-des-Bois">
+      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="" data-alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">L’institut</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/ambiance-institut-800.webp" alt="" data-alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200">
       <div class="gallery-item-label">Ambiance</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80&fm=webp" alt="Soin du visage à l'institut L'Atelier Mya">
-      <div class="gallery-item-label">Soins</div>
+      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="" data-alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=560&q=80&fm=webp" alt="Massage relaxant institut de bien-être Essonne">
-      <div class="gallery-item-label">Massage</div>
+      <img src="assets/photos/bol-tibetain-800.webp" alt="" data-alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Détente</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700&q=80&fm=webp" alt="Espace détente institut L'Atelier Mya">
-      <div class="gallery-item-label">Relaxation</div>
+      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="" data-alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Soins visage</div>
     </div>
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=520&q=80&fm=webp" alt="Moment bien-être à L'Atelier Mya, institut Sainte-Geneviève-des-Bois">
-      <div class="gallery-item-label">Bien-être</div>
+      <img src="assets/photos/myriam-kobido-800.webp" alt="" data-alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Kobido</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/head-spa-shampoing-800.webp" alt="" data-alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Head Spa</div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="" data-alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200">
+      <div class="gallery-item-label">Savoir-faire</div>
     </div>
     </div>
   </div>
@@ -1347,7 +1375,7 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="rituels-grid m-carousel">
     <div class="rituel-card reveal">
-      <img class="rituel-card-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80&fm=webp" alt="Cure Kobido 5 séances" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/kobido-pressions-visage-800.webp" alt="Cure Kobido 5 séances" loading="lazy">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Kobido</h3>
         <ul class="rituel-soins">
@@ -1362,7 +1390,7 @@ footer .open-now.is-open{color:#7FB38A}
     </div>
     <div class="rituel-card star reveal reveal-delay-1">
       <div class="rituel-badge">Le plus demandé</div>
-      <img class="rituel-card-img" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80&fm=webp" alt="Cure drainage lymphatique" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/drainage-jambes-legeres-800.webp" alt="Cure drainage lymphatique" loading="lazy">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Drainage lymphatique</h3>
         <ul class="rituel-soins">
@@ -1376,7 +1404,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </div>
     <div class="rituel-card reveal reveal-delay-2">
-      <img class="rituel-card-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80&fm=webp" alt="Cure madérothérapie" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/massage-epaules-relaxant-800.webp" alt="Cure madérothérapie" loading="lazy">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Madérothérapie</h3>
         <ul class="rituel-soins">
@@ -1397,45 +1425,11 @@ footer .open-now.is-open{color:#7FB38A}
 
 <!-- TEMOIGNAGES -->
 <section class="section-temoignages" id="avis">
-  <div class="temoignages-header">
-    <div class="section-eyebrow reveal" style="justify-content:center;color:var(--terra-light)">Ce qu'elles disent</div>
-    <h2 class="reveal reveal-delay-1" style="color:var(--ivoire)">Avis de nos <em style="color:var(--terra-light)">clientes</em></h2>
-    <a class="temo-rating reveal reveal-delay-2" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener"><b>5,0</b> ★★★★★ · 69 avis vérifiés sur Planity</a>
+  <div class="av-head">
+    <div class="section-eyebrow reveal" style="color:var(--terra-light)">Ce qu’elles en disent</div>
+    <h2 class="reveal" style="color:var(--ivoire)">Elles sont reparties <em style="color:var(--terra-light)">détendues</em></h2>
   </div>
-  <div class="avis-grid m-carousel">
-    <figure class="avis reveal">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« Un rdv magique. Myriam est une experte et je suis très contente de l&#x27;avoir rencontrée. Un massage crânien excellent et une ambiance cocooning garantie. »</blockquote>
-      <figcaption>Avis vérifié Planity · Head Spa · 04/10/2026</figcaption>
-    </figure>
-    <figure class="avis reveal reveal-delay-1">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« Toujours un plaisir de me rendre à L&#x27;atelier MYA. Cette fois-ci pour tester la madéro, toujours très bien reçue et très bien conseillée par Myriam. »</blockquote>
-      <figcaption>Avis vérifié Planity · Madérothérapie · 18/11/2026</figcaption>
-    </figure>
-    <figure class="avis reveal reveal-delay-2">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« Kobido signature : une prestation que je ne regrette pas. Bel accueil, on ressort totalement détendue. Je conseille à 100 %. »</blockquote>
-      <figcaption>Avis vérifié Planity · Kobido · 12/08/2026</figcaption>
-    </figure>
-    <figure class="avis reveal">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« Drainage lymphatique au top, des résultats visibles dès la première séance. Praticienne douce et à l&#x27;écoute. »</blockquote>
-      <figcaption>Avis vérifié Planity · Drainage · 03/07/2026</figcaption>
-    </figure>
-    <figure class="avis reveal reveal-delay-1">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« J&#x27;ai testé plusieurs soins et je suis à chaque fois ravie de la qualité des prestations, toujours un moment de détente, dans un cadre très apaisant, décoré avec soin. »</blockquote>
-      <figcaption>Avis vérifié Planity · Plusieurs soins · 16/09/2026</figcaption>
-    </figure>
-    <figure class="avis reveal reveal-delay-2">
-      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-      <blockquote>« Séance super, soins de qualité et un accueil chaleureux. »</blockquote>
-      <figcaption>Avis vérifié Planity · 21/11/2026</figcaption>
-    </figure>
-  </div>
-  <div class="google-reviews" id="googleReviews" hidden></div>
-  <div class="temo-actions"><a href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Lire les 69 avis sur Planity ↗</a></div>
+  <div class="av-app" id="avisApp" role="region" aria-roledescription="carrousel" aria-label="Avis clientes"></div>
 </section>
 
 <!-- FAQ -->
@@ -1672,27 +1666,12 @@ soinCards.forEach(card => {
   }).catch(function () {});
 })();
 
-// Avis Google (si configuré sur Netlify)
-(function () {
-  var box = document.getElementById('googleReviews');
-  if (!box || !(window.MYA_CONFIG || {}).googleReviews) return;
-  fetch(MYA_CONFIG.functionsUrl + '/google-reviews').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.reviews || !d.reviews.length) return;
-    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    box.innerHTML = '<div class="google-head"><b>' + String(d.rating).replace('.', ',') + '</b> ★ sur Google · ' + d.count + ' avis' +
-      (d.url ? ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener" style="color:var(--terra-light)">Voir sur Google ↗</a>' : '') + '</div>' +
-      '<div class="avis-grid">' + d.reviews.slice(0, 3).map(function (v) {
-        var t = v.text.length > 260 ? v.text.slice(0, 257) + '…' : v.text;
-        return '<figure class="avis"><div class="avis-stars">' + '★★★★★'.slice(0, Math.round(v.rating || 5)) + '</div><blockquote>« ' + esc(t) + ' »</blockquote>' +
-          '<figcaption>' + (v.authorUrl ? '<a href="' + esc(v.authorUrl) + '" target="_blank" rel="noopener" style="color:inherit">' + esc(v.author) + '</a>' : esc(v.author)) + ' · Google · ' + esc(v.when) + '</figcaption></figure>';
-      }).join('') + '</div>';
-    box.hidden = false;
-  }).catch(function () {});
-})();
+
 </script>
 <div class="mobile-book" role="complementary" aria-label="Réservation rapide"><span>L’Atelier Mya<br><b>★ 5,0 · 69 avis</b></span><a href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a></div>
 <script src="assets/config.js"></script>
 <script src="assets/catalogue.js"></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/avis.js" defer></script>
 </body>
 </html>

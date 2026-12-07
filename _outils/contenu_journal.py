@@ -14,7 +14,7 @@ dict(
     date="2026-11-20",
     lecture="4 min",
     soin="head-spa",
-    img="1522337360788-8b13dee7a37e",
+    img="@head-spa-rituel",
     chapo="Pendant la grossesse, le besoin de lâcher-prise est immense… et les soins autorisés semblent soudain bien rares. Bonne nouvelle : le Head Spa fait partie des moments de détente possibles, à condition de respecter quelques règles simples.",
     blocs=[
         ("h2", "Oui, mais pas au premier trimestre sans avis médical"),
@@ -44,7 +44,7 @@ dict(
     date="2026-11-12",
     lecture="5 min",
     soin="drainage-lymphatique",
-    img="1544161515-4ab6ce6db874",
+    img="@massage-epaules-relaxant",
     chapo="Après la naissance, beaucoup de jeunes mamans ont l’impression que leur corps ne leur appartient plus tout à fait : jambes lourdes, chevilles gonflées, ventre distendu. Le drainage lymphatique peut aider à retrouver de la légèreté, à condition de choisir le bon moment.",
     blocs=[
         ("h2", "Pourquoi le corps retient de l’eau après la grossesse"),
@@ -72,7 +72,7 @@ dict(
     date="2026-11-05",
     lecture="4 min",
     soin="maderotherapie",
-    img="1515377905703-c4788e51af15",
+    img="@myriam-soin",
     chapo="C’est la question que l’on pose le plus souvent à l’institut. La réponse honnête : cela dépend de votre objectif, de votre peau et de votre régularité. Voici des repères concrets pour savoir à quoi vous attendre.",
     blocs=[
         ("h2", "Dès la première séance : une peau plus lisse et plus légère"),
@@ -99,7 +99,7 @@ dict(
     date="2026-10-28",
     lecture="4 min",
     soin="kobido",
-    img="1616394584738-fc6e612e71b9",
+    img="@kobido-pressions-visage",
     chapo="Tous deux promettent un visage plus lumineux et plus ferme, tous deux viennent d’Asie, et tous deux ont envahi les réseaux sociaux. Pourtant, le Kobido et le Gua Sha sont deux approches bien différentes.",
     blocs=[
         ("h2", "Deux origines, deux philosophies"),

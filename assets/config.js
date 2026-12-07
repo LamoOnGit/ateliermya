@@ -23,7 +23,13 @@ window.MYA_CONFIG = {
   functionsUrl: 'https://gsriapmzlbyzmznkssrt.supabase.co/functions/v1',
   // Optionnelles : renvoient simplement "rien" tant que les clés API ne sont pas
   // enregistrées dans Supabase > Edge Functions > Secrets.
-  googleReviews: true,
+  // Avis Google en direct sur l'accueil (API officielle Google Maps / Places).
+  // 1. Clé API Google Cloud restreinte au site (référent https://lateliermya.fr/*)
+  //    et aux API « Maps JavaScript API » + « Places API (New) ».
+  // 2. Identifiant de la fiche (Place ID), ex. 'ChIJ…' : outil « Place ID Finder ».
+  // Vide = seuls les avis Planity sont affichés.
+  googleMapsKey: '',
+  googlePlaceId: '',
   instagramFeed: true,
 
   // Supabase (clé publique "anon" : normale ici, la sécurité vient des règles RLS)
