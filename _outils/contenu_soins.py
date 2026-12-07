@@ -537,7 +537,7 @@ dict(
             "Lésion cutanée suspecte"],
     faq=[("Le masque LED chauffe-t-il ?", "Non, la lumière LED ne chauffe pas la peau. Le soin est indolore et très reposant."),
          ("Peut-on le faire seul ?", "Oui, la séance seule dure 20 minutes (30 €). En option à la suite d’un autre soin, elle est à 15 €."),
-         ("Est-ce compatible avec la grossesse ?", "Non, la luminothérapie est déconseillée pendant toute la grossesse.")],
+         ("Est-ce compatible avec la grossesse ?", "Non, la luminothérapie est interdite pendant toute la grossesse.")],
     lies=["kobido", "drainage-lymphatique-visage", "head-spa"],
 ),
 ]

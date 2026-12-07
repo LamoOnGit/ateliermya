@@ -122,7 +122,7 @@ footer .hours li{font-size:0.84rem}
 .article-hero h1{font-family:var(--font-title);font-weight:400;font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.12;margin-bottom:1.2rem}
 .article-hero .lead{margin-bottom:1rem}
 .article-meta{font-size:0.8rem;color:var(--muted)}
-.article-cover{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:var(--radius);margin-top:2.5rem;box-shadow:var(--shadow)}
+.article-cover{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:var(--radius);margin-top:2.5rem;box-shadow:var(--shadow)}
 .article-body{padding:3rem 0 1rem;max-width:none}
 .article-body h2{font-family:var(--font-title);font-weight:400;font-size:1.7rem;margin:2.2rem 0 0.9rem;line-height:1.25}
 .article-body p{color:#4A3529;font-size:1.04rem;line-height:1.85;margin-bottom:1.1rem}
@@ -348,3 +348,17 @@ footer .hours li{font-size:0.84rem}
 /* ─── Fluidité : animations en pause hors écran, rendu différé des sections basses ─── */
 .anim-off .gallery-track,.anim-off .av-dot i{animation-play-state:paused!important}
 .section-faq,.section-seo,.section-localisation,.site-footer,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* ─── Encart quiz (accueil) et guide « quel soin choisir » ─── */
+.quiz-teaser{display:flex;align-items:center;justify-content:space-between;gap:2rem 3rem;flex-wrap:wrap}
+.quiz-teaser>div{flex:1 1 420px;max-width:640px}
+.quiz-teaser-kicker{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--terra-light);margin-bottom:0.8rem}
+.quiz-teaser-title{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:0.7rem;color:var(--ivoire)}
+.quiz-teaser-title em{color:var(--terra-light)}
+.quiz-teaser p{color:rgba(250,246,241,0.78);line-height:1.7}
+.quiz-teaser .btn{flex:0 0 auto}
+.quiz-teaser .btn-primary{background:var(--terra-light);color:var(--brun)}
+.guide-envies{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.guide-soins{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0.55rem;font-size:0.9rem;line-height:1.55}
+.guide-soins li{padding-left:1rem;position:relative}
+.guide-soins li::before{content:'';position:absolute;left:0;top:0.62em;width:5px;height:5px;border-radius:50%;background:var(--terra)}

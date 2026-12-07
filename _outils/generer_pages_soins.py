@@ -212,7 +212,7 @@ def nav(active):
             </div>
             <div class="snav-menu-foot">
               <a href="{R}soins/index.html"{cur('soins')}>Tous les soins &amp; tarifs →</a>
-              <a href="{R}soins/index.html#quiz">Quel soin pour moi ?</a>
+              <a href="{R}soins/quel-soin-choisir.html"{cur('quiz')}>Quel soin pour moi ?</a>
             </div>
           </div>
         </div>
@@ -254,7 +254,7 @@ def footer():
         <ul>
           <li><a href="{R}index.html">Accueil</a></li>
           <li><a href="{R}soins/index.html">Soins &amp; tarifs</a></li>
-          <li><a href="{R}soins/index.html#quiz">Quel soin pour moi ?</a></li>
+          <li><a href="{R}soins/quel-soin-choisir.html">Quel soin pour moi ?</a></li>
           <li><a href="{R}journal/index.html">Le journal</a></li>
           <li><a href="{R}carte-cadeau.html">Offrir une carte cadeau</a></li>
           <li><a href="{PLANITY}" {EXT}>Prendre rendez-vous</a></li>
@@ -569,7 +569,7 @@ def page_soin(s):
     <div class="sec-head reveal">
       <div class="eyebrow">À découvrir aussi</div>
       <h2>Soins <em>complémentaires</em></h2>
-      <p><a href="{R}soins/index.html" class="link">Voir tous les soins et tarifs →</a> · <a href="{R}soins/index.html#quiz" class="link">Quel soin est fait pour moi ?</a></p>
+      <p><a href="{R}soins/index.html" class="link">Voir tous les soins et tarifs →</a> · <a href="{R}soins/quel-soin-choisir.html" class="link">Quel soin est fait pour moi ?</a></p>
     </div>
     <div class="related m-carousel m-carousel-sm">
 {related_cards(s['lies'])}
@@ -629,7 +629,7 @@ def page_hub():
       <h1>Soins &amp; tarifs <em>de votre institut de beauté</em><small>L’Atelier Mya, à Sainte-Geneviève-des-Bois en Essonne (91)</small></h1>
       <p class="lead">Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et luminothérapie : retrouvez chaque soin en détail, son histoire, ses bienfaits et toutes ses formules. Réservation en ligne 24h/24, paiement sur place.</p>
       <div class="btns" style="margin-top:2rem">
-        <a class="btn btn-primary" href="#quiz">Quel soin pour moi ?</a>
+        <a class="btn btn-primary" href="quel-soin-choisir.html">Quel soin pour moi ?</a>
         <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
       </div>
     </div>
@@ -644,15 +644,95 @@ def page_hub():
     </div>
   </div>
 </section>
-{quiz_section()}
 <section class="sec sec-alt" id="tarifs">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Tarifs</div>
       <h2>Toutes les <em>formules</em></h2>
-      <p>Tarifs en vigueur, identiques à ceux de la réservation en ligne. Chaque soin peut être <a href="{R}carte-cadeau.html" class="link">offert en carte cadeau</a>, valable 6 mois.</p>
+      <p>Tarifs en vigueur, identiques à ceux de la réservation en ligne. Chaque soin peut être <a href="{R}carte-cadeau.html" class="link">offert en carte cadeau</a>, valable 6 mois (12 mois pour les cures).</p>
     </div>
 {chr(10).join(groups)}
+  </div>
+</section>
+{local_block('soin', titre_local='Votre institut de beauté <em>en Essonne (91)</em>')}
+</main>
+{footer()}
+"""
+    html += scripts(f'<script src="{R}assets/catalogue.js"></script>\n')
+    return html
+
+
+# ─── Page « Quel soin choisir ? » (quiz) ───────────────────────────────────
+GUIDE_ENVIES = [
+    ("Me détendre profondément", "Le stress s’accumule, vous dormez mal, vous avez besoin de déconnecter.",
+     [("head-spa", "le rituel japonais du cuir chevelu, la détente absolue"), ("kobido", "un massage du visage enveloppant et très relaxant")]),
+    ("Un visage plus frais et lumineux", "Teint terne, traits tirés, envie d’un effet bonne mine naturel.",
+     [("kobido", "le lifting naturel japonais, pour des traits plus toniques"), ("drainage-lymphatique-visage", "dégonfle et désengorge le visage"),
+      ("masque-led", "la luminothérapie, en complément pour l’éclat")]),
+    ("Affiner ma silhouette", "Cellulite, rétention d’eau, sensation de lourdeur sur le corps.",
+     [("maderotherapie", "le massage aux outils en bois, qui travaille la cellulite"), ("drainage-lymphatique", "la méthode brésilienne, qui dégonfle et redessine")]),
+    ("Soulager mes jambes", "Jambes lourdes, gonflées en fin de journée, chevilles qui marquent.",
+     [("drainage-jambes-legeres", "un drainage ciblé sur les jambes, effet légèreté immédiat"), ("drainage-lymphatique", "pour un travail complet du corps")]),
+]
+FAQ_QUIZ = [
+    ("Comment fonctionne le quiz ?", "Quatre questions suffisent : votre envie du moment, une séance ou un programme, le temps dont vous disposez et votre budget. Le quiz vous propose ensuite les soins de L’Atelier Mya les plus adaptés, avec leur durée et leur prix, et un lien pour réserver directement."),
+    ("Je suis enceinte, quel soin choisir ?", "Le Head Spa est possible à partir du 2ᵉ trimestre (au 1er sur avis médical). La luminothérapie (masque LED) est en revanche interdite pendant toute la grossesse. En cas de doute, appelez l’institut avant de réserver."),
+    ("C’est ma première fois en institut, par quoi commencer ?", "Le Head Spa ou le Kobido sont parfaits pour découvrir : ce sont des soins doux, très relaxants, sans aucune préparation. Myriam prend le temps de vous expliquer chaque étape."),
+    ("Et si j’hésite encore ?", "Appelez l’institut au 06 38 46 74 14 : Myriam vous conseillera selon vos envies et votre peau. Vous pouvez aussi offrir le choix avec une carte cadeau."),
+]
+
+
+def page_quiz():
+    url = SITE + "/soins/quel-soin-choisir.html"
+    title = "Quel soin choisir ? Le quiz beauté | L’Atelier Mya, Essonne (91)"
+    meta = "Head Spa, Kobido, drainage, madérothérapie ou LED ? Répondez à 4 questions et découvrez le soin fait pour vous à L’Atelier Mya, Sainte-Geneviève-des-Bois (91)."
+    noms = {s["slug"]: s["nom_court"] for s in SOINS}
+    envies = "\n".join(f"""      <div class="benefit reveal"><div class="benefit-ico">{i + 1}</div><h3>{t}</h3><p>{d}</p>
+        <ul class="guide-soins">{"".join(f'<li><a href="{slug}.html" class="link">{noms[slug]}</a> : {why}</li>' for slug, why in soins)}</ul></div>"""
+                       for i, (t, d, soins) in enumerate(GUIDE_ENVIES))
+    faq = "\n".join(f"""    <details class="reveal"><summary>{q}</summary><p>{a}</p></details>""" for q, a in FAQ_QUIZ)
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Soins & tarifs", "item": SITE + "/soins/"},
+            {"@type": "ListItem", "position": 3, "name": "Quel soin choisir ?", "item": url}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ_QUIZ]},
+    ]
+    html = head(title, meta, url, img(SOINS[0]["img"][0], 1200, True), jsonld)
+    html += nav("quiz")
+    html += f"""
+<main>
+<section class="svc-hero svc-hero-simple">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{R}index.html">Accueil</a><span aria-hidden="true">/</span><a href="index.html">Soins</a><span aria-hidden="true">/</span><span>Quel soin choisir ?</span></nav>
+      <div class="eyebrow">Le quiz beauté</div>
+      <h1>Quel soin <em>choisir ?</em><small>4 questions pour trouver le soin fait pour vous à L’Atelier Mya, en Essonne (91)</small></h1>
+      <p class="lead">Head Spa, Kobido, drainage lymphatique, madérothérapie ou masque LED : chaque soin répond à une envie différente. Répondez au quiz, on vous dit lequel vous ira le mieux, avec sa durée et son prix.</p>
+    </div>
+  </div>
+</section>
+{quiz_section()}
+<section class="sec sec-alt" id="guide">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Le guide</div>
+      <h2>Le bon soin <em>selon votre envie</em></h2>
+      <p>Pas envie de faire le quiz ? Voici les soins que Myriam conseille le plus souvent, selon ce que vous recherchez.</p>
+    </div>
+    <div class="benefits guide-envies" style="--n:{len(GUIDE_ENVIES)}">
+{envies}
+    </div>
+  </div>
+</section>
+<section class="sec" id="questions">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow">Questions fréquentes</div><h2>Vous hésitez <em>encore ?</em></h2></div>
+    <div class="faq">
+{faq}
+    </div>
+    <p style="margin-top:2rem"><a href="index.html" class="link">Voir tous les soins et tarifs →</a> · <a href="{R}carte-cadeau.html" class="link">Offrir une carte cadeau →</a></p>
   </div>
 </section>
 {local_block('soin', titre_local='Votre institut de beauté <em>en Essonne (91)</em>')}
@@ -710,7 +790,7 @@ def page_article(a):
       <p class="lead">{a['chapo']}</p>
       <p class="article-meta">Par Myriam, L’Atelier Mya · <time datetime="{a['date']}">{date_fr(a['date'])}</time></p>
     </div>
-    <div class="wrap"><img class="article-cover" src="{img(a['img'], 1400)}" alt="{a['titre']} — L’Atelier Mya, Sainte-Geneviève-des-Bois" width="1400" height="700" fetchpriority="high"></div>
+    <div class="wrap"><img class="article-cover" src="{img(a['img'], 1400)}" alt="{a['titre']} — L’Atelier Mya, Sainte-Geneviève-des-Bois" width="1400" height="700" fetchpriority="high"{(' style="object-position:' + a['cadrage'] + '"') if a.get('cadrage') else ''}></div>
   </header>
   <div class="wrap wrap-narrow">
     <div class="article-body prose">
@@ -801,7 +881,8 @@ def catalogue():
 
 
 def sitemap():
-    urls = [(SITE + "/", "1.0", "weekly"), (SITE + "/soins/", "0.9", "monthly")]
+    urls = [(SITE + "/", "1.0", "weekly"), (SITE + "/soins/", "0.9", "monthly"),
+            (SITE + "/soins/quel-soin-choisir.html", "0.7", "monthly")]
     urls += [(f"{SITE}/soins/{s['slug']}.html", "0.8", "monthly") for s in SOINS]
     urls += [(SITE + "/journal/", "0.6", "weekly")]
     urls += [(f"{SITE}/journal/{a['slug']}.html", "0.6", "yearly") for a in ARTICLES]
@@ -916,6 +997,7 @@ if __name__ == "__main__":
     for s in SOINS:
         write(f"soins/{s['slug']}.html", page_soin(s))
     write("soins/index.html", page_hub())
+    write("soins/quel-soin-choisir.html", page_quiz())
     write("journal/index.html", page_journal())
     for a in ARTICLES:
         write(f"journal/{a['slug']}.html", page_article(a))

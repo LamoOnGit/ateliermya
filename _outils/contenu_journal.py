@@ -30,9 +30,9 @@ dict(
                 "Évitez une coloration dans les 48 h qui précèdent",
                 "Prévenez si vous êtes sujette aux malaises ou à l’hypotension",
                 "N’hésitez pas à demander une pause pour vous redresser à tout moment"]),
-        ("note", "Le masque LED (luminothérapie), proposé en option après certains soins, est en revanche déconseillé pendant toute la grossesse."),
+        ("note", "Le masque LED (luminothérapie), proposé en option après certains soins, est en revanche interdit pendant toute la grossesse."),
         ("h2", "Quel rituel choisir ?"),
-        ("p", "Le <strong>Rituel Découverte</strong> (45 min) est le plus adapté : assez long pour profiter pleinement du soin, assez court pour rester confortable allongée. Si vous vous sentez bien, le Rituel Essentiel, aux soins 100 % végétaux, est une belle alternative."),
+        ("p", "Le <strong>Rituel Prestige</strong> (1 h) est celui que l’on recommande : il laisse le temps de vraiment relâcher les tensions, avec des pauses pour vous redresser si besoin. Si vous vous sentez bien, le Rituel Essentiel (1 h), aux soins 100 % végétaux, est une belle alternative."),
         ("p", "En cas de doute, appelez l’institut au 06 38 46 74 14 avant de réserver : on trouvera ensemble la formule qui vous convient."),
     ],
 ),
@@ -72,7 +72,7 @@ dict(
     date="2026-11-05",
     lecture="4 min",
     soin="maderotherapie",
-    img="@myriam-soin",
+    img="@myriam-soin-visage",  # version horizontale : cadrage correct dans le bandeau de l'article
     chapo="C’est la question que l’on pose le plus souvent à l’institut. La réponse honnête : cela dépend de votre objectif, de votre peau et de votre régularité. Voici des repères concrets pour savoir à quoi vous attendre.",
     blocs=[
         ("h2", "Dès la première séance : une peau plus lisse et plus légère"),
