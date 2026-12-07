@@ -180,22 +180,62 @@
 })();
 </script>
 
-<nav class="nav" aria-label="Navigation principale">
-  <a class="nav-logo" href="../index.html">L'Atelier <em>Mya</em></a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="../soins/index.html">Soins &amp; tarifs</a></li>
-    <li><a href="../soins/head-spa.html">Head Spa</a></li>
-    <li><a href="../soins/kobido.html">Kobido</a></li>
-    <li><a href="../soins/drainage-lymphatique.html">Drainage</a></li>
-    <li><a href="../soins/maderotherapie.html">Madérothérapie</a></li>
-    <li><a href="../journal/index.html">Journal</a></li>
-    <li><a href="../carte-cadeau.html">Carte cadeau</a></li>
-  </ul>
-  <div class="nav-right">
-    <a class="nav-cta" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a>
-    <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+<header class="snav" id="siteNav">
+  <a class="snav-logo" href="../index.html" aria-label="L'Atelier Mya, accueil">L'Atelier <em>Mya</em></a>
+  <nav aria-label="Navigation principale">
+    <ul class="snav-links" id="snavLinks">
+      <li class="snav-has-menu">
+        <button type="button" class="snav-trigger is-active" aria-expanded="false" aria-controls="snavSoins">Soins <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="snav-menu" id="snavSoins">
+          <div class="snav-menu-inner">
+            <div class="snav-menu-grid">
+          <a class="snav-soin" href="../soins/head-spa.html">
+            <img src="../assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Head Spa</b><small>Rituel du cuir chevelu · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/kobido.html">
+            <img src="../assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Kobido à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Kobido</b><small>Massage facial japonais · dès 50 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/drainage-lymphatique.html">
+            <img src="../assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Drainage lymphatique</b><small>Méthode brésilienne · dès 90 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/drainage-lymphatique-visage.html">
+            <img src="../assets/photos/drainage-lymphatique-visage-800.webp" alt="Drainage visage à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Drainage visage</b><small>Visage dégonflé · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/drainage-jambes-legeres.html" aria-current="page">
+            <img src="../assets/photos/drainage-jambes-legeres-800.webp" alt="Jambes légères à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Jambes légères</b><small>Jambes lourdes · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/maderotherapie.html">
+            <img src="../assets/photos/myriam-massage-800.webp" alt="Madérothérapie à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Madérothérapie</b><small>Silhouette & cellulite · dès 85 €</small></span>
+          </a>
+          <a class="snav-soin" href="../soins/masque-led.html">
+            <img src="../assets/photos/masque-led-luminotherapie-800.webp" alt="Masque LED à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Masque LED</b><small>Éclat du teint · dès 15 €</small></span>
+          </a>
+            </div>
+            <div class="snav-menu-foot">
+              <a href="../soins/index.html">Tous les soins &amp; tarifs →</a>
+              <a href="../soins/index.html#quiz">Quel soin pour moi ?</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a href="../soins/index.html#tarifs">Tarifs</a></li>
+      <li><a href="../index.html#myriam">L’institut</a></li>
+      <li><a href="../journal/index.html">Journal</a></li>
+      <li><a href="../carte-cadeau.html">Carte cadeau</a></li>
+    </ul>
+  </nav>
+  <div class="snav-right">
+    <a class="snav-cta" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a>
+    <button class="snav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="snavLinks"><span></span><span></span><span></span></button>
   </div>
-</nav>
+</header>
 
 <main>
 <section class="svc-hero">

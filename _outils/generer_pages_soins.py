@@ -166,26 +166,53 @@ def head(title, meta, canonical, og_img, jsonld, og_type="website", og_alt="L’
 """
 
 
+ACCROCHES = {"head-spa": "Rituel du cuir chevelu", "kobido": "Massage facial japonais",
+             "drainage-lymphatique": "Méthode brésilienne", "drainage-lymphatique-visage": "Visage dégonflé",
+             "drainage-jambes-legeres": "Jambes lourdes", "maderotherapie": "Silhouette & cellulite",
+             "masque-led": "Éclat du teint"}
+
+
 def nav(active):
+    """Barre de navigation unique, identique sur toutes les pages (accueil compris)."""
     def cur(k):
         return ' aria-current="page"' if k == active else ""
+    soins_actif = active == "soins" or active in BY_SLUG
+    items = "\n".join(
+        f'''          <a class="snav-soin" href="{R}soins/{s['slug']}.html"{cur(s['slug'])}>
+            <img src="{R}assets/photos/{s['img'][0][1:]}-800.webp" alt="{s['nom_court']} à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>{s['nom_court']}</b><small>{ACCROCHES[s['slug']]} · dès {min(f['prix'] for f in s['formules'])} €</small></span>
+          </a>''' for s in SOINS)
+    chevron = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
     return f"""
-<nav class="nav" aria-label="Navigation principale">
-  <a class="nav-logo" href="{R}index.html">L'Atelier <em>Mya</em></a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="{R}soins/index.html"{cur('soins')}>Soins &amp; tarifs</a></li>
-    <li><a href="{R}soins/head-spa.html"{cur('head-spa')}>Head Spa</a></li>
-    <li><a href="{R}soins/kobido.html"{cur('kobido')}>Kobido</a></li>
-    <li><a href="{R}soins/drainage-lymphatique.html"{cur('drainage-lymphatique')}>Drainage</a></li>
-    <li><a href="{R}soins/maderotherapie.html"{cur('maderotherapie')}>Madérothérapie</a></li>
-    <li><a href="{R}journal/index.html"{cur('journal')}>Journal</a></li>
-    <li><a href="{R}carte-cadeau.html">Carte cadeau</a></li>
-  </ul>
-  <div class="nav-right">
-    <a class="nav-cta" href="{PLANITY}" {EXT}>Réserver</a>
-    <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+<header class="snav" id="siteNav">
+  <a class="snav-logo" href="{R}index.html" aria-label="L'Atelier Mya, accueil">L'Atelier <em>Mya</em></a>
+  <nav aria-label="Navigation principale">
+    <ul class="snav-links" id="snavLinks">
+      <li class="snav-has-menu">
+        <button type="button" class="snav-trigger{' is-active' if soins_actif else ''}" aria-expanded="false" aria-controls="snavSoins">Soins {chevron}</button>
+        <div class="snav-menu" id="snavSoins">
+          <div class="snav-menu-inner">
+            <div class="snav-menu-grid">
+{items}
+            </div>
+            <div class="snav-menu-foot">
+              <a href="{R}soins/index.html"{cur('soins')}>Tous les soins &amp; tarifs →</a>
+              <a href="{R}soins/index.html#quiz">Quel soin pour moi ?</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a href="{R}soins/index.html#tarifs">Tarifs</a></li>
+      <li><a href="{R}index.html#myriam">L’institut</a></li>
+      <li><a href="{R}journal/index.html"{cur('journal')}>Journal</a></li>
+      <li><a href="{R}carte-cadeau.html"{cur('carte-cadeau')}>Carte cadeau</a></li>
+    </ul>
+  </nav>
+  <div class="snav-right">
+    <a class="snav-cta" href="{PLANITY}" {EXT}>Réserver</a>
+    <button class="snav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="snavLinks"><span></span><span></span><span></span></button>
   </div>
-</nav>
+</header>
 """
 
 
@@ -782,6 +809,23 @@ def page_gabarit(name):
         R = old
 
 
+def injecter_nav_accueil():
+    """Remplace la navigation de index.html par la navigation commune."""
+    global R
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as fh:
+        h = fh.read()
+    old, R = R, ""
+    try:
+        bloc = "<!--NAV-START-->" + nav("accueil") + "<!--NAV-END-->"
+    finally:
+        R = old
+    h = re.sub(r"<!--NAV-START-->.*?<!--NAV-END-->", lambda m: bloc, h, flags=re.S)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(h)
+    print("index.html (navigation)")
+
+
 def write(rel, content):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -804,4 +848,5 @@ if __name__ == "__main__":
     for g in sorted(os.listdir(os.path.join(ROOT, "_outils", "gabarits"))):
         if g.endswith(".html"):
             write(g, page_gabarit(g))
+    injecter_nav_accueil()
     write("sitemap.xml", sitemap())

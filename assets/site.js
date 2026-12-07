@@ -68,20 +68,22 @@
   }
   window.MYA_TRACK = track;
 
-  // ─── Menu mobile (pages générées : <nav class="nav">) ────────
-  var nav = $('.nav');
-  var burger = $('.nav-burger');
-  if (nav && burger) {
-    burger.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    $$('.nav-links a', nav).forEach(function (a) {
-      a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); });
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
-    });
+  // ─── Navigation commune ──────────────────────────────────────
+  var snav = $('#siteNav');
+  if (snav) {
+    var burger = $('.snav-burger', snav), item = $('.snav-has-menu', snav), trigger = $('.snav-trigger', snav);
+    var setMenu = function (open) { item.classList.toggle('open', open); trigger.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    var setPanel = function (open) { snav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); if (!open) setMenu(false); };
+    burger.addEventListener('click', function () { setPanel(!snav.classList.contains('open')); });
+    trigger.addEventListener('click', function () { setMenu(!item.classList.contains('open')); });
+    // Au survol (ordinateur), on garde l'état accessible à jour
+    item.addEventListener('mouseenter', function () { if (matchMedia('(hover:hover) and (min-width:901px)').matches) trigger.setAttribute('aria-expanded', 'true'); });
+    item.addEventListener('mouseleave', function () { if (matchMedia('(hover:hover) and (min-width:901px)').matches) setMenu(false); });
+    $$('a', snav).forEach(function (a) { a.addEventListener('click', function () { setPanel(false); }); });
+    document.addEventListener('click', function (e) { if (!snav.contains(e.target)) setPanel(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (item.classList.contains('open')) trigger.focus(); setPanel(false); } });
+    var onNavScroll = function () { snav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onNavScroll, { passive: true }); onNavScroll();
   }
 
   // ─── Apparition au scroll ────────────────────────────────────

@@ -65,70 +65,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--ivoire);color:var(--brun)
 ::-webkit-scrollbar-track{background:var(--ivoire2)}
 ::-webkit-scrollbar-thumb{background:var(--terra-light);border-radius:2px}
 
-/* ─── NAV ─── */
-nav{
-  position:fixed;top:1.1rem;left:50%;transform:translateX(-50%);z-index:200;
-  display:flex;align-items:center;justify-content:space-between;gap:2.7rem;width:max-content;max-width:calc(100% - 3rem);
-  background:rgba(253,250,247,0.82);
-  border:1px solid rgba(255,255,255,0.4);
-  border-radius:999px;
-  padding:0.55rem 0.55rem 0.55rem 2.4rem;
-  box-shadow:0 8px 32px rgba(61,43,31,0.12);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-  transition:box-shadow 0.4s ease,background 0.4s ease;
-}
-nav.scrolled{
-  background:rgba(253,250,247,0.94);
-  box-shadow:0 10px 32px rgba(61,43,31,0.18);
-}
-.nav-logo{
-  font-family:'Fraunces',serif;
-  font-weight:400;font-style:italic;
-  letter-spacing:0.06em;color:var(--brun);
-  font-size:1.25rem;white-space:nowrap;
-}
-.nav-logo em{font-style:normal;color:var(--terra)}
-.nav-pill{
-  position:relative;display:flex;align-items:center;gap:0.1rem;
-  list-style:none;
-}
-.nav-pill-tab{position:relative;z-index:2}
-.nav-pill-tab a{
-  display:block;
-  padding:0.6rem 1.1rem;
-  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
-  color:var(--brun);text-decoration:none;transition:color 0.25s;white-space:nowrap;
-}
-.nav-pill-tab.is-active a{color:var(--blanc) !important}
-.nav-pill-cursor{
-  position:absolute;z-index:1;top:2px;bottom:2px;left:0;width:0;
-  border-radius:999px;background:var(--terra-dark);opacity:0;
-  transition:left 0.3s cubic-bezier(0.22,1,0.36,1),width 0.3s cubic-bezier(0.22,1,0.36,1),opacity 0.2s;
-  pointer-events:none;list-style:none;
-}
-.nav-cta{
-  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
-  padding:0.8rem 2rem;background:var(--terra-dark);color:var(--blanc);
-  border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
-  transition:filter 0.3s;border-radius:999px;font-weight:400;
-  white-space:nowrap;
-}
-.nav-cta:hover{filter:brightness(1.15)}
-a.nav-cta{text-decoration:none;display:inline-block}
-.nav-right{display:flex;align-items:center;gap:0.5rem}
-.nav-burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(196,133,106,0.3);background:var(--blanc);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
-.nav-burger span{display:block;width:16px;height:1.5px;background:var(--brun);transition:transform .3s,opacity .3s}
-nav.open .nav-burger span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
-nav.open .nav-burger span:nth-child(2){opacity:0}
-nav.open .nav-burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
-.mobile-menu{display:none;position:absolute;top:calc(100% + 0.6rem);left:0;right:0;flex-direction:column;background:var(--blanc);border-radius:22px;padding:0.6rem;box-shadow:0 20px 50px rgba(61,43,31,0.18)}
-.mobile-menu a{padding:0.9rem 1rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--brun);text-decoration:none;border-radius:14px}
-.mobile-menu a:hover{background:var(--ivoire2)}
-.temo-rating{display:inline-flex;align-items:center;gap:0.7rem;margin-top:1.2rem;padding:0.55rem 1.2rem;border:1px solid rgba(196,133,106,0.3);border-radius:999px;color:rgba(250,246,241,0.75);font-size:0.78rem;text-decoration:none}
-.temo-rating b{font-family:'Fraunces',serif;font-weight:400;color:var(--terra);font-size:1.05rem}
-@media (prefers-reduced-motion:reduce){.gallery-track,.temoignage-col{animation:none!important}.reveal{opacity:1;transform:none}}
-
 /* ─── HERO ─── */
 .hero{
   height:100vh;position:relative;overflow:hidden;
@@ -629,14 +565,6 @@ footer .open-now.is-open{color:#7FB38A}
 /* ─── RESPONSIVE MOBILE ─── */
 @media (max-width: 768px) {
 
-  nav {
-    left: 0.8rem; right: 0.8rem; transform: none; width: auto; max-width: none;
-    padding: 0.5rem 0.5rem 0.5rem 1.2rem;
-  }
-  .nav-pill { display: none; }
-  .nav-burger { display: flex; }
-  nav.open .mobile-menu { display: flex; }
-  .nav-cta { padding: 0.6rem 1.2rem; font-size: 0.62rem; }
 
   /* HERO */
   .hero { height: auto; min-height: 100svh; }
@@ -713,8 +641,6 @@ footer .open-now.is-open{color:#7FB38A}
 
 @media (max-width: 480px) {
   .hero-h1 { font-size: 2.1rem; }
-  .nav-logo { font-size: 1.1rem; }
-  .nav-cta { padding: 0.55rem 1.1rem; font-size: 0.62rem; }
   .footer-top { grid-template-columns: 1fr; }
   .intro-valeurs { grid-template-columns: 1fr; }
 }
@@ -790,7 +716,7 @@ footer .open-now.is-open{color:#7FB38A}
   .footer-top{grid-template-columns:1fr 1fr;gap:2rem 1.2rem}
   .footer-top > div:first-child{grid-column:1/-1}
   .footer-col h2{font-size:0.75rem}
-  .section-eyebrow,.soins-voir-light,.rituel-lien,.loca-info-label,.gallery-item-label,.btn-a,.btn-b,.nav-cta,.temo-actions a{font-size:0.75rem!important;letter-spacing:0.14em}
+  .section-eyebrow,.soins-voir-light,.rituel-lien,.loca-info-label,.gallery-item-label,.btn-a,.btn-b,.temo-actions a{font-size:0.75rem!important;letter-spacing:0.14em}
   .hero-eyebrow,.hero-eyebrow-loc{font-size:0.75rem}
   .intro-img-badge-label{font-size:0.62rem}
 }
@@ -1123,32 +1049,64 @@ footer .open-now.is-open{color:#7FB38A}
 </script>
 
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-logo">L'Atelier <em>Mya</em></div>
-  <ul class="nav-pill" id="navPill">
-    <li class="nav-pill-tab"><a href="soins/index.html">Soins &amp; tarifs</a></li>
-    <li class="nav-pill-tab"><a href="#rituels">Cures</a></li>
-    <li class="nav-pill-tab"><a href="#philosophie">L'Institut</a></li>
-    <li class="nav-pill-tab"><a href="carte-cadeau.html">Carte cadeau</a></li>
-    <li class="nav-pill-cursor" id="navCursor" aria-hidden="true"></li>
-  </ul>
-  <div class="nav-right">
-    <a class="nav-cta" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a>
-    <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+<!--NAV-START-->
+<header class="snav" id="siteNav">
+  <a class="snav-logo" href="index.html" aria-label="L'Atelier Mya, accueil">L'Atelier <em>Mya</em></a>
+  <nav aria-label="Navigation principale">
+    <ul class="snav-links" id="snavLinks">
+      <li class="snav-has-menu">
+        <button type="button" class="snav-trigger" aria-expanded="false" aria-controls="snavSoins">Soins <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="snav-menu" id="snavSoins">
+          <div class="snav-menu-inner">
+            <div class="snav-menu-grid">
+          <a class="snav-soin" href="soins/head-spa.html">
+            <img src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Head Spa</b><small>Rituel du cuir chevelu · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/kobido.html">
+            <img src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Kobido à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Kobido</b><small>Massage facial japonais · dès 50 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/drainage-lymphatique.html">
+            <img src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Drainage lymphatique</b><small>Méthode brésilienne · dès 90 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/drainage-lymphatique-visage.html">
+            <img src="assets/photos/drainage-lymphatique-visage-800.webp" alt="Drainage visage à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Drainage visage</b><small>Visage dégonflé · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/drainage-jambes-legeres.html">
+            <img src="assets/photos/drainage-jambes-legeres-800.webp" alt="Jambes légères à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Jambes légères</b><small>Jambes lourdes · dès 70 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/maderotherapie.html">
+            <img src="assets/photos/myriam-massage-800.webp" alt="Madérothérapie à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Madérothérapie</b><small>Silhouette & cellulite · dès 85 €</small></span>
+          </a>
+          <a class="snav-soin" href="soins/masque-led.html">
+            <img src="assets/photos/masque-led-luminotherapie-800.webp" alt="Masque LED à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <span><b>Masque LED</b><small>Éclat du teint · dès 15 €</small></span>
+          </a>
+            </div>
+            <div class="snav-menu-foot">
+              <a href="soins/index.html">Tous les soins &amp; tarifs →</a>
+              <a href="soins/index.html#quiz">Quel soin pour moi ?</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a href="soins/index.html#tarifs">Tarifs</a></li>
+      <li><a href="index.html#myriam">L’institut</a></li>
+      <li><a href="journal/index.html">Journal</a></li>
+      <li><a href="carte-cadeau.html">Carte cadeau</a></li>
+    </ul>
+  </nav>
+  <div class="snav-right">
+    <a class="snav-cta" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a>
+    <button class="snav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="snavLinks"><span></span><span></span><span></span></button>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="soins/index.html">Tous les soins &amp; tarifs</a>
-    <a href="#quiz">Quel soin pour moi ?</a>
-    <a href="soins/head-spa.html">Head Spa</a>
-    <a href="soins/kobido.html">Kobido</a>
-    <a href="soins/drainage-lymphatique.html">Drainage lymphatique</a>
-    <a href="soins/maderotherapie.html">Madérothérapie</a>
-    <a href="soins/masque-led.html">Masque LED</a>
-    <a href="carte-cadeau.html">Carte cadeau</a>
-    <a href="#localisation">Nous trouver</a>
-  </div>
-</nav>
+</header>
+<!--NAV-END-->
 
 <!-- HERO -->
 <section class="hero" data-hero>
@@ -1592,43 +1550,6 @@ footer .open-now.is-open{color:#7FB38A}
 </footer>
 
 <script>
-// Nav scroll
-const nav = document.getElementById('nav');
-// Menu mobile
-const navBurger = nav.querySelector('.nav-burger');
-navBurger.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-nav.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('open'); navBurger.setAttribute('aria-expanded', 'false');
-}));
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// Pill nav cursor
-const navPill = document.getElementById('navPill');
-const navCursor = document.getElementById('navCursor');
-if (navPill && navCursor) {
-  const tabs = navPill.querySelectorAll('.nav-pill-tab');
-  tabs.forEach(tab => {
-    tab.addEventListener('mouseenter', () => {
-      const tabRect = tab.getBoundingClientRect();
-      const pillRect = navPill.getBoundingClientRect();
-      navCursor.style.left = (tabRect.left - pillRect.left) + 'px';
-      navCursor.style.width = tabRect.width + 'px';
-      navCursor.style.opacity = '1';
-      tabs.forEach(t => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
-    });
-  });
-  navPill.addEventListener('mouseleave', () => {
-    navCursor.style.opacity = '0';
-    tabs.forEach(t => t.classList.remove('is-active'));
-  });
-}
-
 // Soins cards : grossit latéralement au survol, réduit les autres
 // Un léger délai évite qu'un simple passage rapide de la souris ne déclenche
 // une rafale d'animations qui se coupent entre elles (effet "saccadé")
