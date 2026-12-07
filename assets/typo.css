@@ -1,0 +1,37 @@
+/* ============================================================
+   Direction typographique « Contemporain audacieux »
+   Bricolage Grotesque — titres épais et serrés, mots mis en avant
+   en version fine. Chargée en DERNIER sur toutes les pages.
+   ============================================================ */
+
+/* La police n'a pas d'italique : on interdit au navigateur d'en fabriquer un */
+html{font-synthesis:none;font-optical-sizing:auto}
+body{font-family:var(--font-body)}
+
+/* Grands titres */
+h1,h2,.hero-h1,.av-big{font-family:var(--font-title)!important;font-weight:650!important;letter-spacing:-0.028em!important;line-height:1.06!important}
+.hero-h1{font-size:clamp(2.7rem,6vw,5.4rem)!important;line-height:1.02!important}
+h1 small,.svc-hero h1 small{font-weight:400;letter-spacing:-0.005em;line-height:1.35;color:var(--muted)}
+
+/* Mot mis en avant : même couleur, version fine */
+h1 em,h2 em,.hero-h1 em,.av-head h2 em,.quiz h2 em{font-style:normal!important;font-weight:300!important;letter-spacing:-0.02em}
+
+/* Le h1 « sur-titre » de l'accueil reste petit, en capitales espacées */
+h1.hero-eyebrow{font-family:var(--font-body)!important;font-weight:500!important;letter-spacing:0.22em!important;line-height:1.8!important}
+
+/* Titres de cartes et intertitres */
+h3,.formule h3,.rel-card h2,.rel-card h3,.article-card h2,.article-card h3,.quiz-card h3,.benefit h3,.step h3,.panel h3,
+.soin-nom,.rituel-nom,.intro-val-title,.snav-soin b,.price-row-name,.faq summary,.faq-item summary,.quiz-q{font-weight:600;letter-spacing:-0.012em}
+.price-group-title{font-weight:650!important;letter-spacing:-0.025em}
+
+/* Chiffres et prix */
+.formule-price b,.price-row-price,.fact b,.svc-badge b,.av-badge b,.quiz-card .price,.summary-total b,.big{font-weight:600;letter-spacing:-0.02em}
+.step::before{font-weight:300;letter-spacing:-0.02em}
+
+/* Citations : droites, légères, grande taille */
+blockquote,.quote,.accroche,.av-card blockquote,.avis blockquote{font-weight:400;letter-spacing:-0.01em}
+.av-card blockquote{font-weight:500}
+
+/* Logo */
+.snav-logo,.footer-logo{font-weight:700!important;letter-spacing:-0.025em!important}
+.snav-logo em,.footer-logo em{font-weight:300!important}

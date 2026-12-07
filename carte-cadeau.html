@@ -23,7 +23,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#FAF6F1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/composants.css">
 <link rel="stylesheet" href="assets/cadeau.css">
@@ -33,6 +33,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lateliermya.fr/"},{"@type":"ListItem","position":2,"name":"Carte cadeau","item":"https://lateliermya.fr/carte-cadeau.html"}]}
 </script>
+<link rel="stylesheet" href="assets/typo.css">
 </head>
 <body>
 <!-- ─── Verrou d'accès temporaire (préprod uniquement, pas une vraie sécurité) ─── -->
@@ -335,11 +336,11 @@
   }
 
   var ctx = $('preview').getContext('2d');
-  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('italic 500 52px Fraunces'), document.fonts.load('500 32px Fraunces')]) : Promise.resolve();
+  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('650 52px "Bricolage Grotesque"'), document.fonts.load('400 17px "Bricolage Grotesque"')]) : Promise.resolve();
   function drawPreview(sel) {
     var data = Object.assign({ code: 'MYA-XXXX-XXXX', recipientName: $('recipientName').value.trim(), message: $('message').value.trim() },
       sel ? sel.card : { kind: 'soin', soinName: 'Votre soin', soinFamily: 'L’Atelier Mya' });
-    fontsReady.then(function () { MyaGiftCard.draw(ctx, data, { serif: 'Fraunces, serif', sans: '"DM Sans", sans-serif' }); });
+    fontsReady.then(function () { MyaGiftCard.draw(ctx, data, { serif: '"Bricolage Grotesque", sans-serif', sans: '"Bricolage Grotesque", sans-serif' }); });
   }
 
   function update() {

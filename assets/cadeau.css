@@ -1,8 +1,8 @@
 /* Pages carte cadeau, validation et suivi — complète site.css */
 .gift-wrap{display:grid;grid-template-columns:1.15fr 0.85fr;gap:3rem;align-items:start}
 .gift-step{background:var(--blanc);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;margin-bottom:1.4rem}
-.gift-step h2{font-family:'Fraunces',serif;font-weight:400;font-size:1.45rem;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.8rem}
-.gift-step h2 .num{width:30px;height:30px;border-radius:50%;background:var(--terra-dark);color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.gift-step h2{font-family:var(--font-title);font-weight:400;font-size:1.45rem;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.8rem}
+.gift-step h2 .num{width:30px;height:30px;border-radius:50%;background:var(--terra-dark);color:var(--blanc);font-family:var(--font-body);font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .gift-step .hint{font-size:0.86rem;color:var(--muted);margin-bottom:1.2rem}
 .seg{display:inline-flex;background:var(--ivoire2);border-radius:999px;padding:4px;margin-bottom:1.3rem}
 .seg button{border:none;background:none;font:inherit;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem 1.4rem;border-radius:999px;cursor:pointer;color:var(--muted)}
@@ -15,11 +15,11 @@
 .opt:hover{border-color:rgba(139,90,67,0.45)}
 .opt input{accent-color:var(--terra-dark);width:18px;height:18px;flex-shrink:0}
 .opt:has(input:checked){border-color:var(--terra-dark);background:#FBF3EF}
-.opt-name{flex:1;font-family:'Fraunces',serif;font-size:1.04rem;line-height:1.3}
-.opt-name small{display:block;font-family:'DM Sans',sans-serif;font-size:0.78rem;color:var(--muted);margin-top:0.1rem}
-.opt-price{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--terra-dark);white-space:nowrap}
+.opt-name{flex:1;font-family:var(--font-title);font-size:1.04rem;line-height:1.3}
+.opt-name small{display:block;font-family:var(--font-body);font-size:0.78rem;color:var(--muted);margin-top:0.1rem}
+.opt-price{font-family:var(--font-title);font-size:1.15rem;color:var(--terra-dark);white-space:nowrap}
 .amounts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0.6rem}
-.amounts-grid .opt{justify-content:center;font-family:'Fraunces',serif;font-size:1.25rem}
+.amounts-grid .opt{justify-content:center;font-family:var(--font-title);font-size:1.25rem}
 .amounts-grid .opt input{position:absolute;opacity:0;pointer-events:none}
 .field{margin-bottom:1rem}
 .field label{display:block;font-size:0.8rem;color:var(--muted);margin-bottom:0.35rem}
@@ -36,7 +36,7 @@
 .summary canvas{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 10px 30px rgba(61,43,31,0.14)}
 .summary-line{display:flex;justify-content:space-between;gap:1rem;font-size:0.92rem;padding:0.55rem 0;border-bottom:1px solid var(--line)}
 .summary-total{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0 1.2rem}
-.summary-total b{font-family:'Fraunces',serif;font-weight:400;font-size:2rem;color:var(--terra-dark)}
+.summary-total b{font-family:var(--font-title);font-weight:400;font-size:2rem;color:var(--terra-dark)}
 .btn-block{width:100%;justify-content:center;border:none;cursor:pointer;font:inherit;font-size:0.74rem;letter-spacing:0.15em;text-transform:uppercase}
 .btn-block[disabled]{opacity:0.55;cursor:not-allowed}
 .secure{font-size:0.78rem;color:var(--muted);text-align:center;margin-top:0.8rem}
@@ -56,18 +56,18 @@
 /* Outils internes (validation QR + suivi) */
 .tool{min-height:100vh;padding:1.5rem 1rem 4rem;background:var(--ivoire)}
 .tool-head{max-width:860px;margin:0 auto 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.tool-head .logo{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;text-decoration:none;color:var(--brun)}
+.tool-head .logo{font-family:var(--font-title);font-style:italic;font-size:1.2rem;text-decoration:none;color:var(--brun)}
 .tool-head .logo em{font-style:normal;color:var(--accent)}
 .tool-box{max-width:860px;margin:0 auto;background:var(--blanc);border:1px solid var(--line);border-radius:22px;padding:2rem}
 .tool-box.narrow{max-width:460px}
-.tool h1{font-family:'Fraunces',serif;font-weight:400;font-size:1.8rem;margin-bottom:0.6rem}
+.tool h1{font-family:var(--font-title);font-weight:400;font-size:1.8rem;margin-bottom:0.6rem}
 .verdict{text-align:center;padding:1rem 0}
 .verdict-ico{width:96px;height:96px;border-radius:50%;margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff}
 .verdict.ok .verdict-ico{background:#3F8A57}
 .verdict.ko .verdict-ico{background:#B0463C}
 .verdict.warn .verdict-ico{background:#C08A2E}
 .verdict h1{font-size:2rem}
-.verdict .big{font-family:'Fraunces',serif;font-size:1.5rem;margin:0.4rem 0}
+.verdict .big{font-family:var(--font-title);font-size:1.5rem;margin:0.4rem 0}
 .verdict p{color:var(--muted);margin-bottom:0.3rem}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:0.45rem 1.2rem;font-size:0.92rem;margin:1.2rem 0;text-align:left}
 .kv dt{color:var(--muted)}

@@ -158,10 +158,10 @@ async function qrAttachment(c: Card): Promise<Attachment> {
 }
 
 function layout(inner: string) {
-  return `<!doctype html><html lang="fr"><body style="margin:0;padding:0;background:#F3EBE0;">
+  return `<!doctype html><html lang="fr"><head><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet"></head><body style="margin:0;padding:0;background:#F3EBE0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3EBE0;"><tr><td align="center" style="padding:28px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FDFAF7;border-radius:16px;font-family:Georgia,'Times New Roman',serif;color:#3D2B1F;">
-<tr><td style="padding:28px 32px 8px;font-style:italic;font-size:22px;">L'Atelier <span style="color:#A8664B;font-style:normal;">Mya</span></td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FDFAF7;border-radius:16px;font-family:'Bricolage Grotesque',Helvetica,Arial,sans-serif;color:#3D2B1F;">
+<tr><td style="padding:28px 32px 8px;font-size:22px;font-weight:700;letter-spacing:-0.5px;">L'Atelier <span style="color:#A8664B;font-weight:300;">Mya</span></td></tr>
 ${inner}
 <tr><td style="padding:24px 32px 30px;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#7A5D4D;border-top:1px solid #EADFD2;">
 L'Atelier Mya · 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois · <a href="tel:+33638467414" style="color:#7A5D4D;">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a><br>
@@ -173,21 +173,21 @@ L'Atelier Mya · 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois · <a 
 function cardVisual(c: Card) {
   const main = c.kind === "soin"
     ? `<div style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7A5D4D;">${esc(c.soin_family)}</div>
-       <div style="font-family:Georgia,serif;font-style:italic;font-size:30px;line-height:1.15;color:#3D2B1F;margin:4px 0;">${esc(c.soin_name)}</div>
+       <div style="font-weight:700;letter-spacing:-0.5px;font-size:30px;line-height:1.15;color:#3D2B1F;margin:4px 0;">${esc(c.soin_name)}</div>
        <div style="font-family:Arial,sans-serif;font-size:13px;color:#7A5D4D;">Un soin de ${esc(c.soin_duration)}</div>`
-    : `<div style="font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1.1;color:#3D2B1F;">${euros(c.amount_cents)}</div>`;
+    : `<div style="font-weight:700;letter-spacing:-0.5px;font-size:44px;line-height:1.1;color:#3D2B1F;">${euros(c.amount_cents)}</div>`;
   return `<tr><td style="padding:8px 32px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #C4856A;border-radius:12px;overflow:hidden;background:#F5F1EA;">
 <tr>
   <td width="34%" valign="middle" align="center" style="background:#5A3D2C;background-image:linear-gradient(160deg,#3D2B1F,#8B5A43);padding:26px 10px;">
-    <div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#FDFAF7;">L'Atelier Mya</div>
+    <div style="font-weight:700;letter-spacing:-0.5px;font-size:22px;color:#FDFAF7;">L'Atelier Mya</div>
     <div style="font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#E8D9CC;margin-top:6px;">INSTITUT DE BIEN-ÊTRE</div>
   </td>
   <td valign="top" style="padding:22px 22px 18px;">
     <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;color:#8B5A43;margin-bottom:10px;">CARTE CADEAU</div>
     ${main}
-    ${c.recipient_name ? `<div style="font-family:Arial,sans-serif;font-size:12px;color:#7A5D4D;margin-top:14px;">Pour</div><div style="font-family:Georgia,serif;font-style:italic;font-size:19px;color:#3D2B1F;">${esc(c.recipient_name)}</div>` : ""}
-    ${c.message ? `<div style="font-family:Georgia,serif;font-style:italic;font-size:14px;line-height:1.5;color:#5C3D2E;margin-top:10px;">«&nbsp;${esc(c.message)}&nbsp;»</div>` : ""}
+    ${c.recipient_name ? `<div style="font-family:Arial,sans-serif;font-size:12px;color:#7A5D4D;margin-top:14px;">Pour</div><div style="font-weight:700;letter-spacing:-0.5px;font-size:19px;color:#3D2B1F;">${esc(c.recipient_name)}</div>` : ""}
+    ${c.message ? `<div style="font-weight:700;letter-spacing:-0.5px;font-size:14px;line-height:1.5;color:#5C3D2E;margin-top:10px;">«&nbsp;${esc(c.message)}&nbsp;»</div>` : ""}
   </td>
 </tr></table></td></tr>`;
 }
@@ -199,7 +199,7 @@ function codeBlock(c: Card) {
     <td width="170" style="padding:18px;" valign="middle"><img src="cid:qr" width="150" height="150" alt="QR code de la carte cadeau" style="display:block;width:150px;height:150px;border-radius:6px;"></td>
     <td style="padding:18px 18px 18px 0;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#5C3D2E;" valign="middle">
       <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7A5D4D;">Code</div>
-      <div style="font-family:Georgia,serif;font-size:24px;color:#3D2B1F;letter-spacing:1px;margin-bottom:8px;">${esc(c.code)}</div>
+      <div style="font-size:24px;color:#3D2B1F;letter-spacing:1px;margin-bottom:8px;">${esc(c.code)}</div>
       <strong>Le jour du soin</strong>, présentez ce QR code à l'institut (sur votre téléphone ou imprimé). Il est scanné à votre arrivée et la carte est alors validée.
     </td>
   </tr></table>
@@ -228,7 +228,7 @@ function sendBuyerEmail(c: Card, atts: Attachment[]) {
     ? `<p style="margin:0 0 6px;">La carte ${scheduled ? `sera envoyée à <strong>${esc(c.recipient_email)}</strong> le <strong>${dateFR(c.send_at)}</strong>` : `a aussi été envoyée à <strong>${esc(c.recipient_email)}</strong>`}. Vous la recevez ici pour la garder ou l'imprimer.</p>`
     : `<p style="margin:0 0 6px;">Vous pouvez transférer cet email ou l'imprimer pour l'offrir.</p>`;
   const html = layout(`
-<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:400;font-style:italic;font-size:26px;margin:8px 0 10px;">Merci ${esc(c.buyer_name)} !</h1>
+<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:700;letter-spacing:-0.5px;font-size:26px;margin:8px 0 10px;">Merci ${esc(c.buyer_name)} !</h1>
 <div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;"><p style="margin:0 0 6px;">Voici votre carte cadeau${c.recipient_name ? ` pour <strong>${esc(c.recipient_name)}</strong>` : ""}.</p>${note}
 <p style="margin:0 0 6px;"><a href="${siteUrl()}/carte-cadeau-succes.html?ref=${c.public_token}" style="color:#8B5A43;">Télécharger la carte en image</a></p></div></td></tr>
 ${cardVisual(c)}${codeBlock(c)}`);
@@ -238,7 +238,7 @@ ${cardVisual(c)}${codeBlock(c)}`);
 function sendRecipientEmail(c: Card, atts: Attachment[]) {
   const who = esc(c.buyer_name || "Quelqu’un");
   const html = layout(`
-<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:400;font-style:italic;font-size:26px;margin:8px 0 10px;">${c.recipient_name ? esc(c.recipient_name) + ", " : ""}${who} vous offre un moment rien qu'à vous</h1>
+<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:700;letter-spacing:-0.5px;font-size:26px;margin:8px 0 10px;">${c.recipient_name ? esc(c.recipient_name) + ", " : ""}${who} vous offre un moment rien qu'à vous</h1>
 <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;margin:0;">L'Atelier Mya est un institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique, madérothérapie. <a href="${siteUrl()}/soins/index.html" style="color:#8B5A43;">Découvrir les soins</a>.</p></td></tr>
 ${cardVisual(c)}${codeBlock(c)}`);
   return send(c.recipient_email, `${c.buyer_name || "On"} vous offre ${c.kind === "soin" ? "un " + c.soin_family : "une carte cadeau"} à L'Atelier Mya 🎁`, html, atts);
@@ -249,7 +249,7 @@ function sendOwnerEmail(c: Card) {
   if (!to.length) return Promise.resolve(false);
   const row = (k: string, v: string) => `<tr><td style="padding:5px 0;color:#7A5D4D;width:150px;">${k}</td><td style="padding:5px 0;">${v}</td></tr>`;
   const html = layout(`<tr><td style="padding:8px 32px 20px;font-family:Arial,sans-serif;font-size:14px;color:#3D2B1F;">
-<h1 style="font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:22px;">Nouvelle carte cadeau vendue</h1>
+<h1 style="font-weight:700;letter-spacing:-0.5px;font-size:22px;">Nouvelle carte cadeau vendue</h1>
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:14px;">
 ${row("Carte", `<strong>${esc(cardTitle(c))}</strong>`)}${row("Code", esc(c.code))}${row("Montant payé", euros(c.amount_cents))}
 ${row("Acheteuse", `${esc(c.buyer_name)} — ${esc(c.buyer_email)}`)}
@@ -280,7 +280,7 @@ export async function sendPendingEmails(c: Card) {
 
 export async function sendExpiryReminder(c: Card) {
   const to = c.recipient_email || c.buyer_email;
-  const html = layout(`<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:400;font-style:italic;font-size:24px;margin:8px 0 10px;">Votre carte cadeau expire bientôt</h1>
+  const html = layout(`<tr><td style="padding:8px 32px 0;"><h1 style="font-weight:700;letter-spacing:-0.5px;font-size:24px;margin:8px 0 10px;">Votre carte cadeau expire bientôt</h1>
 <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;">${c.recipient_name ? esc(c.recipient_name) + ", votre" : "Votre"} carte cadeau <strong>${esc(cardTitle(c))}</strong> est valable jusqu'au <strong>${dateFR(c.expires_at)}</strong>. Il est encore temps de réserver votre moment de détente !</p>
 <p style="margin:18px 0 6px;"><a href="${PLANITY}" style="display:inline-block;background:#8B5A43;color:#FDFAF7;text-decoration:none;padding:12px 24px;border-radius:999px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1px;">RÉSERVER MON SOIN</a></p></td></tr>
 ${cardVisual(c)}${codeBlock(c)}`);

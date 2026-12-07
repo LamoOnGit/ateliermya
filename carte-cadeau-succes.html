@@ -10,10 +10,11 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/composants.css">
 <link rel="stylesheet" href="assets/cadeau.css">
+<link rel="stylesheet" href="assets/typo.css">
 </head>
 <body data-no-wa>
 <!-- ─── Verrou d'accès temporaire (préprod uniquement, pas une vraie sécurité) ─── -->
@@ -207,9 +208,9 @@
       '<button type="button" class="btn btn-ghost" id="print">Imprimer</button></div>' +
       '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>';
     var canvas = document.getElementById('card');
-    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('italic 500 52px Fraunces'), document.fonts.load('500 32px Fraunces')]) : Promise.resolve();
+    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('650 52px "Bricolage Grotesque"'), document.fonts.load('400 17px "Bricolage Grotesque"')]) : Promise.resolve();
     fonts.then(function () {
-      MyaGiftCard.draw(canvas.getContext('2d'), d, { serif: 'Fraunces, serif', sans: '"DM Sans", sans-serif' });
+      MyaGiftCard.draw(canvas.getContext('2d'), d, { serif: '"Bricolage Grotesque", sans-serif', sans: '"Bricolage Grotesque", sans-serif' });
       var url = canvas.toDataURL('image/png');
       document.getElementById('dl').href = url;
       document.getElementById('print').addEventListener('click', function () {

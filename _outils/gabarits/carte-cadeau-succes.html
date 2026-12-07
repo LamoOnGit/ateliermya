@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/composants.css">
 <link rel="stylesheet" href="assets/cadeau.css">
+<link rel="stylesheet" href="assets/typo.css">
 </head>
 <body data-no-wa>
 <!--LOCK-->
@@ -72,9 +73,9 @@
       '<button type="button" class="btn btn-ghost" id="print">Imprimer</button></div>' +
       '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>';
     var canvas = document.getElementById('card');
-    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('italic 500 52px Fraunces'), document.fonts.load('500 32px Fraunces')]) : Promise.resolve();
+    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('650 52px "Bricolage Grotesque"'), document.fonts.load('400 17px "Bricolage Grotesque"')]) : Promise.resolve();
     fonts.then(function () {
-      MyaGiftCard.draw(canvas.getContext('2d'), d, { serif: 'Fraunces, serif', sans: '"DM Sans", sans-serif' });
+      MyaGiftCard.draw(canvas.getContext('2d'), d, { serif: '"Bricolage Grotesque", sans-serif', sans: '"Bricolage Grotesque", sans-serif' });
       var url = canvas.toDataURL('image/png');
       document.getElementById('dl').href = url;
       document.getElementById('print').addEventListener('click', function () {
