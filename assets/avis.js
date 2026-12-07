@@ -5,7 +5,8 @@
 //    s'envole ; barre de progression sur le point actif (pause au survol)
 //  • Glisser au doigt, flèches du clavier, bandeau d'extraits qui défile
 //  • Avis Google en direct (API Google Maps / Places) si configurés dans
-//    assets/config.js ; avis Planity en complément.
+//    assets/config.js ; sinon avis Google recopiés dans _outils/avis_google.py
+//    (→ assets/avis-data.js). Avis Google uniquement.
 // ============================================================
 (function () {
   'use strict';
@@ -15,17 +16,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DUREE = 7000; // ms par avis
 
-  // Avis Planity vérifiés (à compléter au fil des nouveaux avis)
-  var PLANITY = [
-    { text: "Un rdv magique. Myriam est une experte et je suis très contente de l'avoir rencontrée. Un massage crânien excellent et une ambiance cocooning garantie.", date: 'octobre 2026', soin: 'Head Spa' },
-    { text: "Toujours un plaisir de me rendre à L'atelier MYA. Cette fois-ci pour tester la madéro, toujours très bien reçue et très bien conseillée par Myriam sur les soins qui me sont adaptés.", date: 'novembre 2026', soin: 'Madérothérapie' },
-    { text: 'Kobido signature : une prestation que je ne regrette pas. Bel accueil, on ressort totalement détendue. Je conseille à 100 %.', date: 'août 2026', soin: 'Kobido' },
-    { text: "Drainage lymphatique au top, des résultats visibles dès la première séance. Praticienne douce et à l'écoute.", date: 'juillet 2026', soin: 'Drainage lymphatique' },
-    { text: "J'ai testé plusieurs soins et je suis à chaque fois ravie de la qualité des prestations, toujours un moment de détente, dans un cadre très apaisant, décoré avec soin.", date: 'septembre 2026', soin: 'Plusieurs soins' },
-    { text: 'Séance super, soins de qualité et un accueil chaleureux.', date: 'novembre 2026', soin: '' },
-    { text: 'Ce soin est juste incroyable…', date: 'novembre 2026', soin: '' },
-    { text: 'Expérience très relaxante et très agréable !', date: 'novembre 2026', soin: '' }
-  ];
+  var DATA = window.MYA_AVIS || { avis: [] };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function initials(n) { return String(n || '').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '★'; }
@@ -37,15 +28,15 @@
   var G_ICON = '<svg class="av-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
 
   var state = {
-    reviews: PLANITY.map(function (r) { return { source: 'planity', text: r.text, author: 'Cliente vérifiée', when: r.date, soin: r.soin, rating: 5 }; }),
+    reviews: (DATA.avis || []).map(function (r) { return { source: 'google', text: r.texte, author: r.auteur, when: r.date, soin: r.soin, rating: r.note || 5 }; }),
     google: null, i: 0, paused: false, shown: false
   };
 
   function card(r, k) {
     var avatar = r.photo
       ? '<img class="av-avatar" src="' + esc(r.photo) + '" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer">'
-      : '<span class="av-avatar av-initials">' + esc(r.source === 'google' ? initials(r.author) : '✿') + '</span>';
-    var src = r.source === 'google' ? '<span class="av-src">' + G_ICON + 'Avis Google</span>' : '<span class="av-src"><span class="av-p av-p-sm">P</span>Avis Planity</span>';
+      : '<span class="av-avatar av-initials">' + esc(initials(r.author)) + '</span>';
+    var src = '<span class="av-src">' + G_ICON + 'Avis Google</span>';
     var name = r.authorUrl ? '<a href="' + esc(r.authorUrl) + '" target="_blank" rel="noopener">' + esc(r.author) + '</a>' : esc(r.author);
     var text = r.text.length > 360 ? r.text.slice(0, 357) + '…' : r.text;
     return '<figure class="av-card" data-k="' + k + '" aria-hidden="true">' + stars(r.rating) +
@@ -54,33 +45,34 @@
     '</figure>';
   }
 
+  function note() { var g = state.google || {}; return { rating: g.rating || DATA.note, count: g.count || DATA.nombre, url: g.url || DATA.fiche || CFG.googleMapsUrl }; }
+  function fr(n) { return Number(n).toFixed(1).replace('.', ','); }
+
   function render() {
-    var g = state.google;
+    var n = note();
     var writeUrl = CFG.googlePlaceId ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(CFG.googlePlaceId) : null;
-    root.innerHTML =
-      '<div class="av-score">' +
-        '<div class="av-big" aria-label="Note 5,0 sur 5"><span class="av-num">' + (state.shown || reduce ? '5,0' : '0,0') + '</span></div>' + stars(5, 'av-stars-big') +
-        '<p class="av-count av-in" style="--d:1">Note parfaite sur <strong>69 avis vérifiés</strong></p>' +
-        '<div class="av-badges">' +
-          (g && g.rating ? '<a class="av-badge av-in" style="--d:2" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + G_ICON + '<span><b>' + String(g.rating).replace('.', ',') + '</b> sur Google<small>' + g.count + ' avis</small></span></a>' : '') +
-          '<a class="av-badge av-in" style="--d:3" href="' + esc(CFG.planityUrl) + '" target="_blank" rel="noopener"><span class="av-p">P</span><span><b>5,0</b> sur Planity<small>69 avis</small></span></a>' +
-        '</div>' +
-        '<div class="av-ctas av-in" style="--d:4">' +
-          (g && g.url ? '<a class="btn btn-light" href="' + esc(g.url) + '" target="_blank" rel="noopener">Tous les avis Google ↗</a>' : '<a class="btn btn-light" href="' + esc(CFG.planityUrl) + '" target="_blank" rel="noopener">Lire les 69 avis ↗</a>') +
-          (writeUrl ? '<a class="btn btn-outline-light" href="' + writeUrl + '" target="_blank" rel="noopener">Laisser un avis</a>' : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="av-stage" tabindex="0" aria-label="Avis : flèches gauche et droite pour naviguer">' +
-        '<div class="av-deck" id="avDeck" aria-live="polite">' + state.reviews.map(card).join('') + '</div>' +
-        '<div class="av-nav">' +
-          '<button type="button" class="av-arrow" data-dir="-1" aria-label="Avis précédent">←</button>' +
-          '<div class="av-dots">' + state.reviews.map(function (_, k) { return '<button type="button" class="av-dot" data-i="' + k + '" aria-label="Avis ' + (k + 1) + '"><i></i></button>'; }).join('') + '</div>' +
-          '<button type="button" class="av-arrow" data-dir="1" aria-label="Avis suivant">→</button>' +
-        '</div>' +
+    var score = n.rating
+      ? '<div class="av-big" aria-label="Note ' + fr(n.rating) + ' sur 5 sur Google"><span class="av-num">' + (state.shown || reduce ? fr(n.rating) : '0,0') + '</span></div>' + stars(n.rating, 'av-stars-big') +
+        '<p class="av-count av-in" style="--d:1">Note Google' + (n.count ? ' sur <strong>' + n.count + ' avis</strong>' : '') + '</p>'
+      : '<div class="av-big av-big-g" aria-hidden="true">' + G_ICON + '</div><p class="av-count av-in" style="--d:1">Les avis de nos clientes <strong>sur Google</strong></p>';
+    var ctas = '<div class="av-ctas av-in" style="--d:4">' +
+        (n.url ? '<a class="btn btn-light" href="' + esc(n.url) + '" target="_blank" rel="noopener">Tous les avis Google ↗</a>' : '') +
+        (writeUrl ? '<a class="btn btn-outline-light" href="' + writeUrl + '" target="_blank" rel="noopener">Laisser un avis</a>' : '') +
       '</div>';
+    var deck = state.reviews.length
+      ? '<div class="av-stage" tabindex="0" aria-label="Avis : flèches gauche et droite pour naviguer">' +
+          '<div class="av-deck" id="avDeck" aria-live="polite">' + state.reviews.map(card).join('') + '</div>' +
+          '<div class="av-nav">' +
+            '<button type="button" class="av-arrow" data-dir="-1" aria-label="Avis précédent">←</button>' +
+            '<div class="av-dots">' + state.reviews.map(function (_, k) { return '<button type="button" class="av-dot" data-i="' + k + '" aria-label="Avis ' + (k + 1) + '"><i></i></button>'; }).join('') + '</div>' +
+            '<button type="button" class="av-arrow" data-dir="1" aria-label="Avis suivant">→</button>' +
+          '</div>' +
+        '</div>'
+      : '';
+    root.classList.toggle('av-empty', !state.reviews.length);
+    root.innerHTML = '<div class="av-score">' + score + ctas + '</div>' + deck;
     if (state.shown) root.classList.add('av-shown');
-    bind();
-    go(state.i, true);
+    if (state.reviews.length) { bind(); go(state.i, true); }
   }
 
   function go(i, instant) {
@@ -135,12 +127,13 @@
   function reveal() {
     if (state.shown) return; state.shown = true;
     root.classList.add('av-shown');
-    var num = root.querySelector('.av-num');
-    if (reduce) { num.textContent = '5,0'; return; }
+    var num = root.querySelector('.av-num'), target = note().rating;
+    if (!num || !target) return;
+    if (reduce) { num.textContent = fr(target); return; }
     var t0 = null, D = 1300;
     function step(t) {
       if (!t0) t0 = t; var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
-      num.textContent = (5 * e).toFixed(1).replace('.', ',');
+      num.textContent = fr(target * e);
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -162,7 +155,7 @@
           return { source: 'google', text: String(r.text), rating: r.rating, author: a.displayName || 'Client Google', authorUrl: a.uri, photo: a.photoURI, when: r.relativePublishTimeDescription };
         });
         state.google = { rating: place.rating, count: place.userRatingCount, url: place.googleMapsURI };
-        state.reviews = gr.concat(state.reviews); state.i = 0;
+        if (gr.length) { state.reviews = gr; state.i = 0; }
         render();
       } catch (e) { console.warn('Avis Google indisponibles :', e && e.message); }
     };

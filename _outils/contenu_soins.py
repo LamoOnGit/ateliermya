@@ -561,29 +561,7 @@ OBJECTIFS = {
 # Formules qu'on ne peut pas offrir seules (option à ajouter après un soin)
 NON_OFFRABLES = {"masque-led-2"}
 
-# ---------------------------------------------------------------------------
-# Avis clientes affichés sur chaque page (avis Planity vérifiés, mot pour mot
-# ou très légèrement raccourcis). Ajouter les nouveaux avis ici.
-# ---------------------------------------------------------------------------
-AVIS = {
-    "head-spa": [
-        ("Un rdv magique. Myriam est une experte et je suis très contente de l'avoir rencontrée. Un massage crânien excellent et une ambiance cocooning garantie.", "04/10/2026"),
-        ("Expérience très relaxante et très agréable !", "20/11/2026"),
-        ("Ce soin est juste incroyable…", "13/11/2026"),
-    ],
-    "kobido": [
-        ("Kobido signature : une prestation que je ne regrette pas. Bel accueil, on ressort totalement détendue. Je conseille à 100 %.", "12/08/2026"),
-        ("Séance super, soins de qualité et un accueil chaleureux.", "21/11/2026"),
-    ],
-    "drainage-lymphatique": [
-        ("Un accueil chaleureux, le drainage a été vraiment agréable.", "18/11/2026"),
-        ("Une ambiance sereine et un drainage lymphatique vraiment efficace. Merci pour ce moment doux.", "16/09/2026"),
-        ("Drainage lymphatique au top, des résultats visibles dès la première séance. Praticienne douce et à l'écoute.", "03/07/2026"),
-    ],
-    "maderotherapie": [
-        ("Toujours un plaisir de me rendre à L'atelier MYA. Cette fois-ci pour tester la madéro, toujours très bien reçue et très bien conseillée par Myriam sur les soins qui me sont adaptés.", "18/11/2026"),
-    ],
-}
+# Avis clientes : voir _outils/avis_google.py (avis Google uniquement).
 
 # ---------------------------------------------------------------------------
 # Photos avant / après (madérothérapie, drainage…). Section masquée tant que

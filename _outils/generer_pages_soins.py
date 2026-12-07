@@ -16,9 +16,27 @@ import json, os, re, sys, math, datetime, urllib.parse, html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contenu_soins import (SOINS, PLANITY, U, CONTRE_COMMUNES, OBJECTIFS,  # noqa: E402
-                           NON_OFFRABLES, AVIS, AVANT_APRES, MYRIAM)
+                           NON_OFFRABLES, AVANT_APRES, MYRIAM)
 from contenu_journal import ARTICLES  # noqa: E402
 from contenu_villes import VILLES, INSTITUT_GEO  # noqa: E402
+import avis_google as AG  # noqa: E402
+
+
+# ─── Avis Google (seule source d'avis du site) ──────────────────────────────
+def note_fr():
+    return f"{AG.NOTE:.1f}".replace(".", ",") if AG.NOTE else ""
+
+
+def etoiles(n=None):
+    n = round(n or AG.NOTE or 5)
+    return "★" * n + "☆" * (5 - n)
+
+
+def resume_avis(court=False):
+    """« 4,9 / 5 · 87 avis Google » — ou un simple lien si la note n'est pas encore renseignée."""
+    if AG.NOTE and AG.NOMBRE:
+        return f"{note_fr()} · {AG.NOMBRE} avis" if court else f"{note_fr()} / 5 · {AG.NOMBRE} avis Google"
+    return "Avis Google" if court else "Nos avis Google"
 
 # ⚠️ Domaine définitif du site : à changer ici le jour où le nom de domaine est
 # branché (ex. https://lateliermyaparis.fr), puis relancer le script.
@@ -304,7 +322,7 @@ def local_block(nom, offrir_href=None, titre_local=None):
       <dt>Adresse</dt><dd>24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois</dd>
       <dt>Horaires</dt><dd>Lun, mar, jeu, ven 9h–20h · Mer 10h–20h · Sam 10h–19h<br><span class="open-now" data-open-now></span></dd>
       <dt>Téléphone</dt><dd><a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></dd>
-      <dt>Avis clientes</dt><dd>★★★★★ 5,0 / 5 · <a href="{PLANITY}" {EXT}>69 avis sur Planity</a></dd>
+      <dt>Avis clientes</dt><dd>{(etoiles() + ' ') if AG.NOTE else ''}<a href="{AG.FICHE}" {EXT}>{resume_avis()}</a></dd>
     </dl>
   </div>
 </section>
@@ -326,21 +344,24 @@ def myriam_mini():
 
 
 def avis_section(slug):
-    items = AVIS.get(slug)
+    """Avis Google liés au soin (sinon avis généraux), 3 maximum."""
+    items = [x for x in AG.AVIS if x.get("soin") == slug] or [x for x in AG.AVIS if not x.get("soin")]
+    items = items[:3]
     if not items:
         return ""
     cards = "\n".join(f"""      <figure class="avis reveal">
-        <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-        <blockquote>« {H.escape(t)} »</blockquote>
-        <figcaption>Avis vérifié Planity · {d}</figcaption>
-      </figure>""" for t, d in items)
+        <div class="avis-stars" role="img" aria-label="{x.get('note', 5)} étoiles sur 5">{etoiles(x.get('note', 5))}</div>
+        <blockquote>« {H.escape(x['texte'])} »</blockquote>
+        <figcaption>{H.escape(x['auteur'])} · Avis Google · {H.escape(x['date'])}</figcaption>
+      </figure>""" for x in items)
+    note = (f"Note Google de l’institut : <strong>{note_fr()} / 5</strong> sur {AG.NOMBRE} avis. " if AG.NOTE and AG.NOMBRE else "")
     return f"""
 <section class="sec" id="avis">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Elles l’ont testé</div>
       <h2>Ce qu’en disent <em>nos clientes</em></h2>
-      <p>Note moyenne de l’institut : <strong>5,0 / 5</strong> sur 69 avis. <a href="{PLANITY}" {EXT} class="link">Lire tous les avis ↗</a></p>
+      <p>{note}<a href="{AG.FICHE}" {EXT} class="link">Lire tous les avis Google ↗</a></p>
     </div>
     <div class="avis-grid m-carousel">
 {cards}
@@ -475,7 +496,7 @@ def page_soin(s):
       <div class="facts">
         <div class="fact"><b>Dès {euros(mini)}</b><span>Tarif</span></div>
         <div class="fact"><b>{plage_durees(s)}</b><span>Durée</span></div>
-        <div class="fact"><b>5,0 ★</b><span>69 avis</span></div>
+        {f'<div class="fact"><b>{note_fr()} ★</b><span>{AG.NOMBRE} avis Google</span></div>' if AG.NOTE and AG.NOMBRE else '<div class="fact"><b>Sur RDV</b><span>Réservée aux femmes</span></div>'}
       </div>
       <div class="btns">
         <a class="btn btn-primary" href="{PLANITY}" {EXT}>Réserver ce soin ↗</a>
@@ -484,7 +505,7 @@ def page_soin(s):
     </div>
     <div class="svc-visual">
       <img src="{img(s['img'][0], 900)}" alt="{s['img'][1]}" width="900" height="1125" fetchpriority="high" sizes="(max-width:800px) 92vw, 480px">
-      <div class="svc-badge"><b>5,0</b><div><span class="stars">★★★★★</span><br>69 avis vérifiés</div></div>
+      {f'<div class="svc-badge"><b>{note_fr()}</b><div><span class="stars">{etoiles()}</span><br>{AG.NOMBRE} avis Google</div></div>' if AG.NOTE and AG.NOMBRE else ''}
     </div>
   </div>
 </section>
@@ -1097,7 +1118,7 @@ def llms_txt():
     out = ["# L'Atelier Mya", "",
            "> Institut de beauté et de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois (Essonne, 91). "
            "Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et masque LED, réalisés par une seule praticienne, Myriam. "
-           "Note 5/5 sur Planity. Sur rendez-vous uniquement.", "",
+           + (f"Note Google : {note_fr()}/5 sur {AG.NOMBRE} avis. " if AG.NOTE and AG.NOMBRE else "") + "Sur rendez-vous uniquement.", "",
            "- Adresse : 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois",
            "- Téléphone : 06 38 46 74 14",
            "- Horaires : lundi, mardi, jeudi, vendredi 9h–20h ; mercredi 10h–20h ; samedi 10h–19h ; fermé le dimanche",
@@ -1148,6 +1169,11 @@ def injecter_nav_accueil():
     h = re.sub(r"<!--NAV-START-->.*?<!--NAV-END-->", lambda m: bloc, h, flags=re.S)
     h = re.sub(r"<!--FONTS-START-->.*?<!--FONTS-END-->", lambda m: "<!--FONTS-START-->" + fonts("") + "<!--FONTS-END-->", h, flags=re.S)
     h = re.sub(r"<!--TYPO-START-->.*?<!--TYPO-END-->", lambda m: "<!--TYPO-START-->" + typo_inline() + "<!--TYPO-END-->", h, flags=re.S)
+    hero = (f'<a class="hero-rating" href="#avis"><span>{etoiles()}</span><b>{note_fr()}</b> · {AG.NOMBRE} avis Google</a>'
+            if AG.NOTE and AG.NOMBRE else '<a class="hero-rating" href="#avis"><span>★★★★★</span>Les avis Google de nos clientes</a>')
+    h = re.sub(r"<!--NOTE-HERO-START-->.*?<!--NOTE-HERO-END-->", lambda m: "<!--NOTE-HERO-START-->" + hero + "<!--NOTE-HERO-END-->", h, flags=re.S)
+    mob = f"<b>★ {resume_avis(court=True)} Google</b>" if AG.NOTE and AG.NOMBRE else "<b>Sur rendez-vous</b>"
+    h = re.sub(r"<!--NOTE-MOB-START-->.*?<!--NOTE-MOB-END-->", lambda m: "<!--NOTE-MOB-START-->" + mob + "<!--NOTE-MOB-END-->", h, flags=re.S)
     h = images_adaptatives(h)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(h)
@@ -1240,5 +1266,10 @@ if __name__ == "__main__":
         if g.endswith(".html"):
             write(g, page_gabarit(g))
     injecter_nav_accueil()
+    write("assets/avis-data.js", "// Généré depuis _outils/avis_google.py — ne pas modifier à la main\nwindow.MYA_AVIS = "
+          + json.dumps(dict(note=AG.NOTE, nombre=AG.NOMBRE, fiche=AG.FICHE,
+                            avis=[dict(auteur=x["auteur"], texte=x["texte"], date=x["date"], note=x.get("note", 5),
+                                       soin=(BY_SLUG[x["soin"]]["nom_court"] if x.get("soin") else "")) for x in AG.AVIS]),
+                       ensure_ascii=False, indent=1) + ";\n")
     write("sitemap.xml", sitemap())
     write("llms.txt", llms_txt())

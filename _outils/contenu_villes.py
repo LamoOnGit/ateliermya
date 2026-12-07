@@ -80,6 +80,6 @@ dict(
     focus="head-spa",
     intro="De Longpont-sur-Orge, L’Atelier Mya est tout proche, à Sainte-Geneviève-des-Bois. Un institut de bien-être intimiste, réservé aux femmes, pour un Head Spa, un Kobido, un drainage ou une séance de madérothérapie.",
     texte="Vous ne savez pas quel soin choisir ? Le quiz « Quel soin pour moi ? » vous oriente en 4 questions, et la carte cadeau permet d’offrir un ou plusieurs soins sur une même carte.",
-    faq=("Quel institut de beauté choisir près de Longpont-sur-Orge ?", "L’Atelier Mya, à Sainte-Geneviève-des-Bois, est noté 5/5 par ses clientes sur Planity. Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et masque LED, sur rendez-vous."),
+    faq=("Quel institut de beauté choisir près de Longpont-sur-Orge ?", "L’Atelier Mya, à Sainte-Geneviève-des-Bois, est un institut réservé aux femmes où Myriam réalise elle-même chaque soin : Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et masque LED, sur rendez-vous."),
 ),
 ]

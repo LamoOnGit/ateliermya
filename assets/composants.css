@@ -369,3 +369,7 @@ footer .hours li{font-size:0.84rem}
 .guide-soins{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0.55rem;font-size:0.9rem;line-height:1.55}
 .guide-soins li{padding-left:1rem;position:relative}
 .guide-soins li::before{content:'';position:absolute;left:0;top:0.62em;width:5px;height:5px;border-radius:50%;background:var(--terra)}
+.av-big-g .av-g{width:64px;height:64px}
+.av-app.av-empty{grid-template-columns:1fr;justify-items:center}
+.av-app.av-empty .av-score{text-align:center}
+.av-app.av-empty .av-ctas{justify-content:center}
