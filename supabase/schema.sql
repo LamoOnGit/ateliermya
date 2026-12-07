@@ -53,6 +53,9 @@ alter table gift_cards add column if not exists sessions_total          integer 
 alter table gift_cards add column if not exists sessions_left           integer not null default 1;
 alter table gift_cards add column if not exists refunded_at             timestamptz;
 alter table gift_cards alter column kind set default 'soin'; -- plus de nouvelles cartes « montant »
+-- v5 : plusieurs soins sur une même carte. Chaque élément :
+--   {id, nom, famille, duree, prix, seances, restant}  (restant = séances encore à faire)
+alter table gift_cards add column if not exists items jsonb not null default '[]'::jsonb;
 alter table gift_cards drop constraint if exists gift_cards_sessions_check;
 alter table gift_cards add constraint gift_cards_sessions_check
   check (sessions_total >= 1 and sessions_left >= 0 and sessions_left <= sessions_total);
@@ -82,6 +85,7 @@ create table if not exists gift_card_redemptions (
   redeemed_at   timestamptz not null default now()
 );
 create index if not exists idx_redemptions_card on gift_card_redemptions (gift_card_id);
+alter table gift_card_redemptions add column if not exists item_index integer; -- soin validé (carte multi-soins)
 
 -- ─── Administratrices ───────────────────────────────────────
 create table if not exists admins (
@@ -136,11 +140,15 @@ create policy "admin se voit" on admins
 -- (security definer + vérification is_admin() en première ligne)
 -- ============================================================
 
--- Scan du QR code : valide un soin. Pour une cure, une seule séance est
--- décomptée à chaque scan ; la carte reste active jusqu'à la dernière.
-create or replace function redeem_gift_card(p_code text)
+-- Scan du QR code : valide un soin.
+-- • Carte à un seul soin : comme avant (une séance décomptée par scan pour une cure).
+-- • Carte à plusieurs soins : Myriam choisit le soin réalisé (p_item = position dans items, à partir de 0).
+--   Sans p_item, et s'il reste plusieurs soins, la fonction renvoie reason = 'choose_item'.
+drop function if exists redeem_gift_card(text);
+create or replace function redeem_gift_card(p_code text, p_item integer default null)
 returns json language plpgsql security definer set search_path = public as $$
-declare c gift_cards%rowtype; consumed integer; seance integer;
+declare c gift_cards%rowtype; consumed integer; seance integer; it jsonb; idx integer; n integer;
+        pending integer[]; last_r gift_card_redemptions%rowtype; prix_c integer; nb integer; reste integer;
 begin
   if not is_admin() then raise exception 'not_admin'; end if;
 
@@ -156,7 +164,46 @@ begin
     return json_build_object('ok', false, 'reason', c.status, 'card', row_to_json(c));
   end if;
 
-  -- Garde-fou : deux scans de la même carte à moins de 2 minutes = probable double scan
+  n := jsonb_array_length(c.items);
+
+  if n > 1 then
+    -- Soins qui restent à faire
+    select array_agg(i - 1) into pending from generate_series(1, n) i where (c.items -> (i - 1) ->> 'restant')::int > 0;
+    if p_item is null then
+      if coalesce(array_length(pending, 1), 0) = 1 then idx := pending[1];
+      else return json_build_object('ok', false, 'reason', 'choose_item', 'card', row_to_json(c)); end if;
+    else
+      idx := p_item;
+    end if;
+    if idx < 0 or idx >= n or (c.items -> idx ->> 'restant')::int <= 0 then
+      return json_build_object('ok', false, 'reason', 'item_done', 'card', row_to_json(c));
+    end if;
+    -- Garde-fou : le même soin scanné deux fois en moins de 2 minutes
+    select * into last_r from gift_card_redemptions where gift_card_id = c.id order by redeemed_at desc limit 1;
+    if found and last_r.item_index = idx and last_r.redeemed_at > now() - interval '2 minutes' then
+      return json_build_object('ok', false, 'reason', 'just_redeemed', 'card', row_to_json(c));
+    end if;
+    it := c.items -> idx;
+    prix_c := (it ->> 'prix')::int * 100; nb := (it ->> 'seances')::int; reste := (it ->> 'restant')::int;
+    if reste > 1 then consumed := prix_c / nb;                       -- une séance de cure
+    else consumed := prix_c - (prix_c / nb) * (nb - 1); end if;     -- dernière séance : le reste du prix
+    consumed := least(consumed, c.balance_cents);
+    seance := nb - reste + 1;
+    update gift_cards
+       set items = jsonb_set(items, array[idx::text, 'restant'], to_jsonb(reste - 1)),
+           balance_cents = balance_cents - consumed,
+           sessions_left = greatest(sessions_left - 1, 0),
+           status = case when sessions_left - 1 <= 0 then 'used' else 'active' end,
+           redeemed_at = now()
+     where id = c.id returning * into c;
+    insert into gift_card_redemptions (gift_card_id, amount_cents, note, redeemed_by, item_index)
+    values (c.id, consumed,
+            (it ->> 'nom') || case when nb > 1 then ' — séance ' || seance || '/' || nb else '' end || ' (QR code)',
+            coalesce(auth.jwt() ->> 'email', 'admin'), idx);
+    return json_build_object('ok', true, 'card', row_to_json(c), 'consumed_cents', consumed, 'seance', seance, 'item', idx);
+  end if;
+
+  -- Carte à un seul soin (ou ancienne carte)
   if c.sessions_total > 1 and c.redeemed_at is not null and c.redeemed_at > now() - interval '2 minutes' then
     return json_build_object('ok', false, 'reason', 'just_redeemed', 'card', row_to_json(c));
   end if;
@@ -170,13 +217,14 @@ begin
   update gift_cards
      set balance_cents = balance_cents - consumed,
          sessions_left = sessions_left - 1,
+         items = case when jsonb_array_length(items) = 1 then jsonb_set(items, '{0,restant}', to_jsonb(sessions_left - 1)) else items end,
          status = case when sessions_left - 1 = 0 then 'used' else 'active' end,
          redeemed_at = now()
    where id = c.id returning * into c;
-  insert into gift_card_redemptions (gift_card_id, amount_cents, note, redeemed_by)
+  insert into gift_card_redemptions (gift_card_id, amount_cents, note, redeemed_by, item_index)
   values (c.id, consumed,
           case when c.sessions_total > 1 then 'Séance ' || seance || '/' || c.sessions_total || ' (QR code)' else 'Validation par QR code' end,
-          coalesce(auth.jwt() ->> 'email', 'admin'));
+          coalesce(auth.jwt() ->> 'email', 'admin'), case when jsonb_array_length(c.items) = 1 then 0 end);
 
   return json_build_object('ok', true, 'card', row_to_json(c), 'consumed_cents', consumed, 'seance', seance);
 end $$;
@@ -200,6 +248,10 @@ begin
   update gift_cards
      set balance_cents = least(amount_cents, balance_cents + r.amount_cents),
          sessions_left = least(sessions_total, sessions_left + 1),
+         items = case when r.item_index is not null and jsonb_array_length(items) > r.item_index
+                      then jsonb_set(items, array[r.item_index::text, 'restant'],
+                                     to_jsonb(least((items -> r.item_index ->> 'seances')::int, (items -> r.item_index ->> 'restant')::int + 1)))
+                      else items end,
          status = 'active',
          redeemed_at = (select max(redeemed_at) from gift_card_redemptions where gift_card_id = c.id)
    where id = c.id returning * into c;
@@ -252,12 +304,12 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- Le public ne peut appeler aucune de ces fonctions.
-revoke all on function redeem_gift_card(text)              from public, anon;
+revoke all on function redeem_gift_card(text, integer)     from public, anon;
 revoke all on function undo_redemption(text)               from public, anon;
 revoke all on function debit_gift_card(text, integer)      from public, anon;
 revoke all on function cancel_gift_card(text)              from public, anon;
 revoke all on function mark_expired_gift_cards()           from public, anon;
-grant execute on function redeem_gift_card(text)           to authenticated;
+grant execute on function redeem_gift_card(text, integer)  to authenticated;
 grant execute on function undo_redemption(text)            to authenticated;
 grant execute on function debit_gift_card(text, integer)   to authenticated;
 grant execute on function cancel_gift_card(text)           to authenticated;

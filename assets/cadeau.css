@@ -104,3 +104,14 @@
   .tool-box{padding:1.4rem}
   .list .hide-m{display:none}
 }
+.chip-n{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-left:0.35rem;padding:0 0.3rem;border-radius:999px;background:var(--terra-dark);color:#fff;font-size:0.72rem;font-weight:600}
+.basket{margin-top:1.1rem;border:1.5px dashed rgba(139,90,67,0.45);border-radius:14px;padding:0.8rem 1rem;background:#FDFAF7}
+.basket-title{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.basket-row{display:flex;align-items:center;gap:0.75rem;padding:0.45rem 0;border-top:1px solid var(--line)}
+.basket-row:first-of-type{border-top:0}
+.basket-row>span:first-child{flex:1;min-width:0}
+.basket-row b{display:block;font-family:var(--font-title);font-weight:600;font-size:0.98rem}
+.basket-row small{color:var(--muted);font-size:0.78rem}
+.basket-price{font-family:var(--font-title);color:var(--terra-dark);white-space:nowrap}
+.basket-del{border:0;background:none;color:var(--muted);font-size:1.35rem;line-height:1;width:2rem;height:2rem;border-radius:50%;cursor:pointer}
+.basket-del:hover,.basket-del:focus-visible{background:#F3E7E0;color:var(--terra-dark)}

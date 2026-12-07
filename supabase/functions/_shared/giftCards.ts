@@ -13,7 +13,13 @@ export const PLANITY = "https://www.planity.com/latelier-mya-91700-sainte-genevi
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 signes, sans 0/O/1/I
 const VALIDITY_MONTHS = 6;        // soin à l'unité
 const VALIDITY_MONTHS_CURE = 12;  // cures de 5 ou 10 séances
-export const validityMonths = (c: Card) => ((c.sessions_total ?? 1) > 1 ? VALIDITY_MONTHS_CURE : VALIDITY_MONTHS);
+/** 12 mois si la carte contient une cure (un soin à plusieurs séances), sinon 6 mois. */
+export const validityMonths = (c: Card) => {
+  const items = Array.isArray(c.items) ? c.items : [];
+  const cure = items.length ? items.some((i: Card) => (i.seances ?? 1) > 1) : (c.sessions_total ?? 1) > 1;
+  return cure ? VALIDITY_MONTHS_CURE : VALIDITY_MONTHS;
+};
+export const MAX_SOINS = 6; // soins différents sur une même carte
 const env = (k: string) => Deno.env.get(k) ?? "";
 
 // deno-lint-ignore no-explicit-any
@@ -99,12 +105,25 @@ export function validateOrder(b: any): { order?: Card; error?: string } {
   }
 
   if (b.kind === "soin") {
-    const f = catalogue.formules.find((x) => x.id === b.formuleId && x.offrable);
-    if (!f) return { error: "Ce soin n’est pas disponible en carte cadeau." };
+    // Un ou plusieurs soins sur la même carte (formuleIds), ou l'ancien format (formuleId)
+    const ids: string[] = Array.isArray(b.formuleIds) ? b.formuleIds.map(String) : (b.formuleId ? [String(b.formuleId)] : []);
+    if (!ids.length) return { error: "Choisissez au moins un soin à offrir." };
+    if (ids.length > MAX_SOINS) return { error: `Une carte peut contenir jusqu’à ${MAX_SOINS} soins.` };
+    if (new Set(ids).size !== ids.length) return { error: "Le même soin a été choisi deux fois." };
+    const fs = ids.map((id) => catalogue.formules.find((x) => x.id === id && x.offrable));
+    if (fs.some((f) => !f)) return { error: "Un des soins n’est pas disponible en carte cadeau." };
+    const items = fs.map((f) => ({ id: f!.id, nom: f!.nom, famille: f!.famille, duree: f!.duree, prix: f!.prix, seances: f!.seances ?? 1, restant: f!.seances ?? 1 }));
+    const total = items.reduce((s, i) => s + i.prix, 0);
+    const seances = items.reduce((s, i) => s + i.seances, 0);
+    const one = items.length === 1;
     Object.assign(order, {
-      kind: "soin", soin_id: f.id, soin_name: f.nom, soin_family: f.famille, soin_duration: f.duree,
-      amount_cents: f.prix * 100, balance_cents: f.prix * 100,
-      sessions_total: f.seances ?? 1, sessions_left: f.seances ?? 1,
+      kind: "soin", items,
+      soin_id: items.map((i) => i.id).join(","),
+      soin_name: items.map((i) => i.nom).join(" + "),
+      soin_family: [...new Set(items.map((i) => i.famille))].join(" + "),
+      soin_duration: one ? items[0].duree : items.map((i) => i.duree).join(" + "),
+      amount_cents: total * 100, balance_cents: total * 100,
+      sessions_total: seances, sessions_left: seances,
     });
   } else {
     // Les cartes « montant libre » ne sont plus vendues : uniquement un soin du catalogue.
@@ -127,7 +146,7 @@ export async function createPendingCard(order: Card, paymentMode: "stripe" | "si
 /** Passe une carte de "pending" à "active". Renvoie la carte, ou null si déjà traitée. */
 export async function activateCard(id: string, extra: Card = {}): Promise<Card | null> {
   const now = new Date();
-  const { data: cur } = await db().from("gift_cards").select("sessions_total").eq("id", id).maybeSingle();
+  const { data: cur } = await db().from("gift_cards").select("sessions_total, items").eq("id", id).maybeSingle();
   const { data, error } = await db().from("gift_cards")
     .update({ status: "active", paid_at: now.toISOString(), expires_at: addMonths(now, validityMonths(cur ?? {})).toISOString(), ...extra })
     .eq("id", id).eq("status", "pending").select().maybeSingle();
@@ -139,13 +158,19 @@ export function publicCard(c: Card) {
   return {
     status: c.status, code: c.code, kind: c.kind, soinName: c.soin_name, soinFamily: c.soin_family,
     soinDuration: c.soin_duration, amountCents: c.amount_cents, recipientName: c.recipient_name,
+    items: Array.isArray(c.items) ? c.items.map((i: Card) => ({ nom: i.nom, famille: i.famille, duree: i.duree })) : [],
     message: c.message, expiresAt: c.expires_at, buyerEmail: c.buyer_email,
     recipientEmail: c.recipient_email, sendAt: c.send_at,
   };
 }
 
 // ─── Emails (API Resend) ────────────────────────────────────────────────────
-export const cardTitle = (c: Card) => (c.kind === "soin" ? `${c.soin_name} (${c.soin_family})` : euros(c.amount_cents));
+const itemsOf = (c: Card): Card[] => (Array.isArray(c.items) ? c.items : []);
+export const cardTitle = (c: Card) => {
+  const items = itemsOf(c);
+  if (items.length > 1) return items.map((i) => `${i.nom} (${i.famille})`).join(" + ");
+  return c.kind === "soin" ? `${c.soin_name} (${c.soin_family})` : euros(c.amount_cents);
+};
 const validateUrl = (c: Card) => `${siteUrl()}/valider.html?c=${encodeURIComponent(c.code)}`;
 type Attachment = { filename: string; content: string; inline_content_id?: string };
 
@@ -172,7 +197,12 @@ L'Atelier Mya · 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois · <a 
 
 // La carte dessinée en HTML (même charte que la carte du site), lisible dans tous les webmails.
 function cardVisual(c: Card) {
-  const main = c.kind === "soin"
+  const items = itemsOf(c);
+  const main = items.length > 1
+    ? `<div style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7A5D4D;">${items.length} soins offerts</div>
+       ${items.map((i) => `<div style="font-weight:700;letter-spacing:-0.3px;font-size:19px;line-height:1.25;color:#3D2B1F;margin:6px 0 0;">${esc(i.nom)}</div>
+       <div style="font-family:Arial,sans-serif;font-size:12px;color:#7A5D4D;">${esc(i.famille)} · ${esc(i.duree)}</div>`).join("")}`
+    : c.kind === "soin"
     ? `<div style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7A5D4D;">${esc(c.soin_family)}</div>
        <div style="font-weight:700;letter-spacing:-0.5px;font-size:30px;line-height:1.15;color:#3D2B1F;margin:4px 0;">${esc(c.soin_name)}</div>
        <div style="font-family:Arial,sans-serif;font-size:13px;color:#7A5D4D;">Un soin de ${esc(c.soin_duration)}</div>`
@@ -207,7 +237,8 @@ function codeBlock(c: Card) {
 </td></tr>
 <tr><td style="padding:16px 32px 8px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;">
   <strong>${esc(cardTitle(c))}</strong> · valable jusqu'au <strong>${dateFR(c.expires_at)}</strong>.<br>
-  Pour réserver : <a href="${PLANITY}" style="color:#8B5A43;">en ligne sur Planity</a> en indiquant le code dans la note, ou au <a href="tel:+33638467414" style="color:#8B5A43;">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.
+  Pour réserver : <a href="${PLANITY}" style="color:#8B5A43;">en ligne sur Planity</a> ou au <a href="tel:+33638467414" style="color:#8B5A43;">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.<br>
+  Le jour du soin, présentez simplement le QR code : la carte est déduite à l'institut (elle ne se saisit pas sur Planity).
 </td></tr>`;
 }
 
@@ -242,7 +273,7 @@ function sendRecipientEmail(c: Card, atts: Attachment[]) {
 <tr><td style="padding:8px 32px 0;"><h1 style="font-weight:700;letter-spacing:-0.5px;font-size:26px;margin:8px 0 10px;">${c.recipient_name ? esc(c.recipient_name) + ", " : ""}${who} vous offre un moment rien qu'à vous</h1>
 <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;margin:0;">L'Atelier Mya est un institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique, madérothérapie. <a href="${siteUrl()}/soins/index.html" style="color:#8B5A43;">Découvrir les soins</a>.</p></td></tr>
 ${cardVisual(c)}${codeBlock(c)}`);
-  return send(c.recipient_email, `${c.buyer_name || "On"} vous offre ${c.kind === "soin" ? "un " + c.soin_family : "une carte cadeau"} à L'Atelier Mya 🎁`, html, atts);
+  return send(c.recipient_email, `${c.buyer_name || "On"} vous offre ${itemsOf(c).length > 1 ? itemsOf(c).length + " soins" : c.kind === "soin" ? "un " + c.soin_family : "une carte cadeau"} à L'Atelier Mya 🎁`, html, atts);
 }
 
 function sendOwnerEmail(c: Card) {

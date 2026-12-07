@@ -139,10 +139,11 @@
         <!-- 1. Quoi -->
         <div class="gift-step">
           <h2><span class="num">1</span>Que souhaitez-vous offrir ?</h2>
-          <p class="hint">Choisissez une famille, puis le soin exact : la carte porte son nom, sa durée et le message de votre choix.</p>
+          <p class="hint">Choisissez un ou plusieurs soins (jusqu’à 6) : ils sont tous réunis sur la même carte, avec un seul code. Changez de famille pour en ajouter d’autres.</p>
           <div id="kindSoin">
             <div class="chips" id="families" role="group" aria-label="Famille de soins"></div>
-            <div class="options" id="formules" role="radiogroup" aria-label="Soin à offrir"></div>
+            <div class="options" id="formules" role="group" aria-label="Soins à offrir"></div>
+            <div class="basket" id="basket" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -205,7 +206,7 @@
           <div id="formError" class="alert alert-error" role="alert" hidden></div>
           <button type="submit" class="btn btn-primary btn-block" id="payBtn" disabled>Choisissez un soin</button>
           <p class="secure">🔒 Paiement sécurisé par Stripe · CB, Apple Pay, Google Pay</p>
-          <p class="terms">Carte nominative, valable 6 mois à compter de l’achat (12 mois pour les cures), utilisable en une seule fois à L’Atelier Mya (séance par séance pour une cure). Le jour du soin, le QR code reçu par email est scanné à l’institut. Droit de rétractation de 14 jours tant que la carte n’est pas utilisée ; au-delà, ni remboursable ni échangeable contre des espèces. Réservation sur Planity ou au 06&nbsp;38&nbsp;46&nbsp;74&nbsp;14 en indiquant le code. <a class="link" href="mentions-legales.html#cartes-cadeaux">Conditions</a></p>
+          <p class="terms">Carte nominative, valable 6 mois à compter de l’achat (12 mois si elle contient une cure). Chaque soin de la carte est validé le jour où il est réalisé à L’Atelier Mya (séance par séance pour une cure). Le jour du soin, le QR code reçu par email est scanné à l’institut. Droit de rétractation de 14 jours tant que la carte n’est pas utilisée ; au-delà, ni remboursable ni échangeable contre des espèces. Le soin se réserve normalement (Planity ou 06&nbsp;38&nbsp;46&nbsp;74&nbsp;14) ; la carte ne se saisit pas sur Planity, elle est déduite à l’institut. <a class="link" href="mentions-legales.html#cartes-cadeaux">Conditions</a></p>
         </div>
       </aside>
     </form>
@@ -275,27 +276,52 @@ document.addEventListener('DOMContentLoaded', function () {
   if (params.get('annule')) $('cancelled').hidden = false;
 
   var offrables = CAT.formules.filter(function (f) { return f.offrable; });
-  var state = { family: null, formuleId: null };
+  var MAX = 6;
+  var state = { family: null, selected: [] }; // selected : identifiants des soins, dans l'ordre du choix
+  var byId = function (id) { return offrables.find(function (f) { return f.id === id; }); };
 
   // Pré-sélection depuis les pages soins (?f=head-spa-2 ou ?soin=kobido)
-  var pre = offrables.find(function (f) { return f.id === params.get('f'); });
+  var pre = byId(params.get('f'));
   state.family = pre ? pre.soin : (CAT.familles.some(function (x) { return x.slug === params.get('soin'); }) ? params.get('soin') : CAT.familles[0].slug);
-  if (pre) state.formuleId = pre.id;
+  if (pre) state.selected.push(pre.id);
 
   function renderFamilies() {
     $('families').innerHTML = CAT.familles.filter(function (fa) { return offrables.some(function (f) { return f.soin === fa.slug; }); })
-      .map(function (fa) { return '<button type="button" class="chip" data-fam="' + fa.slug + '" aria-pressed="' + (fa.slug === state.family) + '">' + esc(fa.nom_court) + '</button>'; }).join('');
+      .map(function (fa) {
+        var n = state.selected.filter(function (id) { return byId(id).soin === fa.slug; }).length;
+        return '<button type="button" class="chip" data-fam="' + fa.slug + '" aria-pressed="' + (fa.slug === state.family) + '">' + esc(fa.nom_court) + (n ? ' <span class="chip-n" aria-label="' + n + ' choisi' + (n > 1 ? 's' : '') + '">' + n + '</span>' : '') + '</button>';
+      }).join('');
     $('families').querySelectorAll('.chip').forEach(function (b) {
-      b.addEventListener('click', function () { state.family = b.dataset.fam; state.formuleId = null; renderFamilies(); renderFormules(); update(); });
+      b.addEventListener('click', function () { state.family = b.dataset.fam; renderFamilies(); renderFormules(); });
     });
   }
   function renderFormules() {
     $('formules').innerHTML = offrables.filter(function (f) { return f.soin === state.family; }).map(function (f) {
-      return '<label class="opt"><input type="radio" name="formule" value="' + f.id + '"' + (f.id === state.formuleId ? ' checked' : '') + '>' +
+      return '<label class="opt"><input type="checkbox" name="formule" value="' + f.id + '"' + (state.selected.indexOf(f.id) >= 0 ? ' checked' : '') + '>' +
         '<span class="opt-name">' + esc(f.nom) + '<small>' + esc(f.duree) + (f.cure ? ' · programme' : '') + '</small></span>' +
         '<span class="opt-price">' + f.prix + ' €</span></label>';
     }).join('');
-    $('formules').querySelectorAll('input').forEach(function (r) { r.addEventListener('change', function () { state.formuleId = r.value; update(); }); });
+    $('formules').querySelectorAll('input').forEach(function (c) { c.addEventListener('change', function () { toggle(c.value, c.checked, c); }); });
+  }
+  function toggle(id, on, input) {
+    var i = state.selected.indexOf(id);
+    if (on && i < 0) {
+      if (state.selected.length >= MAX) { if (input) input.checked = false; $('formError').textContent = 'Une carte peut contenir jusqu’à ' + MAX + ' soins.'; $('formError').hidden = false; return; }
+      state.selected.push(id);
+    } else if (!on && i >= 0) state.selected.splice(i, 1);
+    $('formError').hidden = true;
+    renderFamilies(); renderFormules(); update();
+  }
+  function renderBasket() {
+    var box = $('basket');
+    box.hidden = !state.selected.length;
+    if (!state.selected.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="basket-title">Sur la carte</div>' + state.selected.map(function (id) {
+      var f = byId(id);
+      return '<div class="basket-row"><span><b>' + esc(f.nom) + '</b><small>' + esc(f.famille) + ' · ' + esc(f.duree) + '</small></span><span class="basket-price">' + f.prix + ' €</span>' +
+        '<button type="button" class="basket-del" data-id="' + f.id + '" aria-label="Retirer ' + esc(f.nom) + '">×</button></div>';
+    }).join('');
+    box.querySelectorAll('.basket-del').forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.id, false); }); });
   }
 
   $('message').addEventListener('input', function () { $('msgCount').textContent = this.value.length; update(); });
@@ -306,8 +332,16 @@ document.addEventListener('DOMContentLoaded', function () {
   var max = new Date(); max.setMonth(max.getMonth() + 3); $('sendDate').max = max.toISOString().slice(0, 10);
 
   function selection() {
-    var f = offrables.find(function (x) { return x.id === state.formuleId; });
-    return f ? { cure: f.seances > 1, title: f.nom + ' · ' + f.famille, total: f.prix, card: { kind: 'soin', soinName: f.nom, soinFamily: f.famille, soinDuration: f.duree } } : null;
+    var fs = state.selected.map(byId);
+    if (!fs.length) return null;
+    var total = fs.reduce(function (t, f) { return t + f.prix; }, 0);
+    var one = fs.length === 1;
+    return {
+      cure: fs.some(function (f) { return f.seances > 1; }), total: total,
+      title: one ? fs[0].nom + ' · ' + fs[0].famille : fs.length + ' soins : ' + fs.map(function (f) { return f.nom; }).join(', '),
+      card: one ? { kind: 'soin', soinName: fs[0].nom, soinFamily: fs[0].famille, soinDuration: fs[0].duree }
+                : { kind: 'soin', items: fs.map(function (f) { return { nom: f.nom, famille: f.famille, duree: f.duree }; }) }
+    };
   }
 
   var ctx = $('preview').getContext('2d');
@@ -323,6 +357,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('sumTitle').textContent = sel ? sel.title : '—';
     $('sumTotal').textContent = sel ? sel.total + ' €' : '—';
     $('sumValid').textContent = sel && sel.cure ? '12 mois (cure)' : '6 mois';
+    renderBasket();
     var d = $('sendDate').value;
     $('sumSend').textContent = $('sendToRecipient').checked
       ? (d ? 'À la personne le ' + new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : 'À la personne, tout de suite')
@@ -342,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var toRecipient = $('sendToRecipient').checked;
     var recipientEmail = toRecipient ? $('recipientEmail').value.trim() : '';
     function fail(m, field) { err.textContent = m; err.hidden = false; if (field) $(field).focus(); }
-    if (!sel) return fail('Choisissez ce que vous souhaitez offrir.');
+    if (!sel) return fail('Choisissez au moins un soin à offrir.');
     if (!buyerName) return fail('Merci d’indiquer votre nom.', 'buyerName');
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(buyerEmail)) return fail('Votre adresse email semble incorrecte.', 'buyerEmail');
     if (toRecipient && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(recipientEmail)) return fail('Indiquez l’email de la personne, ou décochez l’envoi.', 'recipientEmail');
@@ -352,7 +387,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var res = await fetch(MYA_CONFIG.functionsUrl + '/create-gift-card', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: 'soin', formuleId: state.formuleId,
+          kind: 'soin', formuleIds: state.selected.slice(),
           buyerName: buyerName, buyerEmail: buyerEmail,
           recipientName: $('recipientName').value.trim(), message: $('message').value.trim(),
           recipientEmail: recipientEmail, sendDate: toRecipient ? $('sendDate').value : '',

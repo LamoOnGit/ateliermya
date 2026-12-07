@@ -84,7 +84,10 @@
   function dateFR(d, t) { return d ? new Date(d).toLocaleString('fr-FR', t ? { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: '2-digit', year: 'numeric' }) : '—'; }
   var LABEL = { pending: 'En attente', active: 'Active', used: 'Utilisée', expired: 'Expirée', cancelled: 'Annulée' };
   function status(s) { return '<span class="status ' + esc(s) + '">' + (LABEL[s] || esc(s)) + '</span>'; }
-  function what(c) { return c.kind === 'soin' ? esc(c.soin_name) + ' <small>· ' + esc(c.soin_family) + '</small>' : 'Montant ' + euros(c.amount_cents); }
+  function what(c) {
+    if (Array.isArray(c.items) && c.items.length > 1) return c.items.map(function (it) { return (it.restant > 0 ? '' : '✓ ') + esc(it.nom) + ' <small>· ' + esc(it.famille) + (it.seances > 1 ? ' · ' + it.restant + '/' + it.seances : '') + '</small>'; }).join('<br>');
+    return c.kind === 'soin' ? esc(c.soin_name) + ' <small>· ' + esc(c.soin_family) + '</small>' : 'Montant ' + euros(c.amount_cents);
+  }
   function info(t, kind) { var m = $('msg'); m.className = 'alert alert-' + (kind || 'info'); m.textContent = t; m.hidden = !t; }
 
   function showLogin() { $('loginBox').hidden = false; $('dash').hidden = true; $('logout').hidden = true; }
