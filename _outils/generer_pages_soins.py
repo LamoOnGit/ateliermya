@@ -40,8 +40,23 @@ LIBELLES = {
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">')
+def fonts(r=""):
+    """Police hébergée sur le site (plus de requête bloquante vers Google Fonts)."""
+    face = ("@font-face{{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 700;font-display:swap;"
+            "src:url({r}assets/fonts/bricolage-{s}.woff2) format('woff2');unicode-range:{u}}}")
+    return (f'<link rel="preload" href="{r}assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>\n<style>'
+            + face.format(r=r, s="latin-ext", u="U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF")
+            + face.format(r=r, s="latin", u="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
+            + "</style>")
+
+
+def typo_inline():
+    """assets/typo.css copié dans la page (évite une requête bloquante de plus)."""
+    with open(os.path.join(ROOT, "assets", "typo.css"), encoding="utf-8") as fh:
+        css = re.sub(r"/\*.*?\*/", "", fh.read(), flags=re.S)
+    return "<style>" + re.sub(r"\s*\n\s*", "", css) + "</style>"
+
+
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F5F1EA'/%3E%3Cg fill='none' stroke='%238B5A43' stroke-width='1.6'%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(0 20 20)'/%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(240 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2' fill='%23C4856A'/%3E%3C/svg%3E"
 
 # Verrou de préprod — à retirer à la mise en ligne (mettre LOCK = "")
@@ -155,10 +170,10 @@ def head(title, meta, canonical, og_img, jsonld, og_type="website", og_alt="L’
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{meta}">
 <meta name="theme-color" content="#FAF6F1">
-{FONTS}
+{fonts(R)}
 <link rel="stylesheet" href="{R}assets/site.css">
 <link rel="stylesheet" href="{R}assets/composants.css">
-<link rel="stylesheet" href="{R}assets/typo.css">
+{typo_inline()}
 {ld}
 </head>
 <body>
@@ -460,7 +475,7 @@ def page_soin(s):
       </div>
     </div>
     <div class="svc-visual">
-      <img src="{img(s['img'][0], 900)}" alt="{s['img'][1]}" width="900" height="1125" fetchpriority="high">
+      <img src="{img(s['img'][0], 900)}" alt="{s['img'][1]}" width="900" height="1125" fetchpriority="high" sizes="(max-width:800px) 92vw, 480px">
       <div class="svc-badge"><b>5,0</b><div><span class="stars">★★★★★</span><br>69 avis vérifiés</div></div>
     </div>
   </div>
@@ -803,7 +818,8 @@ def page_gabarit(name):
         with open(os.path.join(ROOT, "_outils", "gabarits", name), encoding="utf-8") as fh:
             s = fh.read()
         return (s.replace("<!--LOCK-->", LOCK).replace("<!--NAV-->", nav(name.replace(".html", "")))
-                 .replace("<!--FOOTER-->", footer()).replace("<!--FONTS-->", FONTS)
+                 .replace("<!--FOOTER-->", footer()).replace("<!--FONTS-->", fonts(""))
+                 .replace('<link rel="stylesheet" href="assets/typo.css">', typo_inline())
                  .replace("<!--FAVICON-->", FAVICON).replace("<!--ICONS-->", icons(R)).replace("<!--SITE-->", SITE))
     finally:
         R = old
@@ -821,12 +837,74 @@ def injecter_nav_accueil():
     finally:
         R = old
     h = re.sub(r"<!--NAV-START-->.*?<!--NAV-END-->", lambda m: bloc, h, flags=re.S)
+    h = re.sub(r"<!--FONTS-START-->.*?<!--FONTS-END-->", lambda m: "<!--FONTS-START-->" + fonts("") + "<!--FONTS-END-->", h, flags=re.S)
+    h = re.sub(r"<!--TYPO-START-->.*?<!--TYPO-END-->", lambda m: "<!--TYPO-START-->" + typo_inline() + "<!--TYPO-END-->", h, flags=re.S)
+    h = images_adaptatives(h)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(h)
     print("index.html (navigation)")
 
 
+_LARGEURS = {}
+
+
+def _largeur(fichier):
+    """Largeur en pixels d'une photo (lue dans l'en-tête WebP, sans dépendance)."""
+    if fichier not in _LARGEURS:
+        try:
+            with open(os.path.join(ROOT, "assets", "photos", fichier), "rb") as fh:
+                d = fh.read(30)
+            if d[12:16] == b"VP8 ":
+                w = int.from_bytes(d[26:28], "little") & 0x3FFF
+            elif d[12:16] == b"VP8L":
+                w = (int.from_bytes(d[21:23], "little") & 0x3FFF) + 1
+            else:  # VP8X
+                w = int.from_bytes(d[24:27], "little") + 1
+        except OSError:
+            w = 0
+        _LARGEURS[fichier] = w
+    return _LARGEURS[fichier]
+
+
+TAILLES_PAR_CLASSE = {
+    "soin-img": "(max-width:800px) 65vw, 260px",
+    "intro-img-main": "(max-width:800px) 70vw, 560px",
+    "rituel-card-img": "(max-width:800px) 75vw, 380px",
+    "article-cover": "(max-width:800px) 92vw, 1120px",
+}
+
+
+def images_adaptatives(page):
+    """Ajoute srcset/sizes aux photos de l'institut : le téléphone charge la version 400, 600 ou 800 px."""
+    def repl(m):
+        tag, pre, nom = m.group(0), m.group(1), m.group(2)
+        if "srcset=" in tag:
+            return tag
+        cands = []
+        for suffixe in ("-400", "-600", "-800", ""):
+            w = _largeur(nom + suffixe + ".webp")
+            if w and all(w > c[1] for c in cands):
+                cands.append((f"{pre}{nom}{suffixe}.webp", w))
+        if len(cands) < 2:
+            return tag
+        if "sizes=" not in tag:
+            cls = re.search(r'class="([^"]+)"', tag)
+            larg = re.search(r'width="(\d+)"', tag)
+            if cls and cls.group(1) in TAILLES_PAR_CLASSE:
+                taille = TAILLES_PAR_CLASSE[cls.group(1)]
+            elif larg and int(larg.group(1)) <= 120:
+                taille = larg.group(1) + "px"
+            else:
+                taille = "(max-width:800px) 60vw, 400px"
+            tag = tag[:-1] + f' sizes="{taille}">'
+        srcset = ", ".join(f"{u} {w}w" for u, w in cands)
+        return tag[:-1] + f' srcset="{srcset}">'
+    return re.sub(r'<img\b[^>]*?\ssrc="([^"]*?assets/photos/)([a-z0-9-]+?)(?:-800)?\.webp"[^>]*>', repl, page)
+
+
 def write(rel, content):
+    if rel.endswith(".html"):
+        content = images_adaptatives(content)
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:

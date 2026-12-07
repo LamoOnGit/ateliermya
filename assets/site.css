@@ -159,7 +159,7 @@ section{position:relative}
 .local-card a{color:var(--terra-light)}
 .sec-dark .btn-ghost{color:var(--ivoire);border-color:rgba(250,246,241,0.35)}
 .sec-dark .btn-ghost:hover{background:rgba(250,246,241,0.08);border-color:var(--ivoire)}
-.sec-dark .btn-primary{background:var(--terra)}
+.sec-dark .btn-primary{background:var(--terra-light);color:var(--brun)}
 .sec-dark .btn-primary:hover{background:var(--terra-light);color:var(--brun)}
 
 /* ─── TARIFS (page hub) ─── */
@@ -178,9 +178,9 @@ section{position:relative}
 footer{background:#2E2017;color:rgba(250,246,241,0.72);padding:4.5rem 0 2.2rem}
 .footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:1.8rem}
 .footer-logo{font-family:var(--font-title);font-style:italic;font-size:1.4rem;color:var(--ivoire);margin-bottom:0.9rem}
-.footer-logo em{font-style:normal;color:var(--terra)}
+.footer-logo em{font-style:normal;color:var(--terra-light)}
 footer p{font-size:0.82rem;line-height:1.9}
-footer h4,footer .footer-title{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;font-weight:400}
+footer h4,footer .footer-title{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terra-light);margin-bottom:1.2rem;font-weight:400}
 footer ul{list-style:none}
 footer li{margin-bottom:0.6rem}
 footer li a{font-size:0.84rem;text-decoration:none;color:rgba(250,246,241,0.72);transition:color .25s}

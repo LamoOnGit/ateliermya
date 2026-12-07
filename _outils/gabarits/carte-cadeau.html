@@ -127,11 +127,12 @@
 </section>
 </main>
 <!--FOOTER-->
-<script src="assets/config.js"></script>
-<script src="assets/catalogue.js"></script>
-<script src="lib/giftCardDraw.js"></script>
+<script src="assets/config.js" defer></script>
+<script src="assets/catalogue.js" defer></script>
+<script src="lib/giftCardDraw.js" defer></script>
 <script>
-(function () {
+// Lancé après les scripts « defer » ci-dessus (réglages, catalogue, dessin de la carte)
+document.addEventListener('DOMContentLoaded', function () {
   var CAT = window.MYA_CATALOGUE;
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -232,7 +233,7 @@
       update();
     }
   });
-})();
+});
 </script>
 <script src="assets/site.js" defer></script>
 </body>

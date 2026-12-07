@@ -39,10 +39,10 @@
 <meta name="twitter:description" content="Institut de beauté en Essonne (91) à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique, madérothérapie. Réservation en ligne 24h/24.">
 <meta name="twitter:image" content="https://lateliermya.fr/assets/photos/massage-visage-mains.webp">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/photos/massage-visage-mains.webp" media="(min-width:801px)">
 <link rel="preload" as="image" href="assets/photos/massage-visage-mains-800.webp" media="(max-width:800px)">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
+<!--FONTS-START--><link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--FONTS-END-->
 <link rel="stylesheet" href="assets/composants.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -88,7 +88,7 @@ body{font-family:var(--font-body);background:var(--ivoire);color:var(--brun);fon
   display:inline-flex;align-items:center;gap:0.6rem;
   font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;
   color:var(--terra);margin-bottom:1.6rem;
-  opacity:0;animation:fadeUp 0.8s 0.3s ease forwards;
+  animation:heroUp 0.9s 0.3s ease forwards;
 }
 .hero-eyebrow::before{content:'●';font-size:0.5rem;color:var(--terra)}
 .hero-h1{
@@ -96,17 +96,17 @@ body{font-family:var(--font-body);background:var(--ivoire);color:var(--brun);fon
   font-size:clamp(3.2rem,5.5vw,5rem);
   font-weight:400;line-height:1.1;color:var(--blanc);
   margin-bottom:1.8rem;
-  opacity:0;animation:fadeUp 0.8s 0.5s ease forwards;
+  animation:heroUp 0.9s 0.5s ease forwards;
 }
 .hero-h1 em{font-style:italic;color:var(--terra)}
 .hero-sub{
   font-size:1rem;line-height:1.9;
   color:rgba(253,250,247,0.75);max-width:480px;margin-bottom:3rem;
-  opacity:0;animation:fadeUp 0.8s 0.7s ease forwards;
+  animation:heroUp 0.9s 0.7s ease forwards;
 }
 .hero-btns{
   display:flex;align-items:center;gap:2rem;
-  opacity:0;animation:fadeUp 0.8s 0.9s ease forwards;
+  animation:heroUp 0.9s 0.9s ease forwards;
 }
 .btn-a{
   font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
@@ -461,20 +461,20 @@ footer{background:var(--brun);padding:5rem 5rem 2.5rem;border-top:1px solid rgba
   font-family:var(--font-title);font-style:italic;
   font-size:1.4rem;color:var(--ivoire);margin-bottom:1rem;
 }
-.footer-logo em{font-style:normal;color:var(--terra)}
+.footer-logo em{font-style:normal;color:var(--terra-light)}
 .footer-desc{font-size:0.82rem;line-height:2;color:rgba(250,246,241,0.68);max-width:250px;margin-bottom:1.5rem}
 .footer-social{display:flex;gap:0.8rem}
 .footer-social a{
   width:34px;height:34px;border-radius:50%;
   border:1px solid rgba(196,133,106,0.3);
   display:flex;align-items:center;justify-content:center;
-  font-size:0.7rem;color:var(--terra);text-decoration:none;
+  font-size:0.7rem;color:var(--terra-light);text-decoration:none;
   transition:background 0.3s,color 0.3s;
 }
 .footer-social a:hover{background:var(--terra);color:var(--blanc);border-color:var(--terra)}
 .footer-col h2{
   font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
-  color:var(--terra);margin-bottom:1.5rem;
+  color:var(--terra-light);margin-bottom:1.5rem;
 }
 .footer-col ul{list-style:none}
 .footer-col ul li{
@@ -509,7 +509,7 @@ h1.hero-eyebrow::before{display:inline-block;margin-right:0.6rem;vertical-align:
 @media (max-width:768px){.section-seo{padding:3rem 1.5rem}}
 a.soin{display:block;color:inherit;text-decoration:none}
 a.soin:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
-.hero-rating{display:inline-flex;align-items:center;gap:0.6rem;margin-top:1.8rem;font-size:0.82rem;color:rgba(253,250,247,0.85);text-decoration:none;opacity:0;animation:fadeUp 0.8s 1.1s ease forwards}
+.hero-rating{display:inline-flex;align-items:center;gap:0.6rem;margin-top:1.8rem;font-size:0.82rem;color:rgba(253,250,247,0.85);text-decoration:none;animation:heroUp 0.9s 1.1s ease forwards}
 .hero-rating b{font-family:var(--font-title);font-weight:400;font-size:1.1rem;color:var(--terra-light)}
 .hero-rating span{color:var(--terra-light);letter-spacing:0.1em}
 .section-quiz{padding:0 5rem 1rem;background:var(--ivoire)}
@@ -551,6 +551,7 @@ footer .open-now.is-open{color:#7FB38A}
 .rituel-card-img{height:200px}
 
 /* ─── ANIMATIONS ─── */
+@keyframes heroUp{from{transform:translateY(16px)}to{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -1026,7 +1027,7 @@ footer .open-now.is-open{color:#7FB38A}
  ]
 }
 </script>
-<link rel="stylesheet" href="assets/typo.css">
+<!--TYPO-START--><style>html{font-synthesis:none;font-optical-sizing:auto}body{font-family:var(--font-body)}h1,h2,.hero-h1,.av-big{font-family:var(--font-title)!important;font-weight:650!important;letter-spacing:-0.028em!important;line-height:1.06!important}.hero-h1{font-size:clamp(2.7rem,6vw,5.4rem)!important;line-height:1.02!important}h1 small,.svc-hero h1 small{font-weight:400;letter-spacing:-0.005em;line-height:1.35;color:var(--muted)}h1 em,h2 em,.hero-h1 em,.av-head h2 em,.quiz h2 em{font-style:normal!important;font-weight:300!important;letter-spacing:-0.02em}h1.hero-eyebrow{font-family:var(--font-body)!important;font-weight:500!important;letter-spacing:0.22em!important;line-height:1.8!important}h3,.formule h3,.rel-card h2,.rel-card h3,.article-card h2,.article-card h3,.quiz-card h3,.benefit h3,.step h3,.panel h3,.soin-nom,.rituel-nom,.intro-val-title,.snav-soin b,.price-row-name,.faq summary,.faq-item summary,.quiz-q{font-weight:600;letter-spacing:-0.012em}.price-group-title{font-weight:650!important;letter-spacing:-0.025em}.formule-price b,.price-row-price,.fact b,.svc-badge b,.av-badge b,.quiz-card .price,.summary-total b,.big{font-weight:600;letter-spacing:-0.02em}.step::before{font-weight:300;letter-spacing:-0.02em}blockquote,.quote,.accroche,.av-card blockquote,.avis blockquote{font-weight:400;letter-spacing:-0.01em}.av-card blockquote{font-weight:500}.snav-logo,.footer-logo{font-weight:700!important;letter-spacing:-0.025em!important}.snav-logo em,.footer-logo em{font-weight:300!important}</style><!--TYPO-END-->
 </head>
 <body>
 <!-- ─── Verrou d'accès temporaire (test uniquement, pas une vraie sécurité) ─── -->
@@ -1082,31 +1083,31 @@ footer .open-now.is-open{color:#7FB38A}
           <div class="snav-menu-inner">
             <div class="snav-menu-grid">
           <a class="snav-soin" href="soins/head-spa.html">
-            <img src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/head-spa-sainte-genevieve-des-bois-400.webp 400w, assets/photos/head-spa-sainte-genevieve-des-bois-600.webp 600w, assets/photos/head-spa-sainte-genevieve-des-bois-800.webp 800w, assets/photos/head-spa-sainte-genevieve-des-bois.webp 1064w">
             <span><b>Head Spa</b><small>Rituel du cuir chevelu · dès 70 €</small></span>
           </a>
           <a class="snav-soin" href="soins/kobido.html">
-            <img src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Kobido à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Kobido à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/kobido-sainte-genevieve-des-bois-400.webp 400w, assets/photos/kobido-sainte-genevieve-des-bois-600.webp 600w, assets/photos/kobido-sainte-genevieve-des-bois-800.webp 800w, assets/photos/kobido-sainte-genevieve-des-bois.webp 1064w">
             <span><b>Kobido</b><small>Massage facial japonais · dès 50 €</small></span>
           </a>
           <a class="snav-soin" href="soins/drainage-lymphatique.html">
-            <img src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/drainage-lymphatique-corps-400.webp 400w, assets/photos/drainage-lymphatique-corps-600.webp 600w, assets/photos/drainage-lymphatique-corps-800.webp 800w, assets/photos/drainage-lymphatique-corps.webp 1064w">
             <span><b>Drainage lymphatique</b><small>Méthode brésilienne · dès 90 €</small></span>
           </a>
           <a class="snav-soin" href="soins/drainage-lymphatique-visage.html">
-            <img src="assets/photos/drainage-lymphatique-visage-800.webp" alt="Drainage visage à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/drainage-lymphatique-visage-800.webp" alt="Drainage visage à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/drainage-lymphatique-visage-400.webp 400w, assets/photos/drainage-lymphatique-visage-600.webp 600w, assets/photos/drainage-lymphatique-visage-800.webp 800w, assets/photos/drainage-lymphatique-visage.webp 1033w">
             <span><b>Drainage visage</b><small>Visage dégonflé · dès 70 €</small></span>
           </a>
           <a class="snav-soin" href="soins/drainage-jambes-legeres.html">
-            <img src="assets/photos/drainage-jambes-legeres-800.webp" alt="Jambes légères à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/drainage-jambes-legeres-800.webp" alt="Jambes légères à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/drainage-jambes-legeres-400.webp 400w, assets/photos/drainage-jambes-legeres-600.webp 600w, assets/photos/drainage-jambes-legeres-800.webp 800w, assets/photos/drainage-jambes-legeres.webp 1064w">
             <span><b>Jambes légères</b><small>Jambes lourdes · dès 70 €</small></span>
           </a>
           <a class="snav-soin" href="soins/maderotherapie.html">
-            <img src="assets/photos/myriam-massage-800.webp" alt="Madérothérapie à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/myriam-massage-800.webp" alt="Madérothérapie à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/myriam-massage-400.webp 400w, assets/photos/myriam-massage-600.webp 600w, assets/photos/myriam-massage-800.webp 800w, assets/photos/myriam-massage.webp 1064w">
             <span><b>Madérothérapie</b><small>Silhouette & cellulite · dès 85 €</small></span>
           </a>
           <a class="snav-soin" href="soins/masque-led.html">
-            <img src="assets/photos/masque-led-luminotherapie-800.webp" alt="Masque LED à L’Atelier Mya" width="52" height="52" loading="lazy">
+            <img src="assets/photos/masque-led-luminotherapie-800.webp" alt="Masque LED à L’Atelier Mya" width="52" height="52" loading="lazy" sizes="52px" srcset="assets/photos/masque-led-luminotherapie-400.webp 400w, assets/photos/masque-led-luminotherapie-600.webp 600w, assets/photos/masque-led-luminotherapie-800.webp 800w, assets/photos/masque-led-luminotherapie.webp 1064w">
             <span><b>Masque LED</b><small>Éclat du teint · dès 15 €</small></span>
           </a>
             </div>
@@ -1161,7 +1162,7 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="soins-grid" id="soinsGrid">
     <a class="soin reveal" href="soins/head-spa.html">
-      <img class="soin-img" src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa sous la colonne d’eau chaude à Sainte-Geneviève-des-Bois" width="600" height="800">
+      <img class="soin-img" src="assets/photos/head-spa-sainte-genevieve-des-bois-800.webp" alt="Head Spa sous la colonne d’eau chaude à Sainte-Geneviève-des-Bois" width="600" height="800" sizes="(max-width:800px) 65vw, 260px" srcset="assets/photos/head-spa-sainte-genevieve-des-bois-400.webp 400w, assets/photos/head-spa-sainte-genevieve-des-bois-600.webp 600w, assets/photos/head-spa-sainte-genevieve-des-bois-800.webp 800w, assets/photos/head-spa-sainte-genevieve-des-bois.webp 1064w">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Head Spa</h3>
@@ -1170,7 +1171,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-1" href="soins/kobido.html">
-      <img class="soin-img" src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Massage Kobido du visage à L’Atelier Mya" width="600" height="800">
+      <img class="soin-img" src="assets/photos/kobido-sainte-genevieve-des-bois-800.webp" alt="Massage Kobido du visage à L’Atelier Mya" width="600" height="800" sizes="(max-width:800px) 65vw, 260px" srcset="assets/photos/kobido-sainte-genevieve-des-bois-400.webp 400w, assets/photos/kobido-sainte-genevieve-des-bois-600.webp 600w, assets/photos/kobido-sainte-genevieve-des-bois-800.webp 800w, assets/photos/kobido-sainte-genevieve-des-bois.webp 1064w">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Kobido</h3>
@@ -1179,7 +1180,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-2" href="soins/drainage-lymphatique.html">
-      <img class="soin-img" src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique brésilien des jambes à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/drainage-lymphatique-corps-800.webp" alt="Drainage lymphatique brésilien des jambes à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800" sizes="(max-width:800px) 65vw, 260px" srcset="assets/photos/drainage-lymphatique-corps-400.webp 400w, assets/photos/drainage-lymphatique-corps-600.webp 600w, assets/photos/drainage-lymphatique-corps-800.webp 800w, assets/photos/drainage-lymphatique-corps.webp 1064w">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Drainage lymphatique</h3>
@@ -1188,7 +1189,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-3" href="soins/maderotherapie.html">
-      <img class="soin-img" src="assets/photos/myriam-massage-800.webp" alt="Soin du corps par Myriam, madérothérapie à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/myriam-massage-800.webp" alt="Soin du corps par Myriam, madérothérapie à Sainte-Geneviève-des-Bois" loading="lazy" width="600" height="800" sizes="(max-width:800px) 65vw, 260px" srcset="assets/photos/myriam-massage-400.webp 400w, assets/photos/myriam-massage-600.webp 600w, assets/photos/myriam-massage-800.webp 800w, assets/photos/myriam-massage.webp 1064w">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Madérothérapie</h3>
@@ -1197,7 +1198,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </a>
     <a class="soin reveal reveal-delay-4" href="soins/masque-led.html">
-      <img class="soin-img" src="assets/photos/masque-led-luminotherapie-800.webp" alt="Séance de masque LED à L’Atelier Mya" loading="lazy" width="600" height="800">
+      <img class="soin-img" src="assets/photos/masque-led-luminotherapie-800.webp" alt="Séance de masque LED à L’Atelier Mya" loading="lazy" width="600" height="800" sizes="(max-width:800px) 65vw, 260px" srcset="assets/photos/masque-led-luminotherapie-400.webp 400w, assets/photos/masque-led-luminotherapie-600.webp 600w, assets/photos/masque-led-luminotherapie-800.webp 800w, assets/photos/masque-led-luminotherapie.webp 1064w">
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Masque LED</h3>
@@ -1219,7 +1220,7 @@ footer .open-now.is-open{color:#7FB38A}
 <section class="section-intro" id="philosophie">
   <div class="intro-left reveal">
     <div class="intro-img-wrap">
-      <img class="intro-img-main" src="assets/photos/cabine-soin-institut-800.webp" width="800" height="1204" loading="lazy" alt="Cabine de soin de L’Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois">
+      <img class="intro-img-main" src="assets/photos/cabine-soin-institut-800.webp" width="800" height="1204" loading="lazy" alt="Cabine de soin de L’Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois" sizes="(max-width:800px) 70vw, 560px" srcset="assets/photos/cabine-soin-institut-400.webp 400w, assets/photos/cabine-soin-institut-600.webp 600w, assets/photos/cabine-soin-institut-800.webp 800w, assets/photos/cabine-soin-institut.webp 1063w">
       <div class="intro-img-badge">
         <div class="intro-img-badge-val">100%</div>
         <div class="intro-img-badge-label">Naturel</div>
@@ -1254,7 +1255,7 @@ footer .open-now.is-open{color:#7FB38A}
 
 <!-- MYRIAM — texte dans _outils/contenu_soins.py (MYRIAM), à faire valider -->
 <section class="section-myriam" id="myriam">
-  <div class="myriam-visual reveal"><img src="assets/photos/myriam-portrait-800.webp" alt="Myriam, fondatrice et praticienne de L’Atelier Mya" width="800" height="1219" loading="lazy"></div>
+  <div class="myriam-visual reveal"><img src="assets/photos/myriam-portrait-800.webp" alt="Myriam, fondatrice et praticienne de L’Atelier Mya" width="800" height="1219" loading="lazy" sizes="(max-width:800px) 40vw, 380px" srcset="assets/photos/myriam-portrait-400.webp 400w, assets/photos/myriam-portrait-600.webp 600w, assets/photos/myriam-portrait-800.webp 800w, assets/photos/myriam-portrait.webp 1600w"></div>
   <div>
     <div class="section-eyebrow reveal">Votre praticienne</div>
     <h2 class="reveal reveal-delay-1">Qui est <em>Myriam ?</em></h2>
@@ -1277,69 +1278,69 @@ footer .open-now.is-open{color:#7FB38A}
   <div class="gallery-strip" id="galleryStrip" data-instagram>
     <div class="gallery-track">
     <div class="gallery-item">
-      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/enseigne-latelier-mya-400.webp 400w, assets/photos/enseigne-latelier-mya-600.webp 600w, assets/photos/enseigne-latelier-mya-800.webp 800w, assets/photos/enseigne-latelier-mya.webp 1080w">
       <div class="gallery-item-label">L’institut</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/ambiance-institut-800.webp" alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/ambiance-institut-800.webp" alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/ambiance-institut-400.webp 400w, assets/photos/ambiance-institut-600.webp 600w, assets/photos/ambiance-institut-800.webp 800w, assets/photos/ambiance-institut.webp 1053w">
       <div class="gallery-item-label">Ambiance</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/head-spa-vue-dessus-400.webp 400w, assets/photos/head-spa-vue-dessus-600.webp 600w, assets/photos/head-spa-vue-dessus-800.webp 800w, assets/photos/head-spa-vue-dessus.webp 1064w">
       <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/bol-tibetain-800.webp" alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/bol-tibetain-800.webp" alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/bol-tibetain-400.webp 400w, assets/photos/bol-tibetain-600.webp 600w, assets/photos/bol-tibetain-800.webp 800w, assets/photos/bol-tibetain.webp 1064w">
       <div class="gallery-item-label">Détente</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/masque-visage-head-spa-400.webp 400w, assets/photos/masque-visage-head-spa-600.webp 600w, assets/photos/masque-visage-head-spa-800.webp 800w, assets/photos/masque-visage-head-spa.webp 1064w">
       <div class="gallery-item-label">Soins visage</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/myriam-kobido-800.webp" alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/myriam-kobido-800.webp" alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/myriam-kobido-400.webp 400w, assets/photos/myriam-kobido-600.webp 600w, assets/photos/myriam-kobido-800.webp 800w, assets/photos/myriam-kobido.webp 1064w">
       <div class="gallery-item-label">Kobido</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/head-spa-shampoing-800.webp" alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/head-spa-shampoing-800.webp" alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/head-spa-shampoing-400.webp 400w, assets/photos/head-spa-shampoing-600.webp 600w, assets/photos/head-spa-shampoing-800.webp 800w, assets/photos/head-spa-shampoing.webp 1600w">
       <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/myriam-diplomes-soin-400.webp 400w, assets/photos/myriam-diplomes-soin-600.webp 600w, assets/photos/myriam-diplomes-soin-800.webp 800w, assets/photos/myriam-diplomes-soin.webp 1076w">
       <div class="gallery-item-label">Savoir-faire</div>
     </div>
     </div>
     <div class="gallery-track" aria-hidden="true">
     <div class="gallery-item">
-      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="" data-alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/enseigne-latelier-mya-800.webp" alt="" data-alt="L’enseigne lumineuse de L’Atelier Mya" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/enseigne-latelier-mya-400.webp 400w, assets/photos/enseigne-latelier-mya-600.webp 600w, assets/photos/enseigne-latelier-mya-800.webp 800w, assets/photos/enseigne-latelier-mya.webp 1080w">
       <div class="gallery-item-label">L’institut</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/ambiance-institut-800.webp" alt="" data-alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/ambiance-institut-800.webp" alt="" data-alt="Coin détente de l’institut à Sainte-Geneviève-des-Bois" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/ambiance-institut-400.webp 400w, assets/photos/ambiance-institut-600.webp 600w, assets/photos/ambiance-institut-800.webp 800w, assets/photos/ambiance-institut.webp 1053w">
       <div class="gallery-item-label">Ambiance</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="" data-alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/head-spa-vue-dessus-800.webp" alt="" data-alt="Rituel Head Spa vu de dessus" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/head-spa-vue-dessus-400.webp 400w, assets/photos/head-spa-vue-dessus-600.webp 600w, assets/photos/head-spa-vue-dessus-800.webp 800w, assets/photos/head-spa-vue-dessus.webp 1064w">
       <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/bol-tibetain-800.webp" alt="" data-alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/bol-tibetain-800.webp" alt="" data-alt="Bol tibétain pendant un soin" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/bol-tibetain-400.webp 400w, assets/photos/bol-tibetain-600.webp 600w, assets/photos/bol-tibetain-800.webp 800w, assets/photos/bol-tibetain.webp 1064w">
       <div class="gallery-item-label">Détente</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="" data-alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/masque-visage-head-spa-800.webp" alt="" data-alt="Pose d’un masque visage pendant le Head Spa" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/masque-visage-head-spa-400.webp 400w, assets/photos/masque-visage-head-spa-600.webp 600w, assets/photos/masque-visage-head-spa-800.webp 800w, assets/photos/masque-visage-head-spa.webp 1064w">
       <div class="gallery-item-label">Soins visage</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/myriam-kobido-800.webp" alt="" data-alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/myriam-kobido-800.webp" alt="" data-alt="Myriam pendant un massage Kobido" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/myriam-kobido-400.webp 400w, assets/photos/myriam-kobido-600.webp 600w, assets/photos/myriam-kobido-800.webp 800w, assets/photos/myriam-kobido.webp 1064w">
       <div class="gallery-item-label">Kobido</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/head-spa-shampoing-800.webp" alt="" data-alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/head-spa-shampoing-800.webp" alt="" data-alt="Shampoing relaxant du Head Spa" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/head-spa-shampoing-400.webp 400w, assets/photos/head-spa-shampoing-600.webp 600w, assets/photos/head-spa-shampoing-800.webp 800w, assets/photos/head-spa-shampoing.webp 1600w">
       <div class="gallery-item-label">Head Spa</div>
     </div>
     <div class="gallery-item">
-      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="" data-alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200">
+      <img src="assets/photos/myriam-diplomes-soin-800.webp" alt="" data-alt="Myriam en soin, ses diplômes au mur" loading="lazy" width="800" height="1200" sizes="(max-width:800px) 200px, 360px" srcset="assets/photos/myriam-diplomes-soin-400.webp 400w, assets/photos/myriam-diplomes-soin-600.webp 600w, assets/photos/myriam-diplomes-soin-800.webp 800w, assets/photos/myriam-diplomes-soin.webp 1076w">
       <div class="gallery-item-label">Savoir-faire</div>
     </div>
     </div>
@@ -1355,7 +1356,7 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="rituels-grid m-carousel">
     <div class="rituel-card reveal">
-      <img class="rituel-card-img" src="assets/photos/kobido-pressions-visage-800.webp" alt="Cure Kobido 5 séances" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/kobido-pressions-visage-800.webp" alt="Cure Kobido 5 séances" loading="lazy" sizes="(max-width:800px) 75vw, 380px" srcset="assets/photos/kobido-pressions-visage-400.webp 400w, assets/photos/kobido-pressions-visage-600.webp 600w, assets/photos/kobido-pressions-visage-800.webp 800w, assets/photos/kobido-pressions-visage.webp 1600w">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Kobido</h3>
         <ul class="rituel-soins">
@@ -1370,7 +1371,7 @@ footer .open-now.is-open{color:#7FB38A}
     </div>
     <div class="rituel-card star reveal reveal-delay-1">
       <div class="rituel-badge">Le plus demandé</div>
-      <img class="rituel-card-img" src="assets/photos/drainage-jambes-legeres-800.webp" alt="Cure drainage lymphatique" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/drainage-jambes-legeres-800.webp" alt="Cure drainage lymphatique" loading="lazy" sizes="(max-width:800px) 75vw, 380px" srcset="assets/photos/drainage-jambes-legeres-400.webp 400w, assets/photos/drainage-jambes-legeres-600.webp 600w, assets/photos/drainage-jambes-legeres-800.webp 800w, assets/photos/drainage-jambes-legeres.webp 1064w">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Drainage lymphatique</h3>
         <ul class="rituel-soins">
@@ -1384,7 +1385,7 @@ footer .open-now.is-open{color:#7FB38A}
       </div>
     </div>
     <div class="rituel-card reveal reveal-delay-2">
-      <img class="rituel-card-img" src="assets/photos/massage-epaules-relaxant-800.webp" alt="Cure madérothérapie" loading="lazy">
+      <img class="rituel-card-img" src="assets/photos/massage-epaules-relaxant-800.webp" alt="Cure madérothérapie" loading="lazy" sizes="(max-width:800px) 75vw, 380px" srcset="assets/photos/massage-epaules-relaxant-400.webp 400w, assets/photos/massage-epaules-relaxant-600.webp 600w, assets/photos/massage-epaules-relaxant-800.webp 800w, assets/photos/massage-epaules-relaxant.webp 1600w">
       <div class="rituel-card-body">
         <h3 class="rituel-nom">Cure Madérothérapie</h3>
         <ul class="rituel-soins">
@@ -1525,8 +1526,8 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="footer-logo">L'Atelier <em>Mya</em></div>
       <p class="footer-desc">Institut de bien-être réservé aux femmes, spécialisé dans les soins relaxants et remodelants.<br><br>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit;text-decoration:none">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a><br><span class="open-now" data-open-now></span></p>
       <div class="footer-social">
-        <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
-        <a href="https://www.tiktok.com/@lateliermyaparis" target="_blank" rel="noopener" aria-label="TikTok">tk</a>
+        <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.tiktok.com/@lateliermyaparis" target="_blank" rel="noopener" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.4 2.3 1.8 3.9 4.1 4.1v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2c0 3.3-2.6 5.8-5.9 5.8S4.9 18.5 4.9 15.2s2.7-5.9 6-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9z"/></svg></a>
       </div>
     </div>
     <div class="footer-col">

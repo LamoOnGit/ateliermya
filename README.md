@@ -48,6 +48,10 @@ _outils/construire-site.sh     prépare dist/ : seuls les fichiers du site sont 
 CNAME                          domaine lateliermya.fr
 ```
 
+**Après l'ajout d'une photo** dans `assets/photos/` (format WebP) : `python3 _outils/variantes_photos.py` crée ses versions 400, 600 et 800 px. Le générateur indique ensuite au navigateur laquelle charger selon l'écran.
+
+**Performance :** la police est hébergée sur le site (`assets/fonts/`), `typo.css` est copié dans chaque page, et le CSS et le JS sont minifiés au moment de la publication (`construire-site.sh`).
+
 **Après toute modification de contenu ou de prix :**
 ```bash
 python3 _outils/generer_pages_soins.py
