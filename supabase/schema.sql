@@ -48,6 +48,14 @@ alter table gift_cards add column if not exists buyer_email_sent_at     timestam
 alter table gift_cards add column if not exists recipient_email_sent_at timestamptz;
 alter table gift_cards add column if not exists owner_notified_at       timestamptz;
 alter table gift_cards add column if not exists reminder_sent_at        timestamptz;
+-- v4 : les cures (5 ou 10 séances) se valident séance par séance
+alter table gift_cards add column if not exists sessions_total          integer not null default 1;
+alter table gift_cards add column if not exists sessions_left           integer not null default 1;
+alter table gift_cards add column if not exists refunded_at             timestamptz;
+alter table gift_cards alter column kind set default 'soin'; -- plus de nouvelles cartes « montant »
+alter table gift_cards drop constraint if exists gift_cards_sessions_check;
+alter table gift_cards add constraint gift_cards_sessions_check
+  check (sessions_total >= 1 and sessions_left >= 0 and sessions_left <= sessions_total);
 
 -- Statuts : pending (en attente de paiement) | active | used | expired | cancelled
 alter table gift_cards alter column status set default 'pending';
@@ -128,10 +136,11 @@ create policy "admin se voit" on admins
 -- (security definer + vérification is_admin() en première ligne)
 -- ============================================================
 
--- Scan du QR code : valide la carte en une fois (soin consommé / solde à 0).
+-- Scan du QR code : valide un soin. Pour une cure, une seule séance est
+-- décomptée à chaque scan ; la carte reste active jusqu'à la dernière.
 create or replace function redeem_gift_card(p_code text)
 returns json language plpgsql security definer set search_path = public as $$
-declare c gift_cards%rowtype; consumed integer;
+declare c gift_cards%rowtype; consumed integer; seance integer;
 begin
   if not is_admin() then raise exception 'not_admin'; end if;
 
@@ -147,13 +156,29 @@ begin
     return json_build_object('ok', false, 'reason', c.status, 'card', row_to_json(c));
   end if;
 
-  consumed := c.balance_cents;
-  update gift_cards set status = 'used', balance_cents = 0, redeemed_at = now()
+  -- Garde-fou : deux scans de la même carte à moins de 2 minutes = probable double scan
+  if c.sessions_total > 1 and c.redeemed_at is not null and c.redeemed_at > now() - interval '2 minutes' then
+    return json_build_object('ok', false, 'reason', 'just_redeemed', 'card', row_to_json(c));
+  end if;
+
+  if c.sessions_left > 1 then
+    consumed := c.amount_cents / c.sessions_total;            -- une séance
+  else
+    consumed := c.balance_cents;                              -- dernière séance : le reste
+  end if;
+  seance := c.sessions_total - c.sessions_left + 1;
+  update gift_cards
+     set balance_cents = balance_cents - consumed,
+         sessions_left = sessions_left - 1,
+         status = case when sessions_left - 1 = 0 then 'used' else 'active' end,
+         redeemed_at = now()
    where id = c.id returning * into c;
   insert into gift_card_redemptions (gift_card_id, amount_cents, note, redeemed_by)
-  values (c.id, consumed, 'Validation par QR code', coalesce(auth.jwt() ->> 'email', 'admin'));
+  values (c.id, consumed,
+          case when c.sessions_total > 1 then 'Séance ' || seance || '/' || c.sessions_total || ' (QR code)' else 'Validation par QR code' end,
+          coalesce(auth.jwt() ->> 'email', 'admin'));
 
-  return json_build_object('ok', true, 'card', row_to_json(c), 'consumed_cents', consumed);
+  return json_build_object('ok', true, 'card', row_to_json(c), 'consumed_cents', consumed, 'seance', seance);
 end $$;
 
 -- Annule une validation faite par erreur (dans les 15 minutes).
@@ -174,12 +199,14 @@ begin
   delete from gift_card_redemptions where id = r.id;
   update gift_cards
      set balance_cents = least(amount_cents, balance_cents + r.amount_cents),
-         status = 'active', redeemed_at = null
+         sessions_left = least(sessions_total, sessions_left + 1),
+         status = 'active',
+         redeemed_at = (select max(redeemed_at) from gift_card_redemptions where gift_card_id = c.id)
    where id = c.id returning * into c;
   return json_build_object('ok', true, 'card', row_to_json(c));
 end $$;
 
--- Débit partiel (cartes "montant" uniquement), depuis admin.html.
+-- Débit partiel (anciennes cartes "montant" uniquement — plus vendues), depuis admin.html.
 create or replace function debit_gift_card(p_code text, p_amount_cents integer)
 returns json language plpgsql security definer set search_path = public as $$
 declare c gift_cards%rowtype;

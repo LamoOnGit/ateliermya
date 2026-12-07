@@ -4,7 +4,9 @@
 
 ## Ce qui a changé en v3
 
-- **Cartes cadeaux par soin** (« Rituel Prestige », « Kobido Signature »…) ou par montant, avec un **vrai paiement Stripe**.
+- **Cartes cadeaux par soin uniquement** (« Rituel Prestige », « Kobido Signature », cures…), avec un **vrai paiement Stripe**. Plus de montant libre.
+- **Cures (5 ou 10 séances)** : chaque scan du QR code décompte **une séance** ; la carte reste active jusqu'à la dernière.
+- **Remboursement ou contestation Stripe** : la carte est annulée automatiquement.
 - **QR code dans l'email.** Myriam le scanne avec l'appareil photo de son téléphone, et la carte est **validée automatiquement** (marquée utilisée). En cas d'erreur, elle peut annuler pendant 15 minutes. Si une cliente scanne elle-même son QR code, la carte n'est pas validée : elle voit seulement un message.
 - **Envoi au destinataire** à la date choisie, plus un **rappel automatique 30 jours avant l'expiration**.
 - **Sécurité :**
@@ -96,7 +98,7 @@ Active **pg_cron** et **pg_net** (Database > Extensions). Remplace le secret dan
 - Clé secrète : **Développeurs > Clés API**.
 - Webhook (**Développeurs > Webhooks**) :
   - URL : `https://gsriapmzlbyzmznkssrt.supabase.co/functions/v1/stripe-webhook`
-  - Événements : `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
+  - Événements : `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `charge.dispute.created`
   - Récupère ensuite le **secret de signature** (`whsec_…`).
 
 ### 5. GitHub Pages + domaine lateliermya.fr

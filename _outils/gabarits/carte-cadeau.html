@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/composants.css">
 <link rel="stylesheet" href="assets/cadeau.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Carte cadeau L'Atelier Mya","description":"Carte cadeau pour un soin (Head Spa, Kobido, drainage lymphatique, madérothérapie, masque LED) ou un montant, à L'Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois (91). Envoyée par email, valable 6 mois.","image":"<!--SITE-->/assets/photos/head-spa-sainte-genevieve-des-bois.webp","brand":{"@type":"Brand","name":"L'Atelier Mya"},"offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"30","highPrice":"800","offerCount":"26","availability":"https://schema.org/InStock","url":"<!--SITE-->/carte-cadeau.html","seller":{"@id":"<!--SITE-->/#institut"}}}
+{"@context":"https://schema.org","@type":"Product","name":"Carte cadeau L'Atelier Mya","description":"Carte cadeau pour un soin (Head Spa, Kobido, drainage lymphatique, madérothérapie, masque LED) à L'Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois (91). Envoyée par email, valable 6 mois.","image":"<!--SITE-->/assets/photos/head-spa-sainte-genevieve-des-bois.webp","brand":{"@type":"Brand","name":"L'Atelier Mya"},"offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"30","highPrice":"800","offerCount":"19","availability":"https://schema.org/InStock","url":"<!--SITE-->/carte-cadeau.html","seller":{"@id":"<!--SITE-->/#institut"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"<!--SITE-->/"},{"@type":"ListItem","position":2,"name":"Carte cadeau","item":"<!--SITE-->/carte-cadeau.html"}]}
@@ -53,17 +53,10 @@
         <!-- 1. Quoi -->
         <div class="gift-step">
           <h2><span class="num">1</span>Que souhaitez-vous offrir ?</h2>
-          <p class="hint">Un soin précis fait toujours plus d’effet… mais un montant laisse le choix.</p>
-          <div class="seg" role="group" aria-label="Type de carte">
-            <button type="button" data-kind="soin" aria-pressed="true">Un soin</button>
-            <button type="button" data-kind="montant" aria-pressed="false">Un montant</button>
-          </div>
+          <p class="hint">Choisissez une famille, puis le soin exact : la carte porte son nom, sa durée et le message de votre choix.</p>
           <div id="kindSoin">
             <div class="chips" id="families" role="group" aria-label="Famille de soins"></div>
             <div class="options" id="formules" role="radiogroup" aria-label="Soin à offrir"></div>
-          </div>
-          <div id="kindMontant" hidden>
-            <div class="amounts-grid" id="amounts" role="radiogroup" aria-label="Montant"></div>
           </div>
         </div>
 
@@ -146,13 +139,12 @@
   if (params.get('annule')) $('cancelled').hidden = false;
 
   var offrables = CAT.formules.filter(function (f) { return f.offrable; });
-  var state = { kind: 'soin', family: null, formuleId: null, amount: null };
+  var state = { family: null, formuleId: null };
 
   // Pré-sélection depuis les pages soins (?f=head-spa-2 ou ?soin=kobido)
   var pre = offrables.find(function (f) { return f.id === params.get('f'); });
   state.family = pre ? pre.soin : (CAT.familles.some(function (x) { return x.slug === params.get('soin'); }) ? params.get('soin') : CAT.familles[0].slug);
   if (pre) state.formuleId = pre.id;
-  if (params.get('montant') && CAT.montants.indexOf(Number(params.get('montant'))) >= 0) { state.kind = 'montant'; state.amount = Number(params.get('montant')); }
 
   function renderFamilies() {
     $('families').innerHTML = CAT.familles.filter(function (fa) { return offrables.some(function (f) { return f.soin === fa.slug; }); })
@@ -169,21 +161,6 @@
     }).join('');
     $('formules').querySelectorAll('input').forEach(function (r) { r.addEventListener('change', function () { state.formuleId = r.value; update(); }); });
   }
-  function renderAmounts() {
-    $('amounts').innerHTML = CAT.montants.map(function (m) {
-      return '<label class="opt"><input type="radio" name="amount" value="' + m + '"' + (m === state.amount ? ' checked' : '') + '>' + m + ' €</label>';
-    }).join('');
-    $('amounts').querySelectorAll('input').forEach(function (r) { r.addEventListener('change', function () { state.amount = Number(r.value); update(); }); });
-  }
-  document.querySelectorAll('.seg button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.kind = b.dataset.kind;
-      document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      $('kindSoin').hidden = state.kind !== 'soin';
-      $('kindMontant').hidden = state.kind !== 'montant';
-      update();
-    });
-  });
 
   $('message').addEventListener('input', function () { $('msgCount').textContent = this.value.length; update(); });
   $('recipientName').addEventListener('input', update);
@@ -193,11 +170,8 @@
   var max = new Date(); max.setMonth(max.getMonth() + 3); $('sendDate').max = max.toISOString().slice(0, 10);
 
   function selection() {
-    if (state.kind === 'soin') {
-      var f = offrables.find(function (x) { return x.id === state.formuleId; });
-      return f ? { title: f.nom + ' · ' + f.famille, total: f.prix, card: { kind: 'soin', soinName: f.nom, soinFamily: f.famille, soinDuration: f.duree } } : null;
-    }
-    return state.amount ? { title: 'Montant libre', total: state.amount, card: { kind: 'montant', amountCents: state.amount * 100 } } : null;
+    var f = offrables.find(function (x) { return x.id === state.formuleId; });
+    return f ? { title: f.nom + ' · ' + f.famille, total: f.prix, card: { kind: 'soin', soinName: f.nom, soinFamily: f.famille, soinDuration: f.duree } } : null;
   }
 
   var ctx = $('preview').getContext('2d');
@@ -217,12 +191,11 @@
       ? (d ? 'À la personne le ' + new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : 'À la personne, tout de suite')
       : 'Par email, immédiatement';
     $('payBtn').disabled = !sel;
-    $('payBtn').textContent = sel ? 'Payer ' + sel.total + ' € en toute sécurité' : (state.kind === 'soin' ? 'Choisissez un soin' : 'Choisissez un montant');
+    $('payBtn').textContent = sel ? 'Payer ' + sel.total + ' € en toute sécurité' : 'Choisissez un soin';
     drawPreview(sel);
   }
 
-  renderFamilies(); renderFormules(); renderAmounts();
-  document.querySelector('.seg button[data-kind="' + state.kind + '"]').click(); // affiche le bon onglet + met à jour
+  renderFamilies(); renderFormules(); update();
 
   $('giftForm').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -242,7 +215,7 @@
       var res = await fetch(MYA_CONFIG.functionsUrl + '/create-gift-card', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: state.kind, formuleId: state.kind === 'soin' ? state.formuleId : null, amount: state.kind === 'montant' ? state.amount : null,
+          kind: 'soin', formuleId: state.formuleId,
           buyerName: buyerName, buyerEmail: buyerEmail,
           recipientName: $('recipientName').value.trim(), message: $('message').value.trim(),
           recipientEmail: recipientEmail, sendDate: toRecipient ? $('sendDate').value : '',
@@ -251,7 +224,7 @@
       });
       var out = await res.json().catch(function () { return {}; });
       if (!res.ok || !out.url) throw new Error(out.error || 'Une erreur est survenue. Réessayez ou appelez l’institut au 06 38 46 74 14.');
-      try { window.MYA_TRACK && window.MYA_TRACK('begin_checkout', { type: state.kind, value: sel.total, currency: 'EUR' }); } catch (x) {}
+      try { window.MYA_TRACK && window.MYA_TRACK('begin_checkout', { type: 'soin', value: sel.total, currency: 'EUR' }); } catch (x) {}
       location.href = out.url;
     } catch (ex) {
       fail(ex.message);

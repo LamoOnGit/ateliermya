@@ -26,7 +26,6 @@ TODAY = datetime.date.today().isoformat()
 YEAR = datetime.date.today().year
 BY_SLUG = {s["slug"]: s for s in SOINS}
 R = "../"  # toutes les pages générées sont à un niveau de profondeur
-MONTANTS = [30, 50, 70, 90, 110, 130, 150]
 EXT = 'target="_blank" rel="noopener"'
 
 LIBELLES = {
@@ -778,12 +777,12 @@ def catalogue():
             fid = formule_id(s, i)
             formules.append(dict(
                 id=fid, soin=s["slug"], famille=s["nom_court"], nom=f["nom"], duree=f["duree"],
-                minutes=minutes(f["duree"]), prix=f["prix"], cure="×" in f["duree"],
+                minutes=minutes(f["duree"]), prix=f["prix"], cure="×" in f["duree"], seances=(int(f["duree"].split("×")[0].strip()) if "×" in f["duree"] else 1),
                 offrable=fid not in NON_OFFRABLES, objectifs=OBJECTIFS.get(fid, []),
                 desc=re.sub(r"<[^>]+>", "", f["desc"]), url=f"soins/{s['slug']}.html#formule-{i+1}",
                 img=(f"assets/photos/{s['img'][0][1:]}-800.webp" if s["img"][0].startswith("@") else img(s["img"][0], 600))))
     familles = [dict(slug=s["slug"], nom=s["nom"], nom_court=s["nom_court"], url=f"soins/{s['slug']}.html") for s in SOINS]
-    return dict(genere_le=TODAY, montants=MONTANTS, familles=familles, formules=formules)
+    return dict(genere_le=TODAY, familles=familles, formules=formules)
 
 
 def sitemap():

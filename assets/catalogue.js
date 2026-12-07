@@ -1,15 +1,6 @@
 // Généré par _outils/generer_pages_soins.py — ne pas modifier à la main
 window.MYA_CATALOGUE = {
  "genere_le": "2026-12-07",
- "montants": [
-  30,
-  50,
-  70,
-  90,
-  110,
-  130,
-  150
- ],
  "familles": [
   {
    "slug": "head-spa",
@@ -64,6 +55,7 @@ window.MYA_CATALOGUE = {
    "minutes": 45,
    "prix": 70,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "detente"
@@ -81,6 +73,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 90,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "detente",
@@ -99,6 +92,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 110,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "detente"
@@ -116,6 +110,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 110,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "detente"
@@ -133,6 +128,7 @@ window.MYA_CATALOGUE = {
    "minutes": 90,
    "prix": 130,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "detente",
@@ -151,6 +147,7 @@ window.MYA_CATALOGUE = {
    "minutes": 30,
    "prix": 50,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "visage"
@@ -168,6 +165,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 90,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "visage"
@@ -185,6 +183,7 @@ window.MYA_CATALOGUE = {
    "minutes": 75,
    "prix": 110,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "visage",
@@ -203,6 +202,7 @@ window.MYA_CATALOGUE = {
    "minutes": 300,
    "prix": 400,
    "cure": true,
+   "seances": 5,
    "offrable": true,
    "objectifs": [
     "visage"
@@ -220,6 +220,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 90,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "silhouette",
@@ -239,6 +240,7 @@ window.MYA_CATALOGUE = {
    "minutes": 90,
    "prix": 140,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "silhouette",
@@ -258,6 +260,7 @@ window.MYA_CATALOGUE = {
    "minutes": 300,
    "prix": 425,
    "cure": true,
+   "seances": 5,
    "offrable": true,
    "objectifs": [
     "silhouette",
@@ -276,6 +279,7 @@ window.MYA_CATALOGUE = {
    "minutes": 600,
    "prix": 800,
    "cure": true,
+   "seances": 10,
    "offrable": true,
    "objectifs": [
     "silhouette",
@@ -294,6 +298,7 @@ window.MYA_CATALOGUE = {
    "minutes": 30,
    "prix": 70,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "visage"
@@ -311,6 +316,7 @@ window.MYA_CATALOGUE = {
    "minutes": 45,
    "prix": 70,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "jambes"
@@ -328,6 +334,7 @@ window.MYA_CATALOGUE = {
    "minutes": 60,
    "prix": 85,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "silhouette"
@@ -345,6 +352,7 @@ window.MYA_CATALOGUE = {
    "minutes": 300,
    "prix": 400,
    "cure": true,
+   "seances": 5,
    "offrable": true,
    "objectifs": [
     "silhouette"
@@ -362,6 +370,7 @@ window.MYA_CATALOGUE = {
    "minutes": 600,
    "prix": 700,
    "cure": true,
+   "seances": 10,
    "offrable": true,
    "objectifs": [
     "silhouette"
@@ -379,6 +388,7 @@ window.MYA_CATALOGUE = {
    "minutes": 20,
    "prix": 30,
    "cure": false,
+   "seances": 1,
    "offrable": true,
    "objectifs": [
     "visage"
@@ -396,6 +406,7 @@ window.MYA_CATALOGUE = {
    "minutes": 20,
    "prix": 15,
    "cure": false,
+   "seances": 1,
    "offrable": false,
    "objectifs": [],
    "desc": "Ajoutez le masque LED à la suite de n’importe quel soin pour en prolonger les effets.",

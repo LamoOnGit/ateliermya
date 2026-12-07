@@ -102,13 +102,11 @@ export function validateOrder(b: any): { order?: Card; error?: string } {
     Object.assign(order, {
       kind: "soin", soin_id: f.id, soin_name: f.nom, soin_family: f.famille, soin_duration: f.duree,
       amount_cents: f.prix * 100, balance_cents: f.prix * 100,
+      sessions_total: f.seances ?? 1, sessions_left: f.seances ?? 1,
     });
-  } else if (b.kind === "montant") {
-    const euro = Number(b.amount);
-    if (!catalogue.montants.includes(euro)) return { error: "Montant non disponible." };
-    Object.assign(order, { kind: "montant", amount_cents: euro * 100, balance_cents: euro * 100 });
   } else {
-    return { error: "Choisissez un soin ou un montant." };
+    // Les cartes « montant libre » ne sont plus vendues : uniquement un soin du catalogue.
+    return { error: "Choisissez un soin à offrir." };
   }
   return { order };
 }

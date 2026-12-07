@@ -130,6 +130,14 @@
     els.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  // ─── Animations en boucle : pause quand la section est hors écran ───
+  if ('IntersectionObserver' in window) {
+    var loopIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('anim-off', !en.isIntersecting); });
+    }, { rootMargin: '100px 0px' });
+    $$('#ambiance, #avis').forEach(function (el) { el.classList.add('anim-off'); loopIO.observe(el); });
+  }
+
   // ─── Barre "Réserver" mobile ─────────────────────────────────
   var bar = $('.mobile-book');
   var hero = $('.svc-hero, [data-hero]');

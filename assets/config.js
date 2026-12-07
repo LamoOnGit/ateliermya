@@ -12,7 +12,7 @@ window.MYA_CONFIG = {
   // Google Analytics 4 : identifiant de mesure (ex. 'G-ABC123XYZ').
   // Vide = GA4 désactivé. GA4 dépose des cookies : il ne se charge qu'après
   // accord de la visiteuse dans le bandeau (obligation CNIL).
-  ga4Id: '',
+  ga4Id: 'G-318G14TH1W',
 
   // Statistiques Plausible (sans cookies, pas de bandeau nécessaire).
   // Renseigner le domaine déclaré sur plausible.io, ex. 'lateliermyaparis.fr'.
