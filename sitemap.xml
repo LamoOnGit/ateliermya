@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lateliermya.fr/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/massage-visage-mains.webp</image:loc></image:image>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/cabine-soin-institut.webp</image:loc></image:image>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/myriam-portrait.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/</loc>
@@ -23,42 +26,49 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/head-spa-sainte-genevieve-des-bois.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/kobido.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/kobido-sainte-genevieve-des-bois.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/drainage-lymphatique.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/drainage-lymphatique-corps.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/drainage-lymphatique-visage.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/drainage-lymphatique-visage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/drainage-jambes-legeres.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/drainage-jambes-legeres.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/maderotherapie.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/myriam-massage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/soins/masque-led.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/masque-led-luminotherapie.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/journal/</loc>
@@ -68,32 +78,130 @@
   </url>
   <url>
     <loc>https://lateliermya.fr/journal/head-spa-enceinte.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/head-spa-rituel.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/journal/drainage-lymphatique-apres-accouchement.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/massage-epaules-relaxant.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/journal/maderotherapie-combien-de-seances.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/myriam-soin-visage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/journal/kobido-ou-gua-sha.html</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/kobido-pressions-visage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/journal/head-spa-cest-quoi.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/head-spa-colonne-eau.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/journal/drainage-lymphatique-bienfaits.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/drainage-lymphatique-corps.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/journal/kobido-resultats.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/kobido-massage-visage.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/journal/masque-led-bienfaits.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://lateliermya.fr/assets/photos/masque-led-luminotherapie.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://lateliermya.fr/carte-cadeau.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/saint-michel-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/morsang-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/fleury-merogis.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/villemoisson-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/bretigny-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/savigny-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/viry-chatillon.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/epinay-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/le-plessis-pate.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lateliermya.fr/institut-beaute/longpont-sur-orge.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

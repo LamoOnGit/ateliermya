@@ -306,3 +306,4 @@ footer li a:hover{color:var(--ivoire)}
 .legal .updated{color:var(--muted);font-size:0.85rem}
 .legal .a-completer{background:#FFF4DC;border:1px solid #F0D9A4;color:#7A5410;border-radius:12px;padding:1rem 1.2rem;font-size:0.9rem;margin:0.5rem 0 1rem}
 @media (max-width:640px){.legal table,.legal tbody,.legal tr,.legal th,.legal td{display:block}.legal tr:first-child{display:none}.legal td{border:none;padding:0.2rem 0}.legal tr{border-bottom:1px solid var(--line);padding:0.7rem 0}}
+.footer-zones{font-size:0.78rem;line-height:1.9;margin:-0.6rem 0 1.4rem;color:rgba(250,246,241,0.55)}.footer-zones a{color:rgba(250,246,241,0.72);text-decoration:none}.footer-zones a:hover{color:var(--ivoire)}

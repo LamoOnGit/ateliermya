@@ -4,8 +4,8 @@
 set -e
 rm -rf dist
 mkdir -p dist
-cp *.html robots.txt sitemap.xml favicon.ico site.webmanifest CNAME .nojekyll _headers _redirects dist/
-cp -r assets soins journal dist/
+cp *.html robots.txt sitemap.xml llms.txt favicon.ico site.webmanifest CNAME .nojekyll _headers _redirects dist/
+cp -r assets soins journal institut-beaute dist/
 mkdir -p dist/lib && cp lib/giftCardDraw.js dist/lib/
 # Minification CSS/JS (les sources restent lisibles ; si esbuild est indisponible, on publie tel quel)
 if command -v npx >/dev/null 2>&1; then

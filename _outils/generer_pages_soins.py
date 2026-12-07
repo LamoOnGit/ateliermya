@@ -11,13 +11,14 @@ Génère toutes les pages "éditoriales" du site à partir des fichiers de conte
 Usage (depuis la racine du projet) :
     python3 _outils/generer_pages_soins.py
 """
-import json, os, re, sys, datetime, html as H
+import json, os, re, sys, math, datetime, urllib.parse, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from contenu_soins import (SOINS, PLANITY, U, CONTRE_COMMUNES, OBJECTIFS,  # noqa: E402
                            NON_OFFRABLES, AVIS, AVANT_APRES, MYRIAM)
 from contenu_journal import ARTICLES  # noqa: E402
+from contenu_villes import VILLES, INSTITUT_GEO  # noqa: E402
 
 # ⚠️ Domaine définitif du site : à changer ici le jour où le nom de domaine est
 # branché (ex. https://lateliermyaparis.fr), puis relancer le script.
@@ -231,6 +232,10 @@ def nav(active):
 """
 
 
+def zones_footer():
+    return " · ".join(f'<a href="{R}institut-beaute/{v["slug"]}.html">{v["nom"]}</a>' for v in sorted(VILLES, key=lambda v: v["nom"]))
+
+
 def footer():
     soins = "\n".join(f'          <li><a href="{R}soins/{s["slug"]}.html">{s["nom_court"]}</a></li>' for s in SOINS)
     return f"""
@@ -256,6 +261,7 @@ def footer():
           <li><a href="{R}soins/index.html">Soins &amp; tarifs</a></li>
           <li><a href="{R}soins/quel-soin-choisir.html">Quel soin pour moi ?</a></li>
           <li><a href="{R}journal/index.html">Le journal</a></li>
+          <li><a href="{R}institut-beaute/index.html">Près de chez vous</a></li>
           <li><a href="{R}carte-cadeau.html">Offrir une carte cadeau</a></li>
           <li><a href="{PLANITY}" {EXT}>Prendre rendez-vous</a></li>
         </ul>
@@ -270,6 +276,7 @@ def footer():
         </ul>
       </div>
     </div>
+    <p class="footer-zones">Institut de beauté près de chez vous : {zones_footer()}</p>
     <div class="footer-bottom">
       <span>© {YEAR} L'Atelier Mya · Sainte-Geneviève-des-Bois (91)</span>
       <span><a href="{R}mentions-legales.html">Mentions légales</a> · <a href="{R}politique-confidentialite.html">Confidentialité</a> · <a href="#" data-cookie-settings>Cookies</a> · <a href="https://www.instagram.com/lateliermyaparis" {EXT}>Instagram</a> · <a href="https://www.tiktok.com/@lateliermyaparis" {EXT}>TikTok</a></span>
@@ -765,15 +772,16 @@ def page_article(a):
     jsonld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": a["titre"], "description": a["meta"],
          "image": img(a["img"], 1200, True), "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "fr-FR",
-         "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Myriam — L'Atelier Mya"},
-         "publisher": {"@type": "Organization", "name": "L'Atelier Mya", "url": SITE + "/"}},
+         "mainEntityOfPage": url, "about": {"@type": "Thing", "name": s["nom"]},
+         "author": {"@type": "Person", "name": "Myriam", "jobTitle": "Praticienne en soins de bien-être", "worksFor": {"@id": SITE + "/#institut"}, "url": SITE + "/#myriam"},
+         "publisher": {"@type": "Organization", "name": "L'Atelier Mya", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icons/icon-512.png"}}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Journal", "item": SITE + "/journal/"},
             {"@type": "ListItem", "position": 3, "name": a["titre"], "item": url}]},
     ]
     corps = "\n      ".join(bloc_html(b) for b in a["blocs"])
-    autres = [x for x in ARTICLES if x["slug"] != a["slug"]][:3]
+    autres = sorted(sorted((x for x in ARTICLES if x["slug"] != a["slug"]), key=lambda x: x["date"], reverse=True), key=lambda x: x["soin"] != a["soin"])[:3]
     autres_html = "\n".join(f"""      <a class="article-card reveal" href="{x['slug']}.html">
         <img src="{img(x['img'], 600)}" alt="{x['titre']}" loading="lazy" width="600" height="380">
         <div><span class="article-meta">{date_fr(x['date'])} · {x['lecture']}</span><h3>{x['titre']}</h3></div>
@@ -863,6 +871,191 @@ def page_journal():
     return html
 
 
+# ─── Pages « Institut de beauté près de … » ────────────────────────────────
+ADRESSE = "24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois"
+
+
+def distance_km(a, b):
+    lat = math.radians((a[0] + b[0]) / 2)
+    dx = (b[1] - a[1]) * 111.32 * math.cos(lat)
+    dy = (b[0] - a[0]) * 110.57
+    return math.hypot(dx, dy)
+
+
+def km(v):
+    return max(2, round(distance_km(v["geo"], INSTITUT_GEO)))
+
+
+def direction(v):
+    """Direction de l'institut vue depuis la ville."""
+    lat = math.radians(v["geo"][0])
+    dx = (INSTITUT_GEO[1] - v["geo"][1]) * math.cos(lat)
+    dy = INSTITUT_GEO[0] - v["geo"][0]
+    ang = (math.degrees(math.atan2(dx, dy)) + 360) % 360
+    return ["au nord", "au nord-est", "à l’est", "au sud-est", "au sud", "au sud-ouest", "à l’ouest", "au nord-ouest"][int((ang + 22.5) // 45) % 8]
+
+
+def itineraire(v):
+    return ("https://www.google.com/maps/dir/?api=1&origin=" + urllib.parse.quote(f"{v['nom']} {v['cp']}")
+            + "&destination=" + urllib.parse.quote("L'Atelier Mya, " + ADRESSE))
+
+
+def voisines(v, n=4):
+    return sorted((x for x in VILLES if x["slug"] != v["slug"]), key=lambda x: distance_km(x["geo"], v["geo"]))[:n]
+
+
+def de(v):
+    n = v["nom"]
+    if n.startswith("Le "):
+        return "du " + n[3:]
+    if n[0] in "AEIOUÉÈÊ":
+        return "d’" + n
+    return "de " + n
+
+
+def page_ville(v):
+    url = f"{SITE}/institut-beaute/{v['slug']}.html"
+    d, sens = km(v), direction(v)
+    focus = BY_SLUG[v["focus"]]
+    ordre = [v["focus"]] + [s["slug"] for s in SOINS if s["slug"] != v["focus"]]
+    title = f"Institut de beauté près {de(v)} ({v['cp'][:2]})"
+    if len(title) <= 44:
+        title += " | L’Atelier Mya"
+    autres = [x["nom_court"] for x in SOINS if x["slug"] in ("head-spa", "kobido", "drainage-lymphatique", "maderotherapie") and x["slug"] != v["focus"]]
+    meta = f"Institut de beauté pour femmes à {d} km {de(v)}, à Sainte-Geneviève-des-Bois : {focus['nom_court']}, {', '.join(autres[:2])}… Réservation en ligne."
+    if len(meta) > 158:
+        meta = f"Institut de beauté à {d} km {de(v)} (Sainte-Geneviève-des-Bois) : {focus['nom_court']}, {', '.join(autres[:2])}… Réservez en ligne."
+    acces = (f"L’institut se trouve à environ <strong>{d} km {sens} {de(v)}</strong>, au 24 avenue Charlie Chaplin, à Sainte-Geneviève-des-Bois : quelques minutes en voiture selon la circulation.")
+    if v["rer"]:
+        acces += f" Sans voiture, {v['nom']} et Sainte-Geneviève-des-Bois sont sur la même ligne du RER C."
+    faq = [
+        v["faq"],
+        (f"Combien de temps pour venir {de(v)} à L’Atelier Mya ?",
+         f"L’institut est à environ {d} km {de(v)}, soit quelques minutes en voiture selon la circulation."
+         + (" La commune est aussi reliée à Sainte-Geneviève-des-Bois par le RER C." if v["rer"] else "")
+         + " Le bouton « Itinéraire » de cette page calcule le trajet depuis chez vous."),
+        (f"L’institut accueille-t-il les clientes {de(v)} sur rendez-vous ?",
+         "Oui, uniquement sur rendez-vous, réservable en ligne 24h/24 sur Planity ou par téléphone au 06 38 46 74 14. L’institut est réservé aux femmes, ouvert du lundi au samedi (fermé le dimanche)."),
+        (f"Peut-on offrir un soin à une habitante {de(v)} ?",
+         "Oui : la carte cadeau se commande en ligne, réunit un ou plusieurs soins, et peut être envoyée directement par email à la personne, à la date de votre choix. Elle est valable 6 mois (12 mois avec une cure)."),
+    ]
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": meta,
+         "about": {"@id": SITE + "/#institut"}, "inLanguage": "fr-FR",
+         "spatialCoverage": {"@type": "City", "name": v["nom"], "address": {"@type": "PostalAddress", "postalCode": v["cp"], "addressLocality": v["nom"], "addressCountry": "FR"}}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Près de chez vous", "item": SITE + "/institut-beaute/"},
+            {"@type": "ListItem", "position": 3, "name": v["nom"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]
+    faq_html = "\n".join(f"""    <details class="reveal"><summary>{q}</summary><p>{a}</p></details>""" for q, a in faq)
+    autour = " · ".join(f'<a class="link" href="{x["slug"]}.html">{x["nom"]}</a>' for x in voisines(v))
+    html = head(title, meta, url, img(focus["img"][0], 1200, True), jsonld, og_alt=f"L’Atelier Mya, institut de beauté près {de(v)}")
+    html += nav("secteur")
+    html += f"""
+<main>
+<section class="svc-hero svc-hero-simple">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{R}index.html">Accueil</a><span aria-hidden="true">/</span><a href="{R}institut-beaute/index.html">Près de chez vous</a><span aria-hidden="true">/</span><span>{v['nom']}</span></nav>
+      <div class="eyebrow">{v['nom']} · {v['cp']}</div>
+      <h1>Institut de beauté <em>près {de(v)}</em><small>À {d} km, à Sainte-Geneviève-des-Bois (91)</small></h1>
+      <p class="lead">{v['intro']}</p>
+      <div class="btns" style="margin-top:2rem">
+        <a class="btn btn-primary" href="{PLANITY}" {EXT}>Réserver en ligne ↗</a>
+        <a class="btn btn-ghost" href="{itineraire(v)}" {EXT}>Itinéraire depuis {v['nom']} ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">À découvrir</div>
+      <h2>{focus['nom_court']} <em>et tous les soins</em></h2>
+      <p>{v['texte']}</p>
+    </div>
+    <span class="m-hint">Faites défiler →</span>
+    <div class="related n4 m-carousel m-carousel-sm">
+{related_cards(ordre)}
+    </div>
+    <p style="margin-top:1.6rem"><a class="link" href="{R}soins/index.html">Tous les soins et tarifs</a> · <a class="link" href="{R}soins/quel-soin-choisir.html">Quel soin pour moi ? (quiz)</a> · <a class="link" href="{R}carte-cadeau.html">Offrir une carte cadeau</a></p>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="wrap wrap-narrow">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Accès</div>
+      <h2>Venir depuis <em>{v['nom']}</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>{acces}</p>
+      <p>Les rendez-vous se prennent en ligne 24h/24 sur Planity ou au <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>. Paiement sur place par carte bancaire, espèces ou Wero.</p>
+      <p>L’institut accueille aussi les clientes des communes voisines : {autour}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap wrap-narrow">
+    <div class="sec-head reveal"><div class="eyebrow">Questions fréquentes</div><h2>Vous venez <em>{de(v)}</em></h2></div>
+{faq_html}
+  </div>
+</section>
+{local_block('soin', titre_local='Votre institut <em>à ' + str(d) + ' km ' + de(v) + '</em>')}
+</main>
+{footer()}
+"""
+    html += scripts()
+    return html
+
+
+def page_secteur():
+    url = SITE + "/institut-beaute/"
+    title = "Institut de beauté près de chez vous en Essonne (91)"
+    meta = "Institut de beauté à Sainte-Geneviève-des-Bois, à quelques minutes de Saint-Michel, Morsang, Brétigny, Savigny, Viry-Châtillon et Fleury-Mérogis."
+    villes = sorted(VILLES, key=km)
+    cards = "\n".join(f"""      <a class="price-row reveal" href="{x['slug']}.html" style="text-decoration:none;color:inherit"><div class="price-row-name">{x['nom']}<small>{x['cp']} · institut à environ {km(x)} km {direction(x)}</small></div><div class="price-row-price">→</div></a>""" for x in villes)
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Communes autour de L'Atelier Mya",
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["nom"], "url": f"{SITE}/institut-beaute/{x['slug']}.html"} for i, x in enumerate(villes)]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Près de chez vous", "item": url}]},
+    ]
+    html = head(title, meta, url, img("@enseigne-latelier-mya", 1200, True), jsonld)
+    html += nav("secteur")
+    html += f"""
+<main>
+<section class="svc-hero svc-hero-simple">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{R}index.html">Accueil</a><span aria-hidden="true">/</span><span>Près de chez vous</span></nav>
+      <div class="eyebrow">Essonne (91)</div>
+      <h1>Un institut de beauté <em>près de chez vous</em><small>À Sainte-Geneviève-des-Bois, au cœur de la vallée de l’Orge</small></h1>
+      <p class="lead">L’Atelier Mya reçoit les femmes de Sainte-Geneviève-des-Bois et de toutes les communes voisines pour un Head Spa, un Kobido, un drainage lymphatique, une séance de madérothérapie ou de masque LED. Choisissez votre ville pour voir l’accès et les soins.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:1rem">
+  <div class="wrap wrap-narrow">
+    <div class="price-group">
+{cards}
+    </div>
+  </div>
+</section>
+{local_block('soin', titre_local='Votre institut de beauté <em>en Essonne (91)</em>')}
+</main>
+{footer()}
+"""
+    html += scripts()
+    return html
+
+
 # ─── Catalogue (quiz + cartes cadeaux + vérification serveur) ──────────────
 def catalogue():
     formules = []
@@ -882,14 +1075,48 @@ def catalogue():
 
 
 def sitemap():
-    urls = [(SITE + "/", "1.0", "weekly"), (SITE + "/soins/", "0.9", "monthly"),
-            (SITE + "/soins/quel-soin-choisir.html", "0.7", "monthly")]
-    urls += [(f"{SITE}/soins/{s['slug']}.html", "0.8", "monthly") for s in SOINS]
-    urls += [(SITE + "/journal/", "0.6", "weekly")]
-    urls += [(f"{SITE}/journal/{a['slug']}.html", "0.6", "yearly") for a in ARTICLES]
-    urls += [(SITE + "/carte-cadeau.html", "0.7", "monthly")]
-    body = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>" for u, p, c in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+    """lastmod réel pour les articles (Google ignore un lastmod toujours égal à aujourd'hui), images principales déclarées."""
+    def u(loc, prio, freq, mod=TODAY, imgs=()):
+        im = "".join(f"\n    <image:image><image:loc>{i}</image:loc></image:image>" for i in imgs)
+        return f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{mod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>{im}\n  </url>"
+    urls = [u(SITE + "/", "1.0", "weekly", imgs=[img("@massage-visage-mains", 1200, True), img("@cabine-soin-institut", 1200, True), img("@myriam-portrait", 1200, True)]),
+            u(SITE + "/soins/", "0.9", "monthly"),
+            u(SITE + "/soins/quel-soin-choisir.html", "0.7", "monthly")]
+    urls += [u(f"{SITE}/soins/{s['slug']}.html", "0.8", "monthly", imgs=[img(s["img"][0], 1200, True)]) for s in SOINS]
+    urls += [u(SITE + "/journal/", "0.6", "weekly", mod=max(a["date"] for a in ARTICLES))]
+    urls += [u(f"{SITE}/journal/{a['slug']}.html", "0.6", "yearly", mod=a["date"], imgs=[img(a["img"], 1200, True)]) for a in ARTICLES]
+    urls += [u(SITE + "/carte-cadeau.html", "0.7", "monthly")]
+    urls += [u(SITE + "/institut-beaute/", "0.6", "monthly")]
+    urls += [u(f"{SITE}/institut-beaute/{v['slug']}.html", "0.6", "monthly") for v in VILLES]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
+
+
+def llms_txt():
+    """Résumé lisible par les assistants IA (ChatGPT, Perplexity, Gemini…) : https://llmstxt.org"""
+    out = ["# L'Atelier Mya", "",
+           "> Institut de beauté et de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois (Essonne, 91). "
+           "Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et masque LED, réalisés par une seule praticienne, Myriam. "
+           "Note 5/5 sur Planity. Sur rendez-vous uniquement.", "",
+           "- Adresse : 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois",
+           "- Téléphone : 06 38 46 74 14",
+           "- Horaires : lundi, mardi, jeudi, vendredi 9h–20h ; mercredi 10h–20h ; samedi 10h–19h ; fermé le dimanche",
+           f"- Réservation en ligne : {PLANITY}",
+           "- Paiement sur place : carte bancaire, espèces, Wero",
+           "- Communes proches : " + ", ".join(v["nom"] for v in sorted(VILLES, key=km)), "",
+           "## Soins et tarifs", ""]
+    for s in SOINS:
+        fs = "; ".join(f"{f['nom']} ({f['duree']}, {f['prix']} €)" for f in s["formules"] if not f.get("lien"))
+        out.append(f"- [{s['nom']}]({SITE}/soins/{s['slug']}.html) : {fs}")
+    out += ["", "## Carte cadeau", "",
+            f"- [Offrir une carte cadeau]({SITE}/carte-cadeau.html) : un ou plusieurs soins (jusqu'à 6) sur une même carte, envoyée par email avec QR code ; valable 6 mois, 12 mois avec une cure.",
+            "", "## Conseils (journal)", ""]
+    out += [f"- [{a['titre']}]({SITE}/journal/{a['slug']}.html)" for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True)]
+    out += ["", "## Pages utiles", "",
+            f"- [Tous les soins et tarifs]({SITE}/soins/)",
+            f"- [Quel soin choisir ? (quiz)]({SITE}/soins/quel-soin-choisir.html)",
+            f"- [Institut de beauté près de chez vous]({SITE}/institut-beaute/)", ""]
+    return "\n".join(out)
 
 
 def page_gabarit(name):
@@ -1000,6 +1227,9 @@ if __name__ == "__main__":
     write("soins/index.html", page_hub())
     write("soins/quel-soin-choisir.html", page_quiz())
     write("journal/index.html", page_journal())
+    write("institut-beaute/index.html", page_secteur())
+    for v in VILLES:
+        write(f"institut-beaute/{v['slug']}.html", page_ville(v))
     for a in ARTICLES:
         write(f"journal/{a['slug']}.html", page_article(a))
     cat = catalogue()
@@ -1011,3 +1241,4 @@ if __name__ == "__main__":
             write(g, page_gabarit(g))
     injecter_nav_accueil()
     write("sitemap.xml", sitemap())
+    write("llms.txt", llms_txt())
