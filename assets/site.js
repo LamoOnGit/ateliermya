@@ -23,16 +23,23 @@
     ps.setAttribute('data-domain', CFG.plausibleDomain);
     document.head.appendChild(ps);
   }
-  // ─── Google Analytics 4 + bandeau de consentement (CNIL) ─────
-  // GA4 n'est chargé qu'après un clic sur « Accepter ». Choix conservé 6 mois.
+  // ─── Consentement cookies (CNIL) : Google Maps + mesure d'audience GA4 ───
+  // Rien n'est chargé avant l'accord. Choix conservé 6 mois, modifiable via
+  // le lien « Cookies » du pied de page.
   var CONSENT_KEY = 'mya_cookies';
-  function getConsent() {
-    try { var c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); return c && c.until > Date.now() ? c.value : null; } catch (e) { return null; }
+  var hasGA = !!CFG.ga4Id;
+  function readConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+      if (!c || c.until < Date.now()) return null;
+      if (typeof c.value === 'string') return { maps: c.value === 'accept', analytics: c.value === 'accept' }; // ancien format
+      return c.value;
+    } catch (e) { return null; }
   }
-  function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: v, until: Date.now() + 182 * 864e5 })); } catch (e) {} }
+  function saveConsent(v) { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: v, until: Date.now() + 182 * 864e5 })); } catch (e) {} }
   var gaLoaded = false;
   function loadGA() {
-    if (gaLoaded || !CFG.ga4Id) return; gaLoaded = true;
+    if (gaLoaded || !hasGA) return; gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -41,25 +48,51 @@
     gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4Id);
     document.head.appendChild(gs);
   }
-  function cookieBanner() {
-    if (!CFG.ga4Id || document.getElementById('cookieBanner')) return;
-    var bnr = document.createElement('div');
-    bnr.id = 'cookieBanner'; bnr.className = 'cookie-banner'; bnr.setAttribute('role', 'dialog'); bnr.setAttribute('aria-label', 'Cookies');
-    bnr.innerHTML = '<p>Nous utilisons des cookies de mesure d’audience (Google Analytics) pour améliorer le site. Vous pouvez les accepter ou les refuser. <a href="' + ROOT + 'politique-confidentialite.html">En savoir plus</a></p>' +
-      '<div class="btns"><button type="button" class="btn btn-ghost" data-c="refuse">Refuser</button><button type="button" class="btn btn-primary" data-c="accept">Accepter</button></div>';
-    document.body.appendChild(bnr);
-    bnr.addEventListener('click', function (e) {
-      var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return;
-      setConsent(c); bnr.remove(); if (c === 'accept') loadGA();
+  function loadMaps() {
+    $$('[data-map-consent]').forEach(function (box) {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-map-consent');
+      f.title = 'Carte : L’Atelier Mya, 24 avenue Charlie Chaplin, Sainte-Geneviève-des-Bois';
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+      f.style.cssText = 'width:100%;height:100%;border:0;display:block';
+      box.replaceWith(f);
     });
   }
-  if (CFG.ga4Id) { var cs = getConsent(); if (cs === 'accept') loadGA(); else if (!cs) cookieBanner(); }
+  function applyConsent(c) { if (c.maps) loadMaps(); if (c.analytics) loadGA(); }
+  function needsBanner() { return hasGA || !!document.querySelector('[data-map-consent]'); }
+  function cookieBanner(force) {
+    if (document.getElementById('cookieBanner')) return;
+    if (!force && !needsBanner()) return;
+    var cur = readConsent() || { maps: false, analytics: false };
+    var bnr = document.createElement('div');
+    bnr.id = 'cookieBanner'; bnr.className = 'cookie-banner'; bnr.setAttribute('role', 'dialog'); bnr.setAttribute('aria-label', 'Cookies');
+    bnr.innerHTML =
+      '<p><strong>Cookies</strong> — Nous utilisons des services Google qui déposent des cookies : la carte <strong>Google Maps</strong>' + (hasGA ? ' et la <strong>mesure d’audience</strong> (Google Analytics)' : '') + '. Vous pouvez les accepter, les refuser ou choisir. <a href="' + ROOT + 'politique-confidentialite.html">En savoir plus</a></p>' +
+      '<div class="cookie-choices" hidden>' +
+        '<label><input type="checkbox" data-cat="maps"' + (cur.maps ? ' checked' : '') + '> <span><b>Carte Google Maps</b><small>Affiche le plan d’accès à l’institut.</small></span></label>' +
+        (hasGA ? '<label><input type="checkbox" data-cat="analytics"' + (cur.analytics ? ' checked' : '') + '> <span><b>Mesure d’audience</b><small>Google Analytics : pages vues, clics sur « Réserver ».</small></span></label>' : '') +
+      '</div>' +
+      '<div class="btns"><button type="button" class="btn btn-ghost" data-c="refuse">Refuser</button>' +
+      '<button type="button" class="btn btn-ghost" data-c="custom">Personnaliser</button>' +
+      '<button type="button" class="btn btn-primary" data-c="accept">Tout accepter</button></div>';
+    document.body.appendChild(bnr);
+    var choices = $('.cookie-choices', bnr);
+    bnr.addEventListener('click', function (e) {
+      var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return;
+      if (c === 'custom') { choices.hidden = false; e.target.textContent = 'Enregistrer mes choix'; e.target.setAttribute('data-c', 'save'); return; }
+      var v = c === 'accept' ? { maps: true, analytics: hasGA } : c === 'refuse' ? { maps: false, analytics: false }
+        : { maps: !!($('[data-cat="maps"]', bnr) || {}).checked, analytics: !!($('[data-cat="analytics"]', bnr) || {}).checked };
+      saveConsent(v); bnr.remove(); applyConsent(v);
+    });
+  }
+  var consent = readConsent();
+  if (consent) applyConsent(consent); else cookieBanner(false);
+  // Bouton « Afficher la carte » (si la carte a été refusée) : accord ponctuel mémorisé
   document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-map-consent] button');
+    if (btn) { var c = readConsent() || { maps: false, analytics: false }; c.maps = true; saveConsent(c); var bn = document.getElementById('cookieBanner'); if (bn) bn.remove(); loadMaps(); return; }
     var l = e.target.closest && e.target.closest('[data-cookie-settings]');
-    if (!l) return; e.preventDefault();
-    if (!CFG.ga4Id) { alert('Ce site n’utilise actuellement aucun cookie de mesure d’audience.'); return; }
-    try { localStorage.removeItem(CONSENT_KEY); } catch (x) {}
-    cookieBanner();
+    if (!l) return; e.preventDefault(); cookieBanner(true);
   });
 
   function track(name, props) {
@@ -200,20 +233,6 @@
     var range = $('.ba-range', fig), before = $('.ba-before', fig), frame = $('.ba-frame', fig);
     function set() { var v = range.value; before.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; frame.style.setProperty('--pos', v + '%'); }
     range.addEventListener('input', set); set();
-  });
-
-  // ─── Carte Google Maps chargée au clic (pas de cookies avant consentement) ──
-  $$('[data-map-consent]').forEach(function (box) {
-    var btn = $('button', box);
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = box.getAttribute('data-map-consent');
-      f.title = 'Carte : L’Atelier Mya, 24 avenue Charlie Chaplin, Sainte-Geneviève-des-Bois';
-      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.style.cssText = 'width:100%;height:100%;border:0';
-      box.replaceWith(f);
-    });
   });
 
   // ─── Quiz "Quel soin pour moi ?" ─────────────────────────────
