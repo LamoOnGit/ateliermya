@@ -373,7 +373,8 @@ def avant_apres_section(slug):
 
 
 def scripts(extra=""):
-    return (f'<script src="{R}assets/config.js"></script>\n{extra}'
+    extra = extra.replace('"></script>', '" defer></script>')  # tout en « defer » : rien ne bloque l'affichage
+    return (f'<script src="{R}assets/config.js" defer></script>\n{extra}'
             f'<script src="{R}assets/site.js" defer></script>\n</body>\n</html>\n')
 
 
@@ -962,7 +963,7 @@ def images_adaptatives(page):
         if "srcset=" in tag:
             return tag
         cands = []
-        for suffixe in ("-400", "-600", "-800", ""):
+        for suffixe in ("-400", "-500", "-600", "-800", ""):
             w = _largeur(nom + suffixe + ".webp")
             if w and all(w > c[1] for c in cands):
                 cands.append((f"{pre}{nom}{suffixe}.webp", w))

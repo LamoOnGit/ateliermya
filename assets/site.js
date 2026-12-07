@@ -116,7 +116,7 @@
     document.addEventListener('click', function (e) { if (!snav.contains(e.target)) setPanel(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (item.classList.contains('open')) trigger.focus(); setPanel(false); } });
     var onNavScroll = function () { snav.classList.toggle('scrolled', window.scrollY > 40); };
-    window.addEventListener('scroll', onNavScroll, { passive: true }); onNavScroll();
+    window.addEventListener('scroll', onNavScroll, { passive: true }); requestAnimationFrame(onNavScroll);
   }
 
   // ─── Apparition au scroll ────────────────────────────────────
@@ -142,9 +142,14 @@
   var bar = $('.mobile-book');
   var hero = $('.svc-hero, [data-hero]');
   if (bar && hero) {
-    var onScroll = function () { bar.classList.toggle('show', window.scrollY > hero.offsetHeight - 120); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // Barre visible dès que le haut de page est presque sorti de l'écran (sans mesurer la page au défilement)
+    if ('IntersectionObserver' in window) {
+      // Fine bande vers 15 % du haut de l'écran : la barre apparaît quand le haut de page l'a dépassée
+      new IntersectionObserver(function (en) { bar.classList.toggle('show', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); },
+        { rootMargin: '-15% 0px -84% 0px', threshold: 0 }).observe(hero);
+    } else {
+      window.addEventListener('scroll', function () { bar.classList.toggle('show', window.scrollY > 400); }, { passive: true });
+    }
   }
 
   // ─── Badge "Ouvert maintenant" ───────────────────────────────

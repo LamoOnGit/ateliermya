@@ -30,7 +30,7 @@ window.MYA_CONFIG = {
   // Vide = seuls les avis Planity sont affichés.
   googleMapsKey: '',
   googlePlaceId: '',
-  instagramFeed: true,
+  instagramFeed: false,
 
   // Supabase (clé publique "anon" : normale ici, la sécurité vient des règles RLS)
   supabaseUrl: 'https://gsriapmzlbyzmznkssrt.supabase.co',

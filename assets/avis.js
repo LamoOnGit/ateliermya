@@ -80,16 +80,7 @@
       '</div>';
     if (state.shown) root.classList.add('av-shown');
     bind();
-    layout();
     go(state.i, true);
-  }
-
-  // Hauteur de la pile = carte la plus haute
-  function layout() {
-    var deck = document.getElementById('avDeck'); if (!deck) return;
-    var h = 0;
-    Array.prototype.forEach.call(deck.children, function (c) { h = Math.max(h, c.offsetHeight); });
-    deck.style.height = h + 'px';
   }
 
   function go(i, instant) {
@@ -97,18 +88,17 @@
     var n = state.reviews.length, prev = state.i;
     state.i = (i % n + n) % n;
     var fwd = instant || ((state.i - prev + n) % n) <= n / 2;
-    var cards = deck.children, enter = cards[state.i];
-    // La carte qui arrive se place d'abord du bon côté (sans animation), puis glisse au centre
-    if (enter && !instant && state.i !== prev) {
-      enter.className = 'av-card snap ' + (fwd ? 'sr' : 'sl'); void enter.offsetWidth;
-    }
-    Array.prototype.forEach.call(cards, function (c, k) {
-      c.className = 'av-card ' + (k === state.i ? 'p0' : (k === prev && !instant ? (fwd ? 'sl' : 'sr') : 'sr snap'));
+    var moved = !instant && state.i !== prev;
+    // Glissement par animations CSS (pas de mesure de la page en JavaScript)
+    Array.prototype.forEach.call(deck.children, function (c, k) {
+      c.className = 'av-card' + (k === state.i ? ' p0' + (moved ? (fwd ? ' in-r' : ' in-l') : '') : (moved && k === prev ? (fwd ? ' out-l' : ' out-r') : ''));
       c.setAttribute('aria-hidden', k === state.i ? 'false' : 'true');
     });
     root.querySelectorAll('.av-dot').forEach(function (d, k) {
+      var was = d.getAttribute('aria-current') === 'true';
       d.setAttribute('aria-current', k === state.i ? 'true' : 'false');
-      var bar = d.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      // Même point resélectionné : on change le nom d'animation pour relancer la barre
+      if (k === state.i && was) d.toggleAttribute('data-alt');
     });
   }
 
@@ -183,8 +173,6 @@
   }
 
   render();
-  window.addEventListener('resize', function () { clearTimeout(window.__avR); window.__avR = setTimeout(layout, 150); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   if ('IntersectionObserver' in window) {
     var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { near.disconnect(); loadGoogle(); } }, { rootMargin: '600px 0px' });
     near.observe(root);

@@ -48,9 +48,9 @@ _outils/construire-site.sh     prépare dist/ : seuls les fichiers du site sont 
 CNAME                          domaine lateliermya.fr
 ```
 
-**Après l'ajout d'une photo** dans `assets/photos/` (format WebP) : `python3 _outils/variantes_photos.py` crée ses versions 400, 600 et 800 px. Le générateur indique ensuite au navigateur laquelle charger selon l'écran.
+**Après l'ajout d'une photo** dans `assets/photos/` (format WebP) : `python3 _outils/variantes_photos.py` crée ses versions 400, 500, 600 et 800 px. Le générateur indique ensuite au navigateur laquelle charger selon l'écran.
 
-**Performance :** la police est hébergée sur le site (`assets/fonts/`), `typo.css` est copié dans chaque page, et le CSS et le JS sont minifiés au moment de la publication (`construire-site.sh`).
+**Performance :** la police est hébergée sur le site (`assets/fonts/`). Au moment de la publication (`construire-site.sh`), le CSS et le JS sont minifiés et les feuilles de style sont intégrées dans chaque page : aucune requête ne bloque l'affichage. Tous les scripts sont chargés en `defer`. Le flux Instagram (`instagramFeed` dans `config.js`) est désactivé tant que la fonction `instagram-feed` n'est pas déployée avec son jeton.
 
 **Après toute modification de contenu ou de prix :**
 ```bash
