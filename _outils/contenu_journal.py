@@ -9,8 +9,8 @@ ARTICLES = [
 dict(
     slug="head-spa-enceinte",
     titre="Head Spa enceinte : est-ce possible, et à partir de quand ?",
-    title="Head Spa enceinte : est-ce possible ? Trimestre, précautions | L’Atelier Mya",
-    meta="Peut-on faire un Head Spa pendant la grossesse ? À partir de quel trimestre, quelles précautions, quel rituel choisir : les réponses de L’Atelier Mya.",
+    title="Head Spa enceinte : est-ce possible ? Trimestres, précautions",
+    meta="Head Spa enceinte : est-ce possible pendant la grossesse ? À partir de quel trimestre, quelles précautions, quel rituel choisir : les réponses de L’Atelier Mya.",
     date="2026-11-20",
     lecture="4 min",
     soin="head-spa",
@@ -39,7 +39,7 @@ dict(
 dict(
     slug="drainage-lymphatique-apres-accouchement",
     titre="Drainage lymphatique après l’accouchement : quand commencer ?",
-    title="Drainage lymphatique post-partum : quand commencer, combien de séances | L’Atelier Mya",
+    title="Drainage lymphatique post-partum : quand commencer ?",
     meta="Jambes gonflées, rétention d’eau, ventre : le drainage lymphatique après l’accouchement. Délais à respecter, césarienne, nombre de séances.",
     date="2026-11-12",
     lecture="5 min",
@@ -67,7 +67,7 @@ dict(
 dict(
     slug="maderotherapie-combien-de-seances",
     titre="Madérothérapie : combien de séances pour voir des résultats ?",
-    title="Madérothérapie : combien de séances pour des résultats ? | L’Atelier Mya",
+    title="Madérothérapie : combien de séances pour des résultats ?",
     meta="Combien de séances de madérothérapie faut-il pour voir des résultats sur la cellulite et la silhouette ? Rythme, cure de 5 ou 10 séances, conseils.",
     date="2026-11-05",
     lecture="4 min",
@@ -94,8 +94,8 @@ dict(
 dict(
     slug="kobido-ou-gua-sha",
     titre="Kobido ou Gua Sha : quelles différences ?",
-    title="Kobido ou Gua Sha : différences, bienfaits, lequel choisir | L’Atelier Mya",
-    meta="Kobido et Gua Sha sont deux soins du visage venus d’Asie. Origines, gestes, bienfaits, résultats : comment choisir entre les deux.",
+    title="Kobido ou Gua Sha : différences et lequel choisir ?",
+    meta="Kobido et Gua Sha sont deux soins du visage venus d’Asie. Origines, gestes, bienfaits, résultats : les conseils de L’Atelier Mya pour bien choisir.",
     date="2026-10-28",
     lecture="4 min",
     soin="kobido",

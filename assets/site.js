@@ -23,7 +23,50 @@
     ps.setAttribute('data-domain', CFG.plausibleDomain);
     document.head.appendChild(ps);
   }
-  function track(name, props) { try { window.plausible(name, { props: props || {} }); } catch (e) {} }
+  // ─── Google Analytics 4 + bandeau de consentement (CNIL) ─────
+  // GA4 n'est chargé qu'après un clic sur « Accepter ». Choix conservé 6 mois.
+  var CONSENT_KEY = 'mya_cookies';
+  function getConsent() {
+    try { var c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); return c && c.until > Date.now() ? c.value : null; } catch (e) { return null; }
+  }
+  function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: v, until: Date.now() + 182 * 864e5 })); } catch (e) {} }
+  var gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded || !CFG.ga4Id) return; gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CFG.ga4Id, { anonymize_ip: true });
+    var gs = document.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4Id);
+    document.head.appendChild(gs);
+  }
+  function cookieBanner() {
+    if (!CFG.ga4Id || document.getElementById('cookieBanner')) return;
+    var bnr = document.createElement('div');
+    bnr.id = 'cookieBanner'; bnr.className = 'cookie-banner'; bnr.setAttribute('role', 'dialog'); bnr.setAttribute('aria-label', 'Cookies');
+    bnr.innerHTML = '<p>Nous utilisons des cookies de mesure d’audience (Google Analytics) pour améliorer le site. Vous pouvez les accepter ou les refuser. <a href="' + ROOT + 'politique-confidentialite.html">En savoir plus</a></p>' +
+      '<div class="btns"><button type="button" class="btn btn-ghost" data-c="refuse">Refuser</button><button type="button" class="btn btn-primary" data-c="accept">Accepter</button></div>';
+    document.body.appendChild(bnr);
+    bnr.addEventListener('click', function (e) {
+      var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return;
+      setConsent(c); bnr.remove(); if (c === 'accept') loadGA();
+    });
+  }
+  if (CFG.ga4Id) { var cs = getConsent(); if (cs === 'accept') loadGA(); else if (!cs) cookieBanner(); }
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('[data-cookie-settings]');
+    if (!l) return; e.preventDefault();
+    if (!CFG.ga4Id) { alert('Ce site n’utilise actuellement aucun cookie de mesure d’audience.'); return; }
+    try { localStorage.removeItem(CONSENT_KEY); } catch (x) {}
+    cookieBanner();
+  });
+
+  function track(name, props) {
+    try { window.plausible(name, { props: props || {} }); } catch (e) {}
+    try { if (gaLoaded && window.gtag) window.gtag('event', name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').toLowerCase(), props || {}); } catch (e) {}
+  }
+  window.MYA_TRACK = track;
 
   // ─── Menu mobile (pages générées : <nav class="nav">) ────────
   var nav = $('.nav');

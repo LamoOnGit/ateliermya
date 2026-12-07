@@ -170,7 +170,7 @@ section{position:relative}
 .rel-card:hover img{transform:scale(1.06)}
 .rel-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(30,18,12,0.78) 0%,rgba(30,18,12,0.05) 60%)}
 .rel-card-body{position:absolute;left:0;right:0;bottom:0;padding:1.5rem;z-index:1}
-.rel-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.35rem;line-height:1.2}
+.rel-card h2,.rel-card h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.35rem;line-height:1.2}
 .rel-card p{font-size:0.8rem;color:rgba(250,246,241,0.78);margin:0.3rem 0 0}
 .rel-card .more{display:inline-block;margin-top:0.8rem;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--terra-light)}
 

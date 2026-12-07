@@ -9,6 +9,11 @@ window.MYA_CONFIG = {
   // ⚠️ À confirmer avec Myriam. Laisser vide ('') pour masquer le bouton.
   whatsapp: '33638467414',
 
+  // Google Analytics 4 : identifiant de mesure (ex. 'G-ABC123XYZ').
+  // Vide = GA4 désactivé. GA4 dépose des cookies : il ne se charge qu'après
+  // accord de la visiteuse dans le bandeau (obligation CNIL).
+  ga4Id: '',
+
   // Statistiques Plausible (sans cookies, pas de bandeau nécessaire).
   // Renseigner le domaine déclaré sur plausible.io, ex. 'lateliermyaparis.fr'.
   // Vide = aucune statistique chargée.

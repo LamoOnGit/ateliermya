@@ -118,7 +118,15 @@ def provider():
 
 
 # ─── Gabarit commun ─────────────────────────────────────────────────────────
-def head(title, meta, canonical, og_img, jsonld, og_type="website"):
+def icons(prefix):
+    """Favicons et manifeste (fichiers générés dans assets/icons/)."""
+    return (f'<link rel="icon" href="{prefix}favicon.ico" sizes="32x32">\n'
+            f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/icons/favicon.svg">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}assets/icons/apple-touch-icon.png">\n'
+            f'<link rel="manifest" href="{prefix}site.webmanifest">')
+
+
+def head(title, meta, canonical, og_img, jsonld, og_type="website", og_alt="L’Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois (91)"):
     ld = "\n".join(f'<script type="application/ld+json">\n{json.dumps(j, ensure_ascii=False, indent=1)}\n</script>' for j in jsonld)
     return f"""<!DOCTYPE html>
 <html lang="fr" class="no-js">
@@ -129,15 +137,20 @@ def head(title, meta, canonical, og_img, jsonld, og_type="website"):
 <meta name="description" content="{meta}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" type="image/svg+xml" href="{FAVICON}">
+<link rel="alternate" hreflang="fr-FR" href="{canonical}">
+<link rel="alternate" hreflang="x-default" href="{canonical}">
+{icons(R)}
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="L'Atelier Mya">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{meta}">
 <meta property="og:image" content="{og_img}">
+<meta property="og:image:alt" content="{og_alt}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{meta}">
 <meta name="theme-color" content="#FAF6F1">
 {FONTS}
 <link rel="stylesheet" href="{R}assets/site.css">
@@ -180,7 +193,7 @@ def footer():
     <div class="footer-top">
       <div>
         <div class="footer-logo">L'Atelier <em>Mya</em></div>
-        <p>Institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
+        <p><a href="{R}index.html" style="color:inherit">Institut de beauté en Essonne (91)</a>, réservé aux femmes, à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
         <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>
         <p class="open-now" data-open-now></p>
       </div>
@@ -213,22 +226,22 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>© {YEAR} L'Atelier Mya · Sainte-Geneviève-des-Bois (91)</span>
-      <span><a href="{R}mentions-legales.html">Mentions légales</a> · <a href="{R}politique-confidentialite.html">Confidentialité</a> · <a href="https://www.instagram.com/lateliermyaparis" {EXT}>Instagram</a> · <a href="https://www.tiktok.com/@lateliermyaparis" {EXT}>TikTok</a></span>
+      <span><a href="{R}mentions-legales.html">Mentions légales</a> · <a href="{R}politique-confidentialite.html">Confidentialité</a> · <a href="#" data-cookie-settings>Cookies</a> · <a href="https://www.instagram.com/lateliermyaparis" {EXT}>Instagram</a> · <a href="https://www.tiktok.com/@lateliermyaparis" {EXT}>TikTok</a></span>
     </div>
   </div>
 </footer>
 """
 
 
-def local_block(nom, offrir_href=None):
+def local_block(nom, offrir_href=None, titre_local=None):
     offrir_href = offrir_href or f"{R}carte-cadeau.html"
     return f"""
 <section class="sec sec-dark" id="infos">
   <div class="wrap local">
     <div class="reveal">
       <div class="eyebrow eyebrow-light">Votre institut en Essonne</div>
-      <h2>Votre {nom} <em>près de chez vous</em></h2>
-      <p>L’Atelier Mya vous accueille dans un cocon chaleureux à Sainte-Geneviève-des-Bois, à quelques minutes de Saint-Michel-sur-Orge, Morsang-sur-Orge, Villemoisson-sur-Orge, Fleury-Mérogis et Brétigny-sur-Orge. Un institut réservé aux femmes, où chaque soin est réalisé par Myriam, sur rendez-vous.</p>
+      <h2>{titre_local or ('Votre ' + nom + ' <em>en Essonne (91)</em>')}</h2>
+      <p>L’Atelier Mya, institut de beauté et de bien-être en Essonne, vous accueille dans un cocon chaleureux à Sainte-Geneviève-des-Bois (91), à quelques minutes de Saint-Michel-sur-Orge, Morsang-sur-Orge, Villemoisson-sur-Orge, Fleury-Mérogis et Brétigny-sur-Orge. Un institut réservé aux femmes, où chaque soin est réalisé par Myriam, sur rendez-vous.</p>
       <div class="btns" style="margin-top:1.8rem">
         <a class="btn btn-primary" href="{PLANITY}" {EXT}>Réserver en ligne ↗</a>
         <a class="btn btn-ghost" href="{offrir_href}">Offrir ce soin</a>
@@ -342,7 +355,7 @@ def formule_html(s, f, i):
       </article>"""
 
 
-def related_cards(slugs):
+def related_cards(slugs, level="h3"):
     out = []
     for sl in slugs:
         r = BY_SLUG[sl]
@@ -350,7 +363,7 @@ def related_cards(slugs):
         out.append(f"""      <a class="rel-card reveal" href="{R}soins/{sl}.html">
         <img src="{img(r['img'][0], 600)}" alt="{r['img'][1]}" loading="lazy" width="600" height="750">
         <div class="rel-card-body">
-          <h3>{r['nom_court']}</h3>
+          <{level}>{r['nom_court']}</{level}>
           <p>{r['carte']}</p>
           <span class="more">Dès {euros(mini)} · Découvrir →</span>
         </div>
@@ -394,7 +407,7 @@ def page_soin(s):
     faq = "\n".join(f"""    <details class="reveal"><summary>{q}</summary><p>{a}</p></details>""" for q, a in s["faq"])
     offrir_href = f"{R}carte-cadeau.html?soin={s['slug']}"
 
-    html = head(s["title"], s["meta"], url, img(s["img"][0], 1200), jsonld)
+    html = head(s["title"], s["meta"], url, img(s["img"][0], 1200), jsonld, og_alt=s["img"][1])
     html += nav(s["slug"])
     html += f"""
 <main>
@@ -541,8 +554,8 @@ def quiz_section():
 
 def page_hub():
     url = SITE + "/soins/"
-    title = "Soins & tarifs — Head Spa, Kobido, drainage, madérothérapie | L’Atelier Mya (91)"
-    meta = "Tous les soins et tarifs de L’Atelier Mya à Sainte-Geneviève-des-Bois : Head Spa dès 70 €, Kobido dès 50 €, drainage lymphatique dès 70 €, madérothérapie dès 85 €, masque LED."
+    title = "Soins & tarifs – Institut de beauté Essonne (91) | L’Atelier Mya"
+    meta = "Soins et tarifs de L’Atelier Mya, institut de beauté à Sainte-Geneviève-des-Bois (91) : Head Spa dès 70 €, Kobido dès 50 €, drainage, madérothérapie, LED."
     groups = []
     for s in SOINS:
         rows = "\n".join(f"""        <div class="price-row"><div class="price-row-name">{f['nom']}<small>{f['desc']}</small></div><div class="price-row-dur">{f['duree']}</div><div class="price-row-price">{euros(f['prix'])}</div></div>"""
@@ -567,7 +580,7 @@ def page_hub():
     <div>
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{R}index.html">Accueil</a><span aria-hidden="true">/</span><span>Soins &amp; tarifs</span></nav>
       <div class="eyebrow">La carte des soins</div>
-      <h1>Soins &amp; tarifs <em>de L’Atelier Mya</em><small>Institut de bien-être à Sainte-Geneviève-des-Bois (91)</small></h1>
+      <h1>Soins &amp; tarifs <em>de votre institut de beauté</em><small>L’Atelier Mya, à Sainte-Geneviève-des-Bois en Essonne (91)</small></h1>
       <p class="lead">Head Spa, Kobido, drainage lymphatique brésilien, madérothérapie et luminothérapie : retrouvez chaque soin en détail, son histoire, ses bienfaits et toutes ses formules. Réservation en ligne 24h/24, paiement sur place.</p>
       <div class="btns" style="margin-top:2rem">
         <a class="btn btn-primary" href="#quiz">Quel soin pour moi ?</a>
@@ -581,7 +594,7 @@ def page_hub():
   <div class="wrap">
     <span class="m-hint">Faites défiler →</span>
     <div class="related n4 m-carousel m-carousel-sm">
-{related_cards([s['slug'] for s in SOINS])}
+{related_cards([s['slug'] for s in SOINS], level='h2')}
     </div>
   </div>
 </section>
@@ -596,7 +609,7 @@ def page_hub():
 {chr(10).join(groups)}
   </div>
 </section>
-{local_block('soin')}
+{local_block('soin', titre_local='Votre institut de beauté <em>en Essonne (91)</em>')}
 </main>
 {footer()}
 """
@@ -635,10 +648,10 @@ def page_article(a):
     corps = "\n      ".join(bloc_html(b) for b in a["blocs"])
     autres = [x for x in ARTICLES if x["slug"] != a["slug"]][:3]
     autres_html = "\n".join(f"""      <a class="article-card reveal" href="{x['slug']}.html">
-        <img src="{img(x['img'], 600)}" alt="" loading="lazy" width="600" height="380">
+        <img src="{img(x['img'], 600)}" alt="{BY_SLUG[x['soin']]['img'][1]}" loading="lazy" width="600" height="380">
         <div><span class="article-meta">{date_fr(x['date'])} · {x['lecture']}</span><h3>{x['titre']}</h3></div>
       </a>""" for x in autres)
-    html = head(a["title"], a["meta"], url, img(a["img"], 1200), jsonld, og_type="article")
+    html = head(a["title"], a["meta"], url, img(a["img"], 1200), jsonld, og_type="article", og_alt=s["img"][1])
     html += nav("journal")
     html += f"""
 <main>
@@ -687,11 +700,11 @@ def page_article(a):
 
 def page_journal():
     url = SITE + "/journal/"
-    title = "Le journal de L’Atelier Mya — Conseils bien-être, Head Spa, Kobido, drainage"
-    meta = "Conseils, réponses et coulisses des soins de L’Atelier Mya : Head Spa pendant la grossesse, drainage post-partum, madérothérapie, Kobido…"
+    title = "Conseils beauté & bien-être – Le journal de L’Atelier Mya"
+    meta = "Les conseils de Myriam, praticienne à Sainte-Geneviève-des-Bois (91) : Head Spa et grossesse, drainage post-partum, madérothérapie, Kobido ou Gua Sha."
     cards = "\n".join(f"""      <a class="article-card reveal" href="{a['slug']}.html">
-        <img src="{img(a['img'], 700)}" alt="" loading="lazy" width="700" height="440">
-        <div><span class="article-meta">{BY_SLUG[a['soin']]['nom_court']} · {date_fr(a['date'])} · {a['lecture']}</span><h3>{a['titre']}</h3><p>{a['chapo'][:150].rsplit(' ', 1)[0]}…</p></div>
+        <img src="{img(a['img'], 700)}" alt="{BY_SLUG[a['soin']]['img'][1]}" loading="lazy" width="700" height="440">
+        <div><span class="article-meta">{BY_SLUG[a['soin']]['nom_court']} · {date_fr(a['date'])} · {a['lecture']}</span><h2>{a['titre']}</h2><p>{a['chapo'][:150].rsplit(' ', 1)[0]}…</p></div>
       </a>""" for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True))
     jsonld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Le journal de L'Atelier Mya", "url": url,
                "blogPost": [{"@type": "BlogPosting", "headline": a["titre"], "url": f"{SITE}/journal/{a['slug']}.html", "datePublished": a["date"]} for a in ARTICLES]}]
@@ -760,7 +773,7 @@ def page_gabarit(name):
             s = fh.read()
         return (s.replace("<!--LOCK-->", LOCK).replace("<!--NAV-->", nav(name.replace(".html", "")))
                  .replace("<!--FOOTER-->", footer()).replace("<!--FONTS-->", FONTS)
-                 .replace("<!--FAVICON-->", FAVICON).replace("<!--SITE-->", SITE))
+                 .replace("<!--FAVICON-->", FAVICON).replace("<!--ICONS-->", icons(R)).replace("<!--SITE-->", SITE))
     finally:
         R = old
 

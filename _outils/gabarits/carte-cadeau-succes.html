@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merci — Votre carte cadeau L’Atelier Mya</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="<!--FAVICON-->">
+<!--ICONS-->
 <!--FONTS-->
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/composants.css">
@@ -84,7 +84,7 @@
         w.document.close();
       });
     });
-    try { window.plausible && window.plausible('Carte cadeau — achetée', { props: { type: d.kind } }); } catch (e) {}
+    try { window.MYA_TRACK && window.MYA_TRACK('purchase', { type: d.kind, value: (d.amountCents || 0) / 100, currency: 'EUR' }); } catch (e) {}
   }
   poll();
 })();

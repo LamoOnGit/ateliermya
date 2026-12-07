@@ -1,4 +1,8 @@
+# L'Atelier Mya — https://lateliermya.fr
 User-agent: *
 Allow: /
+# Outils internes (déjà en noindex) et fichiers techniques
+Disallow: /_outils/
+Disallow: /supabase/
 
 Sitemap: https://lateliermya.fr/sitemap.xml

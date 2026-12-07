@@ -118,6 +118,18 @@ Active **pg_cron** et **pg_net** (Database > Extensions). Remplace le secret dan
 - **Search Console** : ajoute `lateliermya.fr` et soumets `sitemap.xml`.
 - **Fiche Google Business** : ajoute le lien du site et les services.
 
+## SEO
+- **Mots-clés par page** : accueil = « institut de beauté Essonne / 91 / Sainte-Geneviève-des-Bois » ; chaque page soin = « {soin} Essonne (91) ». Titres, descriptions et h1 sont dans `_outils/contenu_soins.py` (`title`, `meta`, `h1`, `h1_small`). L'accueil se modifie dans `index.html`.
+- Titres ≤ 65 caractères, descriptions 120 à 160 caractères, un seul h1 par page, hiérarchie des titres sans saut.
+- Données structurées : `BeautySalon` + `WebSite` (accueil), `Service` + `FAQPage` + `BreadcrumbList` (soins), `Article` (journal), `Product` (carte cadeau).
+- Sitemap (`sitemap.xml`, régénéré par le script), `robots.txt`, canonical + hreflang fr-FR sur chaque page, `noindex` sur les pages internes et légales.
+- **GA4** : renseigne `ga4Id` dans `assets/config.js` (ex. `G-ABC123XYZ`). Un bandeau de consentement s'affiche alors ; GA4 ne se charge qu'après acceptation. Les événements `reservation`, `whatsapp`, `quiz_termine`, `begin_checkout` et `purchase` sont envoyés automatiquement : marque `reservation` et `purchase` comme **événements clés** dans GA4.
+- **HSTS et X-Robots-Tag** : GitHub Pages ne permet pas d'en-têtes personnalisés. Le `noindex` passe par la balise `<meta name="robots">`, qui a le même effet pour Google. Pour HSTS, il faut placer Cloudflare (gratuit) devant le site : DNS chez Cloudflare, proxy activé, puis SSL/TLS > Edge Certificates > HSTS.
+- **Indispensable pour le référencement local** :
+  - Fiche Google Business Profile complète : catégorie principale « Institut de beauté », catégories secondaires « Spa », « Service de massage » ; site `https://lateliermya.fr` ; services avec liens vers les pages `soins/…`.
+  - Avis Google réguliers.
+  - Search Console : ajouter la propriété de domaine `lateliermya.fr` (vérification DNS chez OVH) et soumettre `sitemap.xml`.
+
 ## Checklist de mise en ligne
 - [ ] DNS OVH vers GitHub Pages, HTTPS actif.
 - [ ] Verrou de préprod retiré : `LOCK = ""` dans le générateur (puis relancer), et suppression du bloc `siteLockOverlay` dans `index.html`, `mentions-legales.html` et `politique-confidentialite.html`. ⚠️ Ce verrou ne protège rien : le mot de passe se lit dans le code source des pages. 
