@@ -2,7 +2,7 @@
 // Crée la carte (statut "pending") puis renvoie l'URL de paiement Stripe.
 // Le prix est TOUJOURS pris dans le catalogue côté serveur, jamais dans la requête.
 import Stripe from "npm:stripe@17.7.0";
-import { activateCard, cardTitle, CORS, createPendingCard, db, json, sendPendingEmails, siteUrl, validateOrder } from "../_shared/giftCards.ts";
+import { activateCard, cardTitle, CORS, createPendingCard, db, json, sendPendingEmails, siteUrl, validateOrder, validityMonths } from "../_shared/giftCards.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
           unit_amount: card.amount_cents,
           product_data: {
             name: `Carte cadeau L'Atelier Mya — ${cardTitle(card)}`,
-            description: `${card.kind === "soin" ? card.soin_duration + " · " : ""}Valable 6 mois${card.recipient_name ? " · pour " + card.recipient_name : ""}`,
+            description: `${card.kind === "soin" ? card.soin_duration + " · " : ""}Valable ${validityMonths(card)} mois${card.recipient_name ? " · pour " + card.recipient_name : ""}`,
           },
         },
       }],

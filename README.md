@@ -150,6 +150,6 @@ Active **pg_cron** et **pg_net** (Database > Extensions). Remplace le secret dan
 - Le texte « Qui est Myriam ? » et ses formations (`MYRIAM` dans `contenu_soins.py`). Ajoute sa photo dans `assets/photos/`.
 - Les contre-indications ajoutées au-delà de celles de Planity (Kobido, drainage, madérothérapie, LED).
 - Les articles du journal.
-- Les conditions de la carte cadeau (validité 6 mois, utilisable en une fois, non remboursable).
+- Les conditions de la carte cadeau (validité 6 mois, 12 mois pour les cures ; utilisable en une fois ou séance par séance pour une cure ; non remboursable).
 - Les photos avant/après : à ajouter dans `AVANT_APRES`, **avec l'autorisation écrite des clientes**.
 - De vraies photos de l'institut, à la place des photos Unsplash.

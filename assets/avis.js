@@ -97,10 +97,14 @@
     var n = state.reviews.length, prev = state.i;
     state.i = (i % n + n) % n;
     var fwd = instant || ((state.i - prev + n) % n) <= n / 2;
-    Array.prototype.forEach.call(deck.children, function (c, k) {
-      var pos = (k - state.i + n) % n;
-      c.className = 'av-card ' + (pos === 0 ? 'p0' : pos === 1 ? 'p1' : pos === 2 ? 'p2' : (k === prev && !instant ? (fwd ? 'pout' : 'pin') : 'phide'));
-      c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+    var cards = deck.children, enter = cards[state.i];
+    // La carte qui arrive se place d'abord du bon côté (sans animation), puis glisse au centre
+    if (enter && !instant && state.i !== prev) {
+      enter.className = 'av-card snap ' + (fwd ? 'sr' : 'sl'); void enter.offsetWidth;
+    }
+    Array.prototype.forEach.call(cards, function (c, k) {
+      c.className = 'av-card ' + (k === state.i ? 'p0' : (k === prev && !instant ? (fwd ? 'sl' : 'sr') : 'sr snap'));
+      c.setAttribute('aria-hidden', k === state.i ? 'false' : 'true');
     });
     root.querySelectorAll('.av-dot').forEach(function (d, k) {
       d.setAttribute('aria-current', k === state.i ? 'true' : 'false');
@@ -153,14 +157,6 @@
   }
 
   // Bandeau d'extraits qui défile
-  function marquee() {
-    var host = document.getElementById('avisMarquee'); if (!host) return;
-    var items = state.reviews.map(function (r) {
-      var t = r.text.split(/[.!…]\s/)[0]; if (t.length > 70) t = t.slice(0, 67) + '…';
-      return '<span class="av-mq-item"><span class="av-mq-star">★</span> « ' + esc(t) + ' »</span>';
-    }).join('');
-    host.innerHTML = '<div class="av-mq-track">' + items + items + '</div>';
-  }
 
   // Avis Google (API Places, chargée à l'approche de la section)
   function loadGoogle() {
@@ -177,7 +173,7 @@
         });
         state.google = { rating: place.rating, count: place.userRatingCount, url: place.googleMapsURI };
         state.reviews = gr.concat(state.reviews); state.i = 0;
-        render(); marquee();
+        render();
       } catch (e) { console.warn('Avis Google indisponibles :', e && e.message); }
     };
     var s = document.createElement('script');
@@ -186,7 +182,7 @@
     document.head.appendChild(s);
   }
 
-  render(); marquee();
+  render();
   window.addEventListener('resize', function () { clearTimeout(window.__avR); window.__avR = setTimeout(layout, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   if ('IntersectionObserver' in window) {

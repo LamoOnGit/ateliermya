@@ -11,7 +11,9 @@ import catalogue from "./catalogue.json" with { type: "json" };
 
 export const PLANITY = "https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois";
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 signes, sans 0/O/1/I
-const VALIDITY_MONTHS = 6;
+const VALIDITY_MONTHS = 6;        // soin à l'unité
+const VALIDITY_MONTHS_CURE = 12;  // cures de 5 ou 10 séances
+export const validityMonths = (c: Card) => ((c.sessions_total ?? 1) > 1 ? VALIDITY_MONTHS_CURE : VALIDITY_MONTHS);
 const env = (k: string) => Deno.env.get(k) ?? "";
 
 // deno-lint-ignore no-explicit-any
@@ -114,7 +116,7 @@ export function validateOrder(b: any): { order?: Card; error?: string } {
 // ─── Base de données ────────────────────────────────────────────────────────
 export async function createPendingCard(order: Card, paymentMode: "stripe" | "simule"): Promise<Card> {
   for (let i = 0; i < 5; i++) {
-    const row = { ...order, code: newCode(), status: "pending", payment_mode: paymentMode, expires_at: addMonths(new Date(), VALIDITY_MONTHS).toISOString() };
+    const row = { ...order, code: newCode(), status: "pending", payment_mode: paymentMode, expires_at: addMonths(new Date(), validityMonths(order)).toISOString() };
     const { data, error } = await db().from("gift_cards").insert(row).select().single();
     if (!error) return data;
     if (error.code !== "23505") throw error; // 23505 = code déjà pris → on retente
@@ -125,8 +127,9 @@ export async function createPendingCard(order: Card, paymentMode: "stripe" | "si
 /** Passe une carte de "pending" à "active". Renvoie la carte, ou null si déjà traitée. */
 export async function activateCard(id: string, extra: Card = {}): Promise<Card | null> {
   const now = new Date();
+  const { data: cur } = await db().from("gift_cards").select("sessions_total").eq("id", id).maybeSingle();
   const { data, error } = await db().from("gift_cards")
-    .update({ status: "active", paid_at: now.toISOString(), expires_at: addMonths(now, VALIDITY_MONTHS).toISOString(), ...extra })
+    .update({ status: "active", paid_at: now.toISOString(), expires_at: addMonths(now, validityMonths(cur ?? {})).toISOString(), ...extra })
     .eq("id", id).eq("status", "pending").select().maybeSingle();
   if (error) throw error;
   return data;

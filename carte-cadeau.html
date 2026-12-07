@@ -198,14 +198,14 @@
           <canvas id="preview" width="1000" height="600" role="img" aria-label="Aperçu de la carte cadeau"></canvas>
           <div style="margin-top:1.2rem">
             <div class="summary-line"><span>Carte</span><span id="sumTitle">—</span></div>
-            <div class="summary-line"><span>Validité</span><span>6 mois</span></div>
+            <div class="summary-line"><span>Validité</span><span id="sumValid">6 mois</span></div>
             <div class="summary-line"><span>Envoi</span><span id="sumSend">Par email, immédiatement</span></div>
           </div>
           <div class="summary-total"><span>Total</span><b id="sumTotal">—</b></div>
           <div id="formError" class="alert alert-error" role="alert" hidden></div>
           <button type="submit" class="btn btn-primary btn-block" id="payBtn" disabled>Choisissez un soin</button>
           <p class="secure">🔒 Paiement sécurisé par Stripe · CB, Apple Pay, Google Pay</p>
-          <p class="terms">Carte nominative, valable 6 mois à compter de l’achat, utilisable en une seule fois à L’Atelier Mya. Le jour du soin, le QR code reçu par email est scanné à l’institut. Droit de rétractation de 14 jours tant que la carte n’est pas utilisée ; au-delà, ni remboursable ni échangeable contre des espèces. Réservation sur Planity ou au 06&nbsp;38&nbsp;46&nbsp;74&nbsp;14 en indiquant le code. <a class="link" href="mentions-legales.html#cartes-cadeaux">Conditions</a></p>
+          <p class="terms">Carte nominative, valable 6 mois à compter de l’achat (12 mois pour les cures), utilisable en une seule fois à L’Atelier Mya (séance par séance pour une cure). Le jour du soin, le QR code reçu par email est scanné à l’institut. Droit de rétractation de 14 jours tant que la carte n’est pas utilisée ; au-delà, ni remboursable ni échangeable contre des espèces. Réservation sur Planity ou au 06&nbsp;38&nbsp;46&nbsp;74&nbsp;14 en indiquant le code. <a class="link" href="mentions-legales.html#cartes-cadeaux">Conditions</a></p>
         </div>
       </aside>
     </form>
@@ -306,7 +306,7 @@
 
   function selection() {
     var f = offrables.find(function (x) { return x.id === state.formuleId; });
-    return f ? { title: f.nom + ' · ' + f.famille, total: f.prix, card: { kind: 'soin', soinName: f.nom, soinFamily: f.famille, soinDuration: f.duree } } : null;
+    return f ? { cure: f.seances > 1, title: f.nom + ' · ' + f.famille, total: f.prix, card: { kind: 'soin', soinName: f.nom, soinFamily: f.famille, soinDuration: f.duree } } : null;
   }
 
   var ctx = $('preview').getContext('2d');
@@ -321,6 +321,7 @@
     var sel = selection();
     $('sumTitle').textContent = sel ? sel.title : '—';
     $('sumTotal').textContent = sel ? sel.total + ' €' : '—';
+    $('sumValid').textContent = sel && sel.cure ? '12 mois (cure)' : '6 mois';
     var d = $('sendDate').value;
     $('sumSend').textContent = $('sendToRecipient').checked
       ? (d ? 'À la personne le ' + new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : 'À la personne, tout de suite')

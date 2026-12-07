@@ -315,14 +315,12 @@ footer .hours li{font-size:0.84rem}
 .av-big{font-variant-numeric:tabular-nums}
 .av-stage{position:relative;outline:none;touch-action:pan-y;user-select:none}
 .av-deck{position:relative;transition:height .4s ease}
-.av-deck .av-card{position:absolute;left:0;right:0;top:0;flex:none;transform-origin:50% 100%;
-  transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease,box-shadow .6s ease;will-change:transform,opacity}
-.av-deck .av-card.p0{z-index:3;opacity:1;transform:none}
-.av-deck .av-card.p1{z-index:2;opacity:0.5;transform:translate(26px,-16px) rotate(2.5deg) scale(0.955);pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,0.2)}
-.av-deck .av-card.p2{z-index:1;opacity:0.22;transform:translate(46px,-30px) rotate(5deg) scale(0.91);pointer-events:none;box-shadow:none}
-.av-deck .av-card.pout{z-index:4;opacity:0;transform:translate(-115%,40px) rotate(-14deg);pointer-events:none}
-.av-deck .av-card.pin,.av-deck .av-card.phide{z-index:0;opacity:0;transform:translate(60px,-40px) rotate(7deg) scale(0.88);pointer-events:none}
-.av-deck .av-card.p1>*,.av-deck .av-card.p2>*{opacity:0.35}
+.av-deck .av-card{position:absolute;left:0;right:0;top:0;flex:none;
+  transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+.av-deck .av-card.p0{z-index:2;opacity:1;transform:none}
+.av-deck .av-card.sl{z-index:1;opacity:0;transform:translateX(-14%) scale(0.97);pointer-events:none}
+.av-deck .av-card.sr{z-index:1;opacity:0;transform:translateX(14%) scale(0.97);pointer-events:none}
+.av-deck .av-card.snap{transition:none}
 .av-nav{margin-top:1.8rem}
 .av-dot{position:relative;overflow:hidden;width:10px;height:10px}
 .av-dot[aria-current="true"]{width:42px;background:rgba(250,246,241,0.25)}
@@ -331,23 +329,10 @@ footer .hours li{font-size:0.84rem}
 .av-shown .av-dot[aria-current="true"] i{width:0;animation:avProg 7s linear forwards}
 .av-paused .av-dot i{animation-play-state:paused!important}
 @keyframes avProg{from{width:0}to{width:100%}}
-.av-marquee{margin-top:4.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.av-mq-track{display:flex;width:max-content;gap:3.5rem;animation:avMq 70s linear infinite}
-.av-marquee:hover .av-mq-track{animation-play-state:paused}
-.av-mq-item{font-family:var(--font-title);font-size:1.15rem;font-weight:300;color:rgba(250,246,241,0.62);white-space:nowrap}
-.av-mq-star{color:#E8B04A;margin-right:0.35rem}
-@keyframes avMq{to{transform:translateX(-50%)}}
-@media (max-width:640px){
-  .av-deck .av-card.p1{transform:translate(12px,-12px) rotate(2deg) scale(0.96)}
-  .av-deck .av-card.p2{transform:translate(22px,-22px) rotate(4deg) scale(0.92)}
-  .av-marquee{margin-top:3rem}
-  .av-mq-item{font-size:1rem}
-}
 @media (prefers-reduced-motion:reduce){
   .av-stars-big .av-star,.av-in{opacity:1;transform:none;transition:none}
   .av-deck .av-card{transition:opacity .2s}
   .av-shown .av-dot[aria-current="true"] i{animation:none;width:100%}
-  .av-mq-track{animation:none}
 }
 .cookie-choices{display:grid;gap:0.6rem}
 .cookie-choices[hidden]{display:none}
@@ -361,5 +346,5 @@ footer .hours li{font-size:0.84rem}
 .section-temoignages{overflow-x:hidden;overflow-x:clip}
 
 /* ─── Fluidité : animations en pause hors écran, rendu différé des sections basses ─── */
-.anim-off .gallery-track,.anim-off .av-mq-track,.anim-off .av-dot i{animation-play-state:paused!important}
+.anim-off .gallery-track,.anim-off .av-dot i{animation-play-state:paused!important}
 .section-faq,.section-seo,.section-localisation,.site-footer,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
