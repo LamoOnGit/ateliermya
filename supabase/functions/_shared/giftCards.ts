@@ -164,7 +164,7 @@ function layout(inner: string) {
 <tr><td style="padding:28px 32px 8px;font-style:italic;font-size:22px;">L'Atelier <span style="color:#A8664B;font-style:normal;">Mya</span></td></tr>
 ${inner}
 <tr><td style="padding:24px 32px 30px;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#7A5D4D;border-top:1px solid #EADFD2;">
-L'Atelier Mya · 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois · <a href="tel:+33638467414" style="color:#7A5D4D;">06 38 46 74 14</a><br>
+L'Atelier Mya · 24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois · <a href="tel:+33638467414" style="color:#7A5D4D;">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a><br>
 <a href="${siteUrl()}" style="color:#8B5A43;">${siteUrl().replace(/^https?:\/\//, "")}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -206,7 +206,7 @@ function codeBlock(c: Card) {
 </td></tr>
 <tr><td style="padding:16px 32px 8px;font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#5C3D2E;">
   <strong>${esc(cardTitle(c))}</strong> · valable jusqu'au <strong>${dateFR(c.expires_at)}</strong>.<br>
-  Pour réserver : <a href="${PLANITY}" style="color:#8B5A43;">en ligne sur Planity</a> en indiquant le code dans la note, ou au <a href="tel:+33638467414" style="color:#8B5A43;">06 38 46 74 14</a>.
+  Pour réserver : <a href="${PLANITY}" style="color:#8B5A43;">en ligne sur Planity</a> en indiquant le code dans la note, ou au <a href="tel:+33638467414" style="color:#8B5A43;">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.
 </td></tr>`;
 }
 

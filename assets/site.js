@@ -108,7 +108,7 @@
       '<li>Grossesse : luminothérapie déconseillée ; Head Spa et massages au 1er trimestre sur avis médical</li>' +
       '<li>Allergie connue aux produits ou huiles utilisés</li>' +
       '</ul>' +
-      '<p>En cas de doute, appelez l’institut au <a href="tel:' + esc(CFG.phone) + '">06 38 46 74 14</a>. La praticienne peut adapter ou refuser un soin le jour du rendez-vous.</p>' +
+      '<p>En cas de doute, appelez l’institut au <a href="tel:' + esc(CFG.phone) + '">06\u00a038\u00a046\u00a074\u00a014</a>. La praticienne peut adapter ou refuser un soin le jour du rendez-vous.</p>' +
       '<label><input type="checkbox" id="bookModalCheck"> J’ai pris connaissance des contre-indications et je ne suis concernée par aucune de ces situations.</label>' +
       '<div class="btns"><button type="button" class="btn btn-ghost" id="bookModalCancel">Annuler</button>' +
       '<a class="btn btn-primary" id="bookModalGo" target="_blank" rel="noopener" aria-disabled="true" href="' + esc(CFG.planityUrl) + '">Continuer vers la réservation ↗</a></div>' +

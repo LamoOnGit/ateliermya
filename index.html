@@ -529,7 +529,7 @@ footer{background:var(--brun);padding:5rem 5rem 2.5rem;border-top:1px solid rgba
   transition:background 0.3s,color 0.3s;
 }
 .footer-social a:hover{background:var(--terra);color:var(--blanc);border-color:var(--terra)}
-.footer-col h4{
+.footer-col h2{
   font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
   color:var(--terra);margin-bottom:1.5rem;
 }
@@ -716,6 +716,7 @@ footer .open-now.is-open{color:#7FB38A}
   .soins-grid::-webkit-scrollbar{display:none}
   .soin,.soin.soin-grow,.soin.soin-shrink{flex:0 0 70%;height:320px;scroll-snap-align:start;border-radius:14px}
   .soin .soin-img{filter:none!important}
+  .soins-grid>.reveal{opacity:1;transform:none}
   .soin .soin-overlay{opacity:0.15}
   .soin-nom{font-size:1.25rem}
   .soin-tag{font-size:0.76rem}
@@ -764,7 +765,7 @@ footer .open-now.is-open{color:#7FB38A}
   footer{padding:3rem 1.5rem 6rem}
   .footer-top{grid-template-columns:1fr 1fr;gap:2rem 1.2rem}
   .footer-top > div:first-child{grid-column:1/-1}
-  .footer-col h4{font-size:0.75rem}
+  .footer-col h2{font-size:0.75rem}
   .section-eyebrow,.soins-voir-light,.rituel-lien,.loca-info-label,.gallery-item-label,.btn-a,.btn-b,.nav-cta,.temo-actions a{font-size:0.75rem!important;letter-spacing:0.14em}
   .hero-eyebrow,.hero-eyebrow-loc{font-size:0.75rem}
   .intro-img-badge-label{font-size:0.62rem}
@@ -911,7 +912,7 @@ footer .open-now.is-open{color:#7FB38A}
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
@@ -963,6 +964,7 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="soins/index.html">Tous les soins &amp; tarifs</a>
+    <a href="#quiz">Quel soin pour moi ?</a>
     <a href="soins/head-spa.html">Head Spa</a>
     <a href="soins/kobido.html">Kobido</a>
     <a href="soins/drainage-lymphatique.html">Drainage lymphatique</a>
@@ -1008,7 +1010,7 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Head Spa</h3>
-        <span class="soin-tag">Dès 70€ · 45 min – 1h30</span>
+        <span class="soin-tag">Dès 70&nbsp;€ · 45 min – 1h30</span>
         <p class="soin-desc">Massage du cuir chevelu et détente profonde.</p>
       </div>
     </a>
@@ -1017,7 +1019,7 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Kobido</h3>
-        <span class="soin-tag">Dès 50€ · 30 min – 1h15</span>
+        <span class="soin-tag">Dès 50&nbsp;€ · 30 min – 1h15</span>
         <p class="soin-desc">Le lifting japonais 100 % naturel.</p>
       </div>
     </a>
@@ -1026,7 +1028,7 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Drainage lymphatique</h3>
-        <span class="soin-tag">Dès 70€ · 30 min – 1h30</span>
+        <span class="soin-tag">Dès 70&nbsp;€ · 30 min – 1h30</span>
         <p class="soin-desc">Corps dégonflé, jambes légères.</p>
       </div>
     </a>
@@ -1035,7 +1037,7 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Madérothérapie</h3>
-        <span class="soin-tag">Dès 85€ · 1h</span>
+        <span class="soin-tag">Dès 85&nbsp;€ · 1h</span>
         <p class="soin-desc">Silhouette sculptée, cellulite lissée.</p>
       </div>
     </a>
@@ -1044,7 +1046,7 @@ footer .open-now.is-open{color:#7FB38A}
       <div class="soin-overlay"></div>
       <div class="soin-content">
         <h3 class="soin-nom">Masque LED</h3>
-        <span class="soin-tag">Dès 15€ · 20 min</span>
+        <span class="soin-tag">Dès 15&nbsp;€ · 20 min</span>
         <p class="soin-desc">Un coup d’éclat par la lumière.</p>
       </div>
     </a>
@@ -1180,7 +1182,7 @@ footer .open-now.is-open{color:#7FB38A}
         <ul class="rituel-soins">
           <li>5 modelages Kobido d'une heure</li>
           <li>Traits plus fermes, teint lumineux</li>
-          <li>400€ au lieu de 450€</li>
+          <li>400&nbsp;€ au lieu de 450&nbsp;€</li>
         </ul>
         <div class="rituel-footer">
           <a href="soins/kobido.html" class="rituel-lien">Découvrir</a>
@@ -1195,7 +1197,7 @@ footer .open-now.is-open{color:#7FB38A}
         <ul class="rituel-soins">
           <li>5 ou 10 drainages corps d'une heure</li>
           <li>Ventre plus plat, jambes légères</li>
-          <li>Dès 425€ · jusqu'à 100€ d'économie</li>
+          <li>Dès 425&nbsp;€ · jusqu'à 100&nbsp;€ d'économie</li>
         </ul>
         <div class="rituel-footer">
           <a href="soins/drainage-lymphatique.html" class="rituel-lien">Découvrir</a>
@@ -1209,7 +1211,7 @@ footer .open-now.is-open{color:#7FB38A}
         <ul class="rituel-soins">
           <li>5 ou 10 séances d'une heure</li>
           <li>Cellulite lissée, silhouette affinée</li>
-          <li>Dès 400€ · jusqu'à 150€ d'économie</li>
+          <li>Dès 400&nbsp;€ · jusqu'à 150&nbsp;€ d'économie</li>
         </ul>
         <div class="rituel-footer">
           <a href="soins/maderotherapie.html" class="rituel-lien">Découvrir</a>
@@ -1231,32 +1233,32 @@ footer .open-now.is-open{color:#7FB38A}
   </div>
   <div class="avis-grid m-carousel">
     <figure class="avis reveal">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Un rdv magique. Myriam est une experte et je suis très contente de l&#x27;avoir rencontrée. Un massage crânien excellent et une ambiance cocooning garantie. »</blockquote>
       <figcaption>Avis vérifié Planity · Head Spa · 04/10/2026</figcaption>
     </figure>
     <figure class="avis reveal reveal-delay-1">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Toujours un plaisir de me rendre à L&#x27;atelier MYA. Cette fois-ci pour tester la madéro, toujours très bien reçue et très bien conseillée par Myriam. »</blockquote>
       <figcaption>Avis vérifié Planity · Madérothérapie · 18/11/2026</figcaption>
     </figure>
     <figure class="avis reveal reveal-delay-2">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Kobido signature : une prestation que je ne regrette pas. Bel accueil, on ressort totalement détendue. Je conseille à 100 %. »</blockquote>
       <figcaption>Avis vérifié Planity · Kobido · 12/08/2026</figcaption>
     </figure>
     <figure class="avis reveal">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Drainage lymphatique au top, des résultats visibles dès la première séance. Praticienne douce et à l&#x27;écoute. »</blockquote>
       <figcaption>Avis vérifié Planity · Drainage · 03/07/2026</figcaption>
     </figure>
     <figure class="avis reveal reveal-delay-1">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« J&#x27;ai testé plusieurs soins et je suis à chaque fois ravie de la qualité des prestations, toujours un moment de détente, dans un cadre très apaisant, décoré avec soin. »</blockquote>
       <figcaption>Avis vérifié Planity · Plusieurs soins · 16/09/2026</figcaption>
     </figure>
     <figure class="avis reveal reveal-delay-2">
-      <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+      <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
       <blockquote>« Séance super, soins de qualité et un accueil chaleureux. »</blockquote>
       <figcaption>Avis vérifié Planity · 21/11/2026</figcaption>
     </figure>
@@ -1336,7 +1338,7 @@ footer .open-now.is-open{color:#7FB38A}
         <div class="loca-info-icon">✉</div>
         <div class="loca-info-content">
           <div class="loca-info-label">Téléphone · Instagram</div>
-          <div class="loca-info-val"><a href="tel:+33638467414" style="color:var(--terra);text-decoration:none">06 38 46 74 14</a> · <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener" style="color:var(--terra);text-decoration:none">@lateliermyaparis</a></div>
+          <div class="loca-info-val"><a href="tel:+33638467414" style="color:var(--terra);text-decoration:none">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a> · <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener" style="color:var(--terra);text-decoration:none">@lateliermyaparis</a></div>
         </div>
       </div>
     </div>
@@ -1356,14 +1358,14 @@ footer .open-now.is-open{color:#7FB38A}
   <div class="footer-top">
     <div>
       <div class="footer-logo">L'Atelier <em>Mya</em></div>
-      <p class="footer-desc">Institut de bien-être réservé aux femmes, spécialisé dans les soins relaxants et remodelants.<br><br>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit;text-decoration:none">06 38 46 74 14</a><br><span class="open-now" data-open-now></span></p>
+      <p class="footer-desc">Institut de bien-être réservé aux femmes, spécialisé dans les soins relaxants et remodelants.<br><br>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit;text-decoration:none">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a><br><span class="open-now" data-open-now></span></p>
       <div class="footer-social">
         <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
         <a href="https://www.tiktok.com/@lateliermyaparis" target="_blank" rel="noopener" aria-label="TikTok">tk</a>
       </div>
     </div>
     <div class="footer-col">
-      <h4>Soins</h4>
+      <h2>Soins</h2>
       <ul>
         <li><a href="soins/head-spa.html">Head Spa</a></li>
         <li><a href="soins/kobido.html">Kobido</a></li>
@@ -1375,7 +1377,7 @@ footer .open-now.is-open{color:#7FB38A}
       </ul>
     </div>
     <div class="footer-col">
-      <h4>Cures & cadeaux</h4>
+      <h2>Cures & cadeaux</h2>
       <ul>
         <li><a href="soins/index.html#tarifs">Tous les tarifs</a></li>
         <li><a href="soins/kobido.html#formule-4">Cure Kobido</a></li>
@@ -1385,7 +1387,7 @@ footer .open-now.is-open{color:#7FB38A}
       </ul>
     </div>
     <div class="footer-col">
-      <h4>L'Institut</h4>
+      <h2>L'Institut</h2>
       <ul>
         <li><a href="#philosophie">Notre philosophie</a></li>
         <li><a href="soins/index.html">Soins &amp; tarifs</a></li>

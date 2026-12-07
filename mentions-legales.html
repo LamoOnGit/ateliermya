@@ -1,79 +1,81 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mentions légales — L'Atelier Mya</title>
+<title>Mentions légales — L’Atelier Mya</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://lateliermya.fr/mentions-legales.html">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--ivoire:#F5F1EA;--brun:#3D2B1F;--terra:#C4856A;--terra-dark:#8B5A43;--muted:#8A7566;--blanc:#FEFCF9;}
-body{font-family:'DM Sans',sans-serif;background:var(--ivoire);color:var(--brun);line-height:1.75}
-.wrap{max-width:720px;margin:0 auto;padding:4rem 1.5rem 6rem}
-.back{display:inline-block;margin-bottom:2rem;color:var(--terra-dark);text-decoration:none;font-size:0.85rem;border-bottom:1px solid rgba(139,90,67,0.3)}
-h1{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:2rem;margin-bottom:2.5rem;color:var(--brun)}
-h2{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:1.25rem;margin:2.2rem 0 0.8rem;color:var(--terra-dark)}
-p, li{font-size:0.92rem;color:var(--brun);margin-bottom:0.9rem}
-ul{padding-left:1.3rem}
-a{color:var(--terra-dark)}
-.placeholder{background:#FBF3EF;border-left:3px solid var(--terra);padding:0.9rem 1.1rem;font-size:0.85rem;color:var(--muted);margin:1rem 0;border-radius:0 6px 6px 0}
-</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F5F1EA'/%3E%3Cg fill='none' stroke='%238B5A43' stroke-width='1.6'%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(0 20 20)'/%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='14' rx='5.5' ry='8' transform='rotate(240 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2' fill='%23C4856A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FAF6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/composants.css">
 </head>
 <body>
-<!-- ─── Verrou d'accès temporaire (test uniquement, pas une vraie sécurité) ─── -->
+<!-- ─── Verrou d'accès temporaire (préprod uniquement, pas une vraie sécurité) ─── -->
 <div id="siteLockOverlay" style="position:fixed;inset:0;z-index:99999;background:#37291D;color:#FDFAF7;display:flex;align-items:center;justify-content:center;font-family:sans-serif;">
   <div style="text-align:center;max-width:320px;padding:2rem">
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
 <script>
 (function () {
-  // ⚠️ Ceci n'est PAS une vraie sécurité : ces valeurs sont visibles dans le
-  // code source par quiconque ouvre les outils développeur. Ça bloque les
-  // visiteurs occasionnels et les moteurs de recherche, pas un attaquant motivé.
   var SITE_USERNAME = 'lamoagency';
   var SITE_PASSWORD = 'OHrmZRRp06_eqyGV';
-  if (sessionStorage.getItem('mya_site_unlocked') === '1') {
-    document.getElementById('siteLockOverlay').remove();
-    return;
-  }
+  try { if (sessionStorage.getItem('mya_site_unlocked') === '1') { document.getElementById('siteLockOverlay').remove(); return; } } catch (e) {}
   function tryUnlock() {
-    var user = document.getElementById('siteLockUser').value;
-    var pass = document.getElementById('siteLockInput').value;
-    if (user === SITE_USERNAME && pass === SITE_PASSWORD) {
-      sessionStorage.setItem('mya_site_unlocked', '1');
+    if (document.getElementById('siteLockUser').value === SITE_USERNAME && document.getElementById('siteLockInput').value === SITE_PASSWORD) {
+      try { sessionStorage.setItem('mya_site_unlocked', '1'); } catch (e) {}
       document.getElementById('siteLockOverlay').remove();
-    } else {
-      document.getElementById('siteLockError').style.display = 'block';
-    }
+    } else { document.getElementById('siteLockError').style.display = 'block'; }
   }
   document.getElementById('siteLockBtn').addEventListener('click', tryUnlock);
-  document.getElementById('siteLockInput').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') tryUnlock();
-  });
-  document.getElementById('siteLockUser').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') document.getElementById('siteLockInput').focus();
-  });
+  document.getElementById('siteLockInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  document.getElementById('siteLockUser').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('siteLockInput').focus(); });
 })();
 </script>
 
-<div class="wrap">
-  <a href="index.html" class="back">← Retour au site</a>
-  <h1>Mentions légales</h1>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="index.html">L'Atelier <em>Mya</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="soins/index.html">Soins &amp; tarifs</a></li>
+    <li><a href="soins/head-spa.html">Head Spa</a></li>
+    <li><a href="soins/kobido.html">Kobido</a></li>
+    <li><a href="soins/drainage-lymphatique.html">Drainage</a></li>
+    <li><a href="soins/maderotherapie.html">Madérothérapie</a></li>
+    <li><a href="journal/index.html">Journal</a></li>
+    <li><a href="carte-cadeau.html">Carte cadeau</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-cta" href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Réserver</a>
+    <button class="nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</nav>
 
+<main>
+<section class="svc-hero svc-hero-simple" style="padding-bottom:2rem">
+  <div class="wrap wrap-narrow">
+    <div>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Mentions légales</span></nav>
+      <h1>Mentions légales</h1>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:1rem">
+  <div class="wrap wrap-narrow legal">
   <h2>Éditeur du site</h2>
   <p>
     L'Atelier Mya<br>
     24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois<br>
     Téléphone : 06 38 46 74 14
   </p>
-  <div class="placeholder">
+  <div class="a-completer">
     À compléter : forme juridique (auto-entreprise, SASU...), numéro SIRET, et le nom de la
     personne responsable de la publication — obligatoires sur une page de mentions légales en France.
   </div>
@@ -103,15 +105,77 @@ a{color:var(--terra-dark)}
     ligne via Planity.
   </p>
 
-  <h2>Cartes cadeaux</h2>
+  <h2 id="cartes-cadeaux">Cartes cadeaux</h2>
   <p>
-    Les cartes cadeaux achetées sur ce site sont valables 6 mois à compter de leur date d'achat.
-    Elles sont utilisables pour tout soin proposé par l'institut, dans la limite du solde disponible.
-    Toute carte non utilisée à l'expiration de ce délai n'est plus valable.
+    Les cartes cadeaux sont vendues en ligne sur ce site, avec un paiement sécurisé par Stripe.
+    Une carte « soin » donne droit au soin indiqué ; une carte « montant » est à valoir sur les soins de l'institut.
+  </p>
+  <p>
+    Chaque carte est valable 6 mois à compter de l'achat et s'utilise en une seule fois : le jour du soin,
+    le QR code reçu par email est scanné à l'institut. Passé ce délai, la carte n'est plus valable.
+  </p>
+  <p>
+    Conformément au Code de la consommation, vous disposez d'un délai de 14 jours à compter de l'achat pour
+    exercer votre droit de rétractation, tant que la carte n'a pas été utilisée. Pour cela, contactez l'institut
+    au <a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a> : le remboursement est effectué sur le moyen de paiement utilisé.
   </p>
 
   <h2>Contact</h2>
   <p>Pour toute question relative à ce site ou à son contenu : 06 38 46 74 14.</p>
-</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">L'Atelier <em>Mya</em></div>
+        <p>Institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
+        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>
+        <p class="open-now" data-open-now></p>
+      </div>
+      <div>
+        <h2 class="footer-title">Soins</h2>
+        <ul>
+          <li><a href="soins/head-spa.html">Head Spa</a></li>
+          <li><a href="soins/kobido.html">Kobido</a></li>
+          <li><a href="soins/drainage-lymphatique.html">Drainage lymphatique</a></li>
+          <li><a href="soins/drainage-lymphatique-visage.html">Drainage visage</a></li>
+          <li><a href="soins/drainage-jambes-legeres.html">Jambes légères</a></li>
+          <li><a href="soins/maderotherapie.html">Madérothérapie</a></li>
+          <li><a href="soins/masque-led.html">Masque LED</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">L'Institut</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="soins/index.html">Soins &amp; tarifs</a></li>
+          <li><a href="soins/index.html#quiz">Quel soin pour moi ?</a></li>
+          <li><a href="journal/index.html">Le journal</a></li>
+          <li><a href="carte-cadeau.html">Offrir une carte cadeau</a></li>
+          <li><a href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">Prendre rendez-vous</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Horaires</h2>
+        <ul class="hours">
+          <li>Lun, mar, jeu, ven : 9h – 20h</li>
+          <li>Mercredi : 10h – 20h</li>
+          <li>Samedi : 10h – 19h</li>
+          <li>Dimanche : fermé</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 L'Atelier Mya · Sainte-Geneviève-des-Bois (91)</span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a> · <a href="https://www.instagram.com/lateliermyaparis" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@lateliermyaparis" target="_blank" rel="noopener">TikTok</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

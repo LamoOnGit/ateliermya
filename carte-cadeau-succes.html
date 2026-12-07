@@ -19,7 +19,7 @@
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
@@ -74,11 +74,11 @@
       <div>
         <div class="footer-logo">L'Atelier <em>Mya</em></div>
         <p>Institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
-        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06 38 46 74 14</a></p>
+        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>
         <p class="open-now" data-open-now></p>
       </div>
       <div>
-        <h4>Soins</h4>
+        <h2 class="footer-title">Soins</h2>
         <ul>
           <li><a href="soins/head-spa.html">Head Spa</a></li>
           <li><a href="soins/kobido.html">Kobido</a></li>
@@ -90,7 +90,7 @@
         </ul>
       </div>
       <div>
-        <h4>L'Institut</h4>
+        <h2 class="footer-title">L'Institut</h2>
         <ul>
           <li><a href="index.html">Accueil</a></li>
           <li><a href="soins/index.html">Soins &amp; tarifs</a></li>
@@ -101,7 +101,7 @@
         </ul>
       </div>
       <div>
-        <h4>Horaires</h4>
+        <h2 class="footer-title">Horaires</h2>
         <ul class="hours">
           <li>Lun, mar, jeu, ven : 9h – 20h</li>
           <li>Mercredi : 10h – 20h</li>
@@ -159,10 +159,10 @@
       '<div class="eyebrow" style="justify-content:center">Paiement confirmé</div>' +
       '<h1>Merci ! <em>Votre carte est prête.</em></h1>' +
       '<p class="lead" style="margin:0 auto">Un email avec la carte et son <strong>QR code</strong> vient d’être envoyé à <strong>' + esc(d.buyerEmail) + '</strong>.' + dest + ' Le jour du soin, le QR code est scanné à l’institut.</p>' +
-      '<canvas id="card" width="1000" height="600" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
+      '<canvas id="card" width="1000" height="600" role="img" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
       '<div class="btns"><a class="btn btn-primary" id="dl" download="carte-cadeau-atelier-mya.png">Télécharger la carte</a>' +
       '<button type="button" class="btn btn-ghost" id="print">Imprimer</button></div>' +
-      '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06 38 46 74 14</a></p>';
+      '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>';
     var canvas = document.getElementById('card');
     var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('italic 500 52px Fraunces'), document.fonts.load('500 32px Fraunces')]) : Promise.resolve();
     fonts.then(function () {

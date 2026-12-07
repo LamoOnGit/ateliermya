@@ -204,7 +204,7 @@ footer{background:#2E2017;color:rgba(250,246,241,0.72);padding:4.5rem 0 2.2rem}
 .footer-logo{font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;color:var(--ivoire);margin-bottom:0.9rem}
 .footer-logo em{font-style:normal;color:var(--terra)}
 footer p{font-size:0.82rem;line-height:1.9}
-footer h4{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;font-weight:400}
+footer h4,footer .footer-title{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;font-weight:400}
 footer ul{list-style:none}
 footer li{margin-bottom:0.6rem}
 footer li a{font-size:0.84rem;text-decoration:none;color:rgba(250,246,241,0.72);transition:color .25s}
@@ -323,3 +323,16 @@ footer li a:hover{color:var(--ivoire)}
   .footer-top>div:first-child{grid-column:1/-1}
   .footer-top>div:last-child{grid-column:1/-1}
 }
+
+/* ─── Pages légales ─── */
+.legal h2{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;margin:2.2rem 0 0.7rem}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal li{color:#5C4536;font-size:0.95rem;line-height:1.8;margin-bottom:0.9rem}
+.legal ul{padding-left:1.2rem;margin-bottom:1rem}
+.legal a{color:var(--terra-dark)}
+.legal table{width:100%;border-collapse:collapse;margin:1rem 0 1.4rem;font-size:0.88rem}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:0.7rem;border-bottom:1px solid var(--line);color:#5C4536}
+.legal th{font-weight:500;color:var(--brun);background:var(--ivoire2)}
+.legal .updated{color:var(--muted);font-size:0.85rem}
+.legal .a-completer{background:#FFF4DC;border:1px solid #F0D9A4;color:#7A5410;border-radius:12px;padding:1rem 1.2rem;font-size:0.9rem;margin:0.5rem 0 1rem}
+@media (max-width:640px){.legal table,.legal tbody,.legal tr,.legal th,.legal td{display:block}.legal tr:first-child{display:none}.legal td{border:none;padding:0.2rem 0}.legal tr{border-bottom:1px solid var(--line);padding:0.7rem 0}}

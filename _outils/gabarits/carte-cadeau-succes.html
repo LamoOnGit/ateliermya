@@ -67,10 +67,10 @@
       '<div class="eyebrow" style="justify-content:center">Paiement confirmé</div>' +
       '<h1>Merci ! <em>Votre carte est prête.</em></h1>' +
       '<p class="lead" style="margin:0 auto">Un email avec la carte et son <strong>QR code</strong> vient d’être envoyé à <strong>' + esc(d.buyerEmail) + '</strong>.' + dest + ' Le jour du soin, le QR code est scanné à l’institut.</p>' +
-      '<canvas id="card" width="1000" height="600" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
+      '<canvas id="card" width="1000" height="600" role="img" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
       '<div class="btns"><a class="btn btn-primary" id="dl" download="carte-cadeau-atelier-mya.png">Télécharger la carte</a>' +
       '<button type="button" class="btn btn-ghost" id="print">Imprimer</button></div>' +
-      '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06 38 46 74 14</a></p>';
+      '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>';
     var canvas = document.getElementById('card');
     var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('italic 500 52px Fraunces'), document.fonts.load('500 32px Fraunces')]) : Promise.resolve();
     fonts.then(function () {

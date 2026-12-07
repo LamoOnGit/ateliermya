@@ -28,7 +28,8 @@
 ```
 index.html                     accueil (écrit à la main)
 soins/, journal/               GÉNÉRÉS — ne pas modifier à la main
-carte-cadeau*.html, valider.html, admin.html   GÉNÉRÉS depuis _outils/gabarits/
+carte-cadeau*.html, valider.html, admin.html,
+mentions-legales.html, politique-confidentialite.html   GÉNÉRÉS depuis _outils/gabarits/
 assets/config.js               ← réglages (WhatsApp, Plausible, horaires, Supabase)
 assets/site.css, composants.css, cadeau.css, site.js
 assets/catalogue.js            GÉNÉRÉ (prix des soins, pour le navigateur)
@@ -130,6 +131,8 @@ Active **pg_cron** et **pg_net** (Database > Extensions). Remplace le secret dan
 - La carte reçue par email est dessinée en HTML. L'image PNG téléchargeable se trouve sur la page de confirmation, accessible via un lien dans l'email.
 
 ## À faire valider par Myriam
+- **Mentions légales : compléter la forme juridique, le numéro SIRET et le responsable de publication** (`_outils/gabarits/mentions-legales.html`). Ces informations sont obligatoires.
+- Les conditions des cartes cadeaux, y compris le droit de rétractation de 14 jours (mentions légales + page carte cadeau).
 - Le texte « Qui est Myriam ? » et ses formations (`MYRIAM` dans `contenu_soins.py`). Ajoute sa photo dans `assets/photos/`.
 - Les contre-indications ajoutées au-delà de celles de Planity (Kobido, drainage, madérothérapie, LED).
 - Les articles du journal.

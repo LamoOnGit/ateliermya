@@ -52,7 +52,7 @@ LOCK = """<!-- ─── Verrou d'accès temporaire (préprod uniquement, pas un
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
@@ -181,17 +181,17 @@ def footer():
       <div>
         <div class="footer-logo">L'Atelier <em>Mya</em></div>
         <p>Institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
-        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06 38 46 74 14</a></p>
+        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>
         <p class="open-now" data-open-now></p>
       </div>
       <div>
-        <h4>Soins</h4>
+        <h2 class="footer-title">Soins</h2>
         <ul>
 {soins}
         </ul>
       </div>
       <div>
-        <h4>L'Institut</h4>
+        <h2 class="footer-title">L'Institut</h2>
         <ul>
           <li><a href="{R}index.html">Accueil</a></li>
           <li><a href="{R}soins/index.html">Soins &amp; tarifs</a></li>
@@ -202,7 +202,7 @@ def footer():
         </ul>
       </div>
       <div>
-        <h4>Horaires</h4>
+        <h2 class="footer-title">Horaires</h2>
         <ul class="hours">
           <li>Lun, mar, jeu, ven : 9h – 20h</li>
           <li>Mercredi : 10h – 20h</li>
@@ -237,7 +237,7 @@ def local_block(nom, offrir_href=None):
     <dl class="local-card reveal">
       <dt>Adresse</dt><dd>24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois</dd>
       <dt>Horaires</dt><dd>Lun, mar, jeu, ven 9h–20h · Mer 10h–20h · Sam 10h–19h<br><span class="open-now" data-open-now></span></dd>
-      <dt>Téléphone</dt><dd><a href="tel:+33638467414">06 38 46 74 14</a></dd>
+      <dt>Téléphone</dt><dd><a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></dd>
       <dt>Avis clientes</dt><dd>★★★★★ 5,0 / 5 · <a href="{PLANITY}" {EXT}>69 avis sur Planity</a></dd>
     </dl>
   </div>
@@ -264,7 +264,7 @@ def avis_section(slug):
     if not items:
         return ""
     cards = "\n".join(f"""      <figure class="avis reveal">
-        <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
         <blockquote>« {H.escape(t)} »</blockquote>
         <figcaption>Avis vérifié Planity · {d}</figcaption>
       </figure>""" for t, d in items)
@@ -486,7 +486,7 @@ def page_soin(s):
     </div>
     <div class="panel warn reveal" id="contre-indications" style="margin-top:1.4rem">
       <h3>Contre-indications</h3>
-      <p>Merci de lire ces informations avant de réserver. En cas de doute, un avis médical est recommandé ; vous pouvez aussi appeler l’institut au <a href="tel:+33638467414">06 38 46 74 14</a>.</p>
+      <p>Merci de lire ces informations avant de réserver. En cas de doute, un avis médical est recommandé ; vous pouvez aussi appeler l’institut au <a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.</p>
       <ul class="cols-list">{contre}</ul>
     </div>
     {articles_lies(s['slug'])}

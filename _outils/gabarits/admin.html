@@ -16,7 +16,7 @@
 <div class="tool">
   <div class="tool-head">
     <a class="logo" href="index.html">L'Atelier <em>Mya</em></a>
-    <button class="back-link" id="logout" hidden>Déconnexion</button>
+    <button type="button" class="back-link" id="logout" hidden>Déconnexion</button>
   </div>
 
   <div class="tool-box narrow" id="loginBox" hidden>
@@ -33,7 +33,7 @@
     <h1>Cartes cadeaux</h1>
     <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1.2rem">Le plus simple : scanner le QR code de la cliente avec l’appareil photo du téléphone, la carte est validée automatiquement. Sinon, recherchez-la ici.</p>
     <form class="search-row" id="searchForm">
-      <input id="q" placeholder="Code MYA-XXXX-XXXX, nom ou email" autocomplete="off" aria-label="Rechercher une carte">
+      <input id="q" type="search" placeholder="Code MYA-XXXX-XXXX, nom ou email" autocomplete="off" aria-label="Rechercher une carte">
       <button type="submit">Rechercher</button>
     </form>
     <div id="msg" class="alert" hidden></div>

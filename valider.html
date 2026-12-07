@@ -20,7 +20,7 @@
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
@@ -89,7 +89,7 @@
     view.innerHTML =
       '<div class="verdict warn" style="padding-top:0"><div class="verdict-ico">🎁</div><h1>Carte cadeau</h1>' +
       '<p class="big">' + esc(code) + '</p>' +
-      '<p>Vous êtes cliente ? Présentez simplement ce QR code à l’institut le jour de votre soin : il y sera scanné. Réservation sur Planity ou au <a class="link" href="tel:+33638467414">06 38 46 74 14</a>.</p></div>' +
+      '<p>Vous êtes cliente ? Présentez simplement ce QR code à l’institut le jour de votre soin : il y sera scanné. Réservation sur Planity ou au <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.</p></div>' +
       '<hr style="border:none;border-top:1px solid var(--line);margin:1.4rem 0">' +
       '<form id="login"><p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:0.12em">Espace institut</p>' +
       (err ? '<div class="alert alert-error">' + esc(err) + '</div>' : '') +

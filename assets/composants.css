@@ -158,6 +158,8 @@ footer .hours li{font-size:0.84rem}
   .m-carousel::-webkit-scrollbar{display:none}
   .m-carousel>*{flex:0 0 80%;scroll-snap-align:start;min-width:0}
   .m-carousel.m-carousel-sm>*{flex-basis:66%}
+  /* Les cartes hors écran d'un carrousel n'attendent pas l'animation d'apparition */
+  .m-carousel>.reveal,.quiz-results>*{opacity:1!important;transform:none!important}
   .m-hint{display:block;font-size:0.74rem;color:var(--muted);margin:-0.4rem 0 0.6rem}
   .wa-btn{bottom:1rem;right:0.9rem;width:48px;height:48px}
   .mobile-book.show ~ .wa-btn{bottom:5rem}

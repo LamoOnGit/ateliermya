@@ -189,7 +189,7 @@
     <div style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:#C4856A;margin-bottom:1rem">Site en cours de développement</div>
     <input type="text" id="siteLockUser" placeholder="Nom d'utilisateur" autocomplete="off" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.6rem;font-size:0.95rem;box-sizing:border-box">
     <input type="password" id="siteLockInput" placeholder="Mot de passe" style="width:100%;padding:0.7rem 1rem;border-radius:6px;border:none;margin-bottom:0.8rem;font-size:0.95rem;box-sizing:border-box">
-    <button id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
+    <button type="button" id="siteLockBtn" style="width:100%;padding:0.7rem;border-radius:999px;border:none;background:#8B5A43;color:#FDFAF7;cursor:pointer;font-size:0.85rem;letter-spacing:0.05em;text-transform:uppercase">Entrer</button>
     <div id="siteLockError" style="color:#E8A0A0;font-size:0.78rem;margin-top:0.7rem;display:none">Identifiants incorrects</div>
   </div>
 </div>
@@ -326,12 +326,12 @@
     </div>
     <div class="avis-grid m-carousel">
       <figure class="avis reveal">
-        <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
         <blockquote>« Kobido signature : une prestation que je ne regrette pas. Bel accueil, on ressort totalement détendue. Je conseille à 100 %. »</blockquote>
         <figcaption>Avis vérifié Planity · 12/08/2026</figcaption>
       </figure>
       <figure class="avis reveal">
-        <div class="avis-stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <div class="avis-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
         <blockquote>« Séance super, soins de qualité et un accueil chaleureux. »</blockquote>
         <figcaption>Avis vérifié Planity · 21/11/2026</figcaption>
       </figure>
@@ -399,7 +399,7 @@
     </div>
     <div class="panel warn reveal" id="contre-indications" style="margin-top:1.4rem">
       <h3>Contre-indications</h3>
-      <p>Merci de lire ces informations avant de réserver. En cas de doute, un avis médical est recommandé ; vous pouvez aussi appeler l’institut au <a href="tel:+33638467414">06 38 46 74 14</a>.</p>
+      <p>Merci de lire ces informations avant de réserver. En cas de doute, un avis médical est recommandé ; vous pouvez aussi appeler l’institut au <a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a>.</p>
       <ul class="cols-list"><li>Injections (botox, acide hyaluronique) de moins de 15 jours</li><li>Lésions, plaies ou inflammation cutanée sur le visage</li><li>Rosacée ou couperose sévère en poussée</li><li>Piercings récents (moins d’1 mois) sur le visage</li><li>Chirurgie du visage ou du cou depuis moins de 3 mois</li><li>Fièvre, infection ou inflammation aiguë</li><li>Pathologie lourde sans avis médical, cancer en cours de traitement</li><li>Troubles neurologiques (épilepsie, malaises fréquents…)</li><li>Troubles circulatoires importants, hypertension non contrôlée</li><li>Allergie connue aux produits ou huiles utilisés</li></ul>
     </div>
     <div class="panel reveal" style="margin-top:1.4rem"><h3>À lire dans le journal</h3><ul class="links-list"><li><a href="../journal/kobido-ou-gua-sha.html">Kobido ou Gua Sha : quelles différences ?</a></li></ul></div>
@@ -472,7 +472,7 @@
     <dl class="local-card reveal">
       <dt>Adresse</dt><dd>24 Av. Charlie Chaplin, 91700 Sainte-Geneviève-des-Bois</dd>
       <dt>Horaires</dt><dd>Lun, mar, jeu, ven 9h–20h · Mer 10h–20h · Sam 10h–19h<br><span class="open-now" data-open-now></span></dd>
-      <dt>Téléphone</dt><dd><a href="tel:+33638467414">06 38 46 74 14</a></dd>
+      <dt>Téléphone</dt><dd><a href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></dd>
       <dt>Avis clientes</dt><dd>★★★★★ 5,0 / 5 · <a href="https://www.planity.com/latelier-mya-91700-sainte-genevieve-des-bois" target="_blank" rel="noopener">69 avis sur Planity</a></dd>
     </dl>
   </div>
@@ -486,11 +486,11 @@
       <div>
         <div class="footer-logo">L'Atelier <em>Mya</em></div>
         <p>Institut de bien-être réservé aux femmes à Sainte-Geneviève-des-Bois : Head Spa, Kobido, drainage lymphatique et madérothérapie.</p>
-        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06 38 46 74 14</a></p>
+        <p>24 Av. Charlie Chaplin<br>91700 Sainte-Geneviève-des-Bois<br><a href="tel:+33638467414" style="color:inherit">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>
         <p class="open-now" data-open-now></p>
       </div>
       <div>
-        <h4>Soins</h4>
+        <h2 class="footer-title">Soins</h2>
         <ul>
           <li><a href="../soins/head-spa.html">Head Spa</a></li>
           <li><a href="../soins/kobido.html">Kobido</a></li>
@@ -502,7 +502,7 @@
         </ul>
       </div>
       <div>
-        <h4>L'Institut</h4>
+        <h2 class="footer-title">L'Institut</h2>
         <ul>
           <li><a href="../index.html">Accueil</a></li>
           <li><a href="../soins/index.html">Soins &amp; tarifs</a></li>
@@ -513,7 +513,7 @@
         </ul>
       </div>
       <div>
-        <h4>Horaires</h4>
+        <h2 class="footer-title">Horaires</h2>
         <ul class="hours">
           <li>Lun, mar, jeu, ven : 9h – 20h</li>
           <li>Mercredi : 10h – 20h</li>
