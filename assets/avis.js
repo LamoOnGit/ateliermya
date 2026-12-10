@@ -50,7 +50,7 @@
 
   function render() {
     var n = note();
-    var writeUrl = CFG.googlePlaceId ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(CFG.googlePlaceId) : null;
+    var writeUrl = DATA.laisser || (CFG.googlePlaceId ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(CFG.googlePlaceId) : null);
     var score = n.rating
       ? '<div class="av-big" aria-label="Note ' + fr(n.rating) + ' sur 5 sur Google"><span class="av-num">' + (state.shown || reduce ? fr(n.rating) : '0,0') + '</span></div>' + stars(n.rating, 'av-stars-big') +
         '<p class="av-count av-in" style="--d:1">Note Google' + (n.count ? ' sur <strong>' + n.count + ' avis</strong>' : '') + '</p>'

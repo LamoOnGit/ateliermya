@@ -1267,9 +1267,9 @@ if __name__ == "__main__":
             write(g, page_gabarit(g))
     injecter_nav_accueil()
     write("assets/avis-data.js", "// Généré depuis _outils/avis_google.py — ne pas modifier à la main\nwindow.MYA_AVIS = "
-          + json.dumps(dict(note=AG.NOTE, nombre=AG.NOMBRE, fiche=AG.FICHE,
+          + json.dumps(dict(note=AG.NOTE, nombre=AG.NOMBRE, fiche=AG.FICHE, laisser=getattr(AG, "LAISSER_AVIS", ""),
                             avis=[dict(auteur=x["auteur"], texte=x["texte"], date=x["date"], note=x.get("note", 5),
-                                       soin=(BY_SLUG[x["soin"]]["nom_court"] if x.get("soin") else "")) for x in AG.AVIS]),
+                                       soin=(BY_SLUG[x["soin"]]["nom_court"] if x.get("soin") else "")) for x in AG.AVIS if x.get("accueil")]),
                        ensure_ascii=False, indent=1) + ";\n")
     write("sitemap.xml", sitemap())
     write("llms.txt", llms_txt())
