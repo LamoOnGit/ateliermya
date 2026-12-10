@@ -110,7 +110,7 @@
       <!-- Récapitulatif -->
       <aside class="summary">
         <div class="summary-box">
-          <canvas id="preview" width="1000" height="600" role="img" aria-label="Aperçu de la carte cadeau"></canvas>
+          <canvas id="preview" width="1400" height="995" role="img" aria-label="Aperçu de la carte cadeau"></canvas>
           <div style="margin-top:1.2rem">
             <div class="summary-line"><span>Carte</span><span id="sumTitle">—</span></div>
             <div class="summary-line"><span>Validité</span><span id="sumValid">6 mois</span></div>
@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   $('message').addEventListener('input', function () { $('msgCount').textContent = this.value.length; update(); });
   $('recipientName').addEventListener('input', update);
+  $('buyerName').addEventListener('input', update);
   $('sendToRecipient').addEventListener('change', function () { $('recipientFields').hidden = !this.checked; update(); });
   $('sendDate').addEventListener('change', update);
   var today = new Date(); $('sendDate').min = today.toISOString().slice(0, 10);
@@ -209,12 +210,11 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
-  var ctx = $('preview').getContext('2d');
-  var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('650 52px "Bricolage Grotesque"'), document.fonts.load('400 17px "Bricolage Grotesque"')]) : Promise.resolve();
   function drawPreview(sel) {
-    var data = Object.assign({ code: 'MYA-XXXX-XXXX', recipientName: $('recipientName').value.trim(), message: $('message').value.trim() },
-      sel ? sel.card : { kind: 'soin', soinName: 'Votre soin', soinFamily: 'L’Atelier Mya' });
-    fontsReady.then(function () { MyaGiftCard.draw(ctx, data, { serif: '"Bricolage Grotesque", sans-serif', sans: '"Bricolage Grotesque", sans-serif' }); });
+    var exp = new Date(); exp.setMonth(exp.getMonth() + (sel && sel.cure ? 12 : 6));
+    var data = Object.assign({ code: 'MYA-XXXX-XXXX', expiresAt: exp.toISOString(), recipientName: $('recipientName').value.trim(), buyerName: $('buyerName').value.trim(), message: $('message').value.trim() },
+      sel ? sel.card : { kind: 'soin', soinName: 'Votre soin' });
+    MyaGiftCard.render($('preview'), data);
   }
 
   function update() {

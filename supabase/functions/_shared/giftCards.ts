@@ -157,7 +157,7 @@ export async function activateCard(id: string, extra: Card = {}): Promise<Card |
 export function publicCard(c: Card) {
   return {
     status: c.status, code: c.code, kind: c.kind, soinName: c.soin_name, soinFamily: c.soin_family,
-    soinDuration: c.soin_duration, amountCents: c.amount_cents, recipientName: c.recipient_name,
+    soinDuration: c.soin_duration, amountCents: c.amount_cents, recipientName: c.recipient_name, buyerName: c.buyer_name,
     items: Array.isArray(c.items) ? c.items.map((i: Card) => ({ nom: i.nom, famille: i.famille, duree: i.duree })) : [],
     message: c.message, expiresAt: c.expires_at, buyerEmail: c.buyer_email,
     recipientEmail: c.recipient_email, sendAt: c.send_at,

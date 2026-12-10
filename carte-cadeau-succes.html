@@ -205,14 +205,12 @@
       '<div class="eyebrow" style="justify-content:center">Paiement confirmé</div>' +
       '<h1>Merci ! <em>Votre carte est prête.</em></h1>' +
       '<p class="lead" style="margin:0 auto">Un email avec la carte et son <strong>QR code</strong> vient d’être envoyé à <strong>' + esc(d.buyerEmail) + '</strong>.' + dest + ' Le jour du soin, le QR code est scanné à l’institut.</p>' +
-      '<canvas id="card" width="1000" height="600" role="img" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
+      '<canvas id="card" width="1400" height="995" role="img" aria-label="Votre carte cadeau, code ' + esc(d.code) + '"></canvas>' +
       '<div class="btns"><a class="btn btn-primary" id="dl" download="carte-cadeau-atelier-mya.png">Télécharger la carte</a>' +
       '<button type="button" class="btn btn-ghost" id="print">Imprimer</button></div>' +
       '<p class="article-meta" style="margin-top:1.5rem">Pensez à vérifier vos courriers indésirables. Une question ? <a class="link" href="tel:+33638467414">06&nbsp;38&nbsp;46&nbsp;74&nbsp;14</a></p>';
     var canvas = document.getElementById('card');
-    var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('650 52px "Bricolage Grotesque"'), document.fonts.load('400 17px "Bricolage Grotesque"')]) : Promise.resolve();
-    fonts.then(function () {
-      MyaGiftCard.draw(canvas.getContext('2d'), d, { serif: '"Bricolage Grotesque", sans-serif', sans: '"Bricolage Grotesque", sans-serif' });
+    MyaGiftCard.render(canvas, d).then(function () {
       var url = canvas.toDataURL('image/png');
       document.getElementById('dl').href = url;
       document.getElementById('print').addEventListener('click', function () {

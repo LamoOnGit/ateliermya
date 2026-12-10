@@ -1,6 +1,6 @@
 // Généré par _outils/generer_pages_soins.py — ne pas modifier à la main
 window.MYA_CATALOGUE = {
- "genere_le": "2026-12-07",
+ "genere_le": "2026-12-10",
  "familles": [
   {
    "slug": "head-spa",
