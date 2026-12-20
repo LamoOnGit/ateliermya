@@ -86,6 +86,8 @@ create table if not exists gift_card_redemptions (
 );
 create index if not exists idx_redemptions_card on gift_card_redemptions (gift_card_id);
 alter table gift_card_redemptions add column if not exists item_index integer; -- soin validé (carte multi-soins)
+alter table gift_card_redemptions drop constraint if exists gift_card_redemptions_amount_cents_check;
+alter table gift_card_redemptions add constraint gift_card_redemptions_amount_cents_check check (amount_cents >= 0);
 
 -- ─── Administratrices ───────────────────────────────────────
 create table if not exists admins (
@@ -314,6 +316,12 @@ grant execute on function undo_redemption(text)            to authenticated;
 grant execute on function debit_gift_card(text, integer)   to authenticated;
 grant execute on function cancel_gift_card(text)           to authenticated;
 grant execute on function is_admin()                       to authenticated;
+
+-- Note : la base de production est passée de la v1 à cette version le 20/12/2026
+-- (migration « cartes_cadeaux_v5_conserve_v1 ») en conservant les cartes existantes ;
+-- copie de l'ancienne table dans gift_cards_backup_v1. La contrainte
+-- gift_card_redemptions_amount_cents_check y est « >= 0 » (un soin peut valoir 0 €
+-- si la carte est déjà entièrement débitée).
 
 -- ============================================================
 -- À FAIRE UNE FOIS, après avoir créé le compte de Myriam
