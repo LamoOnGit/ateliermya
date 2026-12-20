@@ -4,11 +4,16 @@
 //  3. rappel 30 jours avant expiration
 //  4. nettoyage des commandes jamais payées
 //  5. rafraîchissement du jeton Instagram (valable 60 jours)
-// Protégée par l'en-tête x-cron-secret (secret CRON_SECRET).
+// Protégée par l'en-tête x-cron-secret : secret CRON_SECRET, ou à défaut la valeur
+// « cron_secret » de la table app_settings (générée dans la base, lue par pg_cron).
 import { db, json, sendExpiryReminder, sendPendingEmails } from "../_shared/giftCards.ts";
 
 Deno.serve(async (req) => {
-  const secret = Deno.env.get("CRON_SECRET");
+  let secret = Deno.env.get("CRON_SECRET");
+  if (!secret) {
+    const { data } = await db().from("app_settings").select("value").eq("key", "cron_secret").maybeSingle();
+    secret = data?.value;
+  }
   if (!secret || req.headers.get("x-cron-secret") !== secret) return json(401, { error: "Non autorisé" });
 
   const now = new Date();
