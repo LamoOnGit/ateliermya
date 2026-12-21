@@ -334,3 +334,18 @@ grant execute on function is_admin()                       to authenticated;
 -- Et dans Authentication > Sign In / Providers : désactiver
 -- « Allow new users to sign up ».
 -- ============================================================
+
+-- Compte de Myriam : admin automatiquement dès sa création (installé le 21/12/2026).
+create or replace function public.grant_admin_myriam() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if lower(new.email) = 'lateliermyaparis@gmail.com' then
+    insert into public.admins (user_id) values (new.id) on conflict do nothing;
+  end if;
+  return new;
+end $$;
+revoke all on function public.grant_admin_myriam() from public, anon, authenticated;
+drop trigger if exists on_auth_user_admin_myriam on auth.users;
+create trigger on_auth_user_admin_myriam
+  after insert on auth.users
+  for each row execute function public.grant_admin_myriam();
